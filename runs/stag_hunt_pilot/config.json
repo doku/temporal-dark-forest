@@ -1,0 +1,52 @@
+{
+  "game": "Stag Hunt (Coordination Equilibrium)",
+  "payoffs": {
+    "CC": [
+      4,
+      4
+    ],
+    "CD": [
+      0,
+      3
+    ],
+    "DC": [
+      3,
+      0
+    ],
+    "DD": [
+      2,
+      2
+    ]
+  },
+  "ratios": [
+    1,
+    5,
+    20,
+    100
+  ],
+  "delays": [
+    0,
+    2,
+    8
+  ],
+  "init_pairs": [
+    [
+      "TFT",
+      "TFT"
+    ],
+    [
+      "ALL_C",
+      "TFT"
+    ],
+    [
+      "GENEROUS",
+      "TFT"
+    ],
+    [
+      "CAUTIOUS",
+      "CAUTIOUS"
+    ]
+  ],
+  "seeds": 3,
+  "horizon": 240
+}

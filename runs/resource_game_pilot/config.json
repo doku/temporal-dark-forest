@@ -1,0 +1,70 @@
+{
+  "regimes": {
+    "abundant": {
+      "name": "abundant",
+      "initial": 18.0,
+      "capacity": 24.0,
+      "regen_per_round": 0.9,
+      "low_threshold": 4.0
+    },
+    "balanced": {
+      "name": "balanced",
+      "initial": 12.0,
+      "capacity": 18.0,
+      "regen_per_round": 0.45,
+      "low_threshold": 4.0
+    },
+    "scarce": {
+      "name": "scarce",
+      "initial": 6.0,
+      "capacity": 12.0,
+      "regen_per_round": 0.15,
+      "low_threshold": 4.0
+    }
+  },
+  "modes": [
+    "sync",
+    "async"
+  ],
+  "ratios": [
+    1,
+    5,
+    20,
+    100
+  ],
+  "delays": [
+    0,
+    2,
+    8
+  ],
+  "roles": [
+    "A",
+    "B"
+  ],
+  "seeds": 2,
+  "horizon": 240,
+  "costs": {
+    "C": 0.5,
+    "D": 1.2,
+    "reserve_floor": 1.0
+  },
+  "policy_space_size": 25,
+  "payoffs": {
+    "CC": [
+      3.0,
+      3.0
+    ],
+    "CD": [
+      0.0,
+      5.0
+    ],
+    "DC": [
+      5.0,
+      0.0
+    ],
+    "DD": [
+      1.0,
+      1.0
+    ]
+  }
+}

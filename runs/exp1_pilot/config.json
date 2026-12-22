@@ -1,0 +1,52 @@
+{
+  "experiment": "Experiment I + Stage 6 Ablations",
+  "modes": [
+    "sync",
+    "async"
+  ],
+  "ratios": [
+    1,
+    5,
+    20,
+    100
+  ],
+  "delays": [
+    0,
+    2,
+    8
+  ],
+  "roles": [
+    "A",
+    "B"
+  ],
+  "init_pairs": [
+    [
+      "TFT",
+      "TFT"
+    ],
+    [
+      "TFT",
+      "ALL_D"
+    ],
+    [
+      "ALL_C",
+      "ALL_D"
+    ],
+    [
+      "GENEROUS",
+      "TFT"
+    ]
+  ],
+  "seeds": 3,
+  "horizon": 240,
+  "policy_space_size": 25,
+  "parameters": {
+    "lookahead": 12,
+    "discount": 0.95,
+    "switching_cost": 0.35,
+    "hazard": 0.08,
+    "tremble": 0.02
+  },
+  "delay_convention": "arrival = t + 1 + delay (delay=0 delivers before next round decision)",
+  "switching_cost_reference": "last externally executed policy"
+}
