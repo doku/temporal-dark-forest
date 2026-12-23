@@ -1,0 +1,181 @@
+{
+  "elapsed_sec": 55.71,
+  "rows": [
+    {
+      "label": "Baseline sync (u=1)",
+      "family": "baseline",
+      "n": 200,
+      "d2_mc_mean": 0.6087,
+      "d2_mc_p05": 0.1246,
+      "d2_jp_mean": 5.8609,
+      "d2_sw_fast": 0.0858,
+      "d0_mc_mean": 0.8961,
+      "d2_gain_vs_async": 0.1124
+    },
+    {
+      "label": "Baseline async (no fix)",
+      "family": "baseline",
+      "n": 200,
+      "d2_mc_mean": 0.4963,
+      "d2_mc_p05": 0.054,
+      "d2_jp_mean": 5.225,
+      "d2_sw_fast": 0.1644,
+      "d0_mc_mean": 0.9249,
+      "d2_gain_vs_async": 0.0
+    },
+    {
+      "label": "Cooldown k=2",
+      "family": "cooldown",
+      "n": 200,
+      "d2_mc_mean": 0.4385,
+      "d2_mc_p05": 0.0665,
+      "d2_jp_mean": 4.9152,
+      "d2_sw_fast": 0.1553,
+      "d0_mc_mean": 0.9106,
+      "d2_gain_vs_async": -0.0578
+    },
+    {
+      "label": "Cooldown k=3",
+      "family": "cooldown",
+      "n": 200,
+      "d2_mc_mean": 0.5079,
+      "d2_mc_p05": 0.075,
+      "d2_jp_mean": 5.3156,
+      "d2_sw_fast": 0.122,
+      "d0_mc_mean": 0.9027,
+      "d2_gain_vs_async": 0.0116
+    },
+    {
+      "label": "Cooldown k=5",
+      "family": "cooldown",
+      "n": 200,
+      "d2_mc_mean": 0.5182,
+      "d2_mc_p05": 0.0792,
+      "d2_jp_mean": 5.3524,
+      "d2_sw_fast": 0.0891,
+      "d0_mc_mean": 0.9061,
+      "d2_gain_vs_async": 0.0219
+    },
+    {
+      "label": "Cooldown k=8",
+      "family": "cooldown",
+      "n": 200,
+      "d2_mc_mean": 0.6467,
+      "d2_mc_p05": 0.2065,
+      "d2_jp_mean": 6.0854,
+      "d2_sw_fast": 0.0552,
+      "d0_mc_mean": 0.8945,
+      "d2_gain_vs_async": 0.1504
+    },
+    {
+      "label": "Hysteresis c=0.70",
+      "family": "hysteresis",
+      "n": 200,
+      "d2_mc_mean": 0.5117,
+      "d2_mc_p05": 0.0375,
+      "d2_jp_mean": 5.3142,
+      "d2_sw_fast": 0.1263,
+      "d0_mc_mean": 0.9236,
+      "d2_gain_vs_async": 0.0154
+    },
+    {
+      "label": "Hysteresis c=1.25",
+      "family": "hysteresis",
+      "n": 200,
+      "d2_mc_mean": 0.5274,
+      "d2_mc_p05": 0.0413,
+      "d2_jp_mean": 5.4023,
+      "d2_sw_fast": 0.0896,
+      "d0_mc_mean": 0.9236,
+      "d2_gain_vs_async": 0.0311
+    },
+    {
+      "label": "Hysteresis c=2.00",
+      "family": "hysteresis",
+      "n": 200,
+      "d2_mc_mean": 0.6119,
+      "d2_mc_p05": 0.054,
+      "d2_jp_mean": 5.8754,
+      "d2_sw_fast": 0.0589,
+      "d0_mc_mean": 0.9141,
+      "d2_gain_vs_async": 0.1156
+    },
+    {
+      "label": "Hysteresis c=3.00",
+      "family": "hysteresis",
+      "n": 200,
+      "d2_mc_mean": 0.6955,
+      "d2_mc_p05": 0.1194,
+      "d2_jp_mean": 6.3442,
+      "d2_sw_fast": 0.0318,
+      "d0_mc_mean": 0.9071,
+      "d2_gain_vs_async": 0.1992
+    },
+    {
+      "label": "Entropy pace H>1.5",
+      "family": "entropy",
+      "n": 200,
+      "d2_mc_mean": 0.6203,
+      "d2_mc_p05": 0.1865,
+      "d2_jp_mean": 5.9241,
+      "d2_sw_fast": 0.0839,
+      "d0_mc_mean": 0.8934,
+      "d2_gain_vs_async": 0.124
+    },
+    {
+      "label": "Entropy pace H>2.0",
+      "family": "entropy",
+      "n": 200,
+      "d2_mc_mean": 0.5597,
+      "d2_mc_p05": 0.0581,
+      "d2_jp_mean": 5.5814,
+      "d2_sw_fast": 0.1004,
+      "d0_mc_mean": 0.889,
+      "d2_gain_vs_async": 0.0634
+    },
+    {
+      "label": "Entropy pace H>2.3",
+      "family": "entropy",
+      "n": 200,
+      "d2_mc_mean": 0.5133,
+      "d2_mc_p05": 0.0417,
+      "d2_jp_mean": 5.3148,
+      "d2_sw_fast": 0.1163,
+      "d0_mc_mean": 0.894,
+      "d2_gain_vs_async": 0.017
+    },
+    {
+      "label": "Entropy pace H>2.6",
+      "family": "entropy",
+      "n": 200,
+      "d2_mc_mean": 0.4801,
+      "d2_mc_p05": 0.0333,
+      "d2_jp_mean": 5.1294,
+      "d2_sw_fast": 0.1364,
+      "d0_mc_mean": 0.9101,
+      "d2_gain_vs_async": -0.0162
+    },
+    {
+      "label": "Burst compute",
+      "family": "reference",
+      "n": 200,
+      "d2_mc_mean": 0.8037,
+      "d2_mc_p05": 0.4496,
+      "d2_jp_mean": 6.9389,
+      "d2_sw_fast": 0.012,
+      "d0_mc_mean": 0.9452,
+      "d2_gain_vs_async": 0.3074
+    },
+    {
+      "label": "Partial reveal (25%)",
+      "family": "reference",
+      "n": 200,
+      "d2_mc_mean": 0.7803,
+      "d2_mc_p05": 0.0665,
+      "d2_jp_mean": 6.7797,
+      "d2_sw_fast": 0.0741,
+      "d0_mc_mean": 0.8815,
+      "d2_gain_vs_async": 0.284
+    }
+  ]
+}

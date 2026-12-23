@@ -51,7 +51,7 @@ A Comparative Experimental Study of Spatial and Temporal Dark Forest Dynamics}}
 \maketitle
 
 \begin{abstract}
-We formalize and experimentally test the \emph{Temporal Dark Forest} hypothesis: whether asymmetry in internal cognitive update rates between otherwise identical agents generates coordination hazards analogous to the classical \emph{Dark Forest} equilibrium of interstellar sociology. First, we establish a calibrated \emph{Three-Body Problem} (spatial) baseline across $3{,}300$ encounters with strictly benevolent civilization pairs, demonstrating that communication delay ($d>0$) and nonzero prior suspicion ($p_{\mathrm{hostile}}>0$) induce a $97.0\%$ preemptive first-strike rate ($95\%$ CI $[0.936,1.004]$), whereas removing either trigger drops strikes to $0.0\%$ with $100.0\%$ mutual survival. Next, we decouple environment, cognition, and communication clocks in a pure-Python repeated-game simulator with exact $4\times 4$ Markov-chain policy evaluation, paired seeds, role swaps, and systematic ablations across more than $11{,}000$ additional episodes. After diagnosing two methodological pitfalls—shared-pool exhaustion ($89.5\%$--$98.4\%$ failed no-op rounds) and Prisoner's Dilemma payoff dominance (where full policy disclosure raises mutual defection from $0.831$ to $0.931$)—we demonstrate a genuine uncertainty-driven collapse in Stag Hunt (mutual cooperation falls from $0.910$ under disclosure to $0.002$ at $d=2$). In a high-powered phase-boundary sweep ($6{,}000$ main episodes, $n=200$ paired episodes/cell) over a rivalrous fixed-pie Stag Hunt, asynchronous cognition ($\rho=20$) exhibits a clean sign flip inside the strategic knife-edge ($1.5 \le R < 2.0$): it \emph{increases} mutual cooperation under immediate feedback ($d=0$: $\Delta=+0.0167$, bootstrap $95\%$ CI $[+0.0065,+0.0275]$, $p_{\mathrm{raw}}=0.0016$, Holm--Bonferroni $p_{\mathrm{holm}}=0.0081$) and \emph{decreases} it under a two-round lag ($d=2$: $\Delta=-0.0588$, median $-0.0625$, bootstrap $95\%$ CI $[-0.1101,-0.0086]$, $p_{\mathrm{raw}}=0.0245$, $p_{\mathrm{holm}}=0.0982$). This sign flip holds in \textbf{15 of 15} parameter-sensitivity configurations varying lookahead horizon, discount factor, switching cost, policy-change hazard, and action tremble, and persists under continuous Gaussian cost jitter ($\sigma=0.15$).
+We formalize and experimentally test the \emph{Temporal Dark Forest} hypothesis: whether asymmetry in internal cognitive update rates between otherwise identical agents generates coordination hazards analogous to the classical \emph{Dark Forest} equilibrium of interstellar sociology. First, we establish a calibrated \emph{Three-Body Problem} (spatial) baseline across $3{,}300$ encounters with strictly benevolent civilization pairs, demonstrating that communication delay ($d>0$) and nonzero prior suspicion ($p_{\mathrm{hostile}}>0$) induce a $97.0\%$ preemptive first-strike rate (Wilson $95\%$ CI $[0.916,0.990]$), whereas removing either trigger drops strikes to $0.0\%$ with $100.0\%$ mutual survival. Next, we decouple environment, cognition, and communication clocks in a pure-Python repeated-game simulator with exact $4\times 4$ Markov-chain policy evaluation, paired seeds, role swaps, and systematic ablations across more than $11{,}000$ additional episodes. After diagnosing two methodological pitfalls—shared-pool exhaustion ($89.5\%$--$98.4\%$ failed no-op rounds) and Prisoner's Dilemma payoff dominance (where full policy disclosure raises mutual defection from $0.831$ to $0.931$)—we demonstrate a genuine uncertainty-driven collapse in Stag Hunt (mutual cooperation falls from $0.910$ under disclosure to $0.002$ at $d=2$). In a high-powered phase-boundary sweep ($6{,}000$ main episodes, $n=200$ paired episodes/cell) over a rivalrous fixed-pie Stag Hunt, asynchronous cognition ($\rho=20$) exhibits a clean sign flip inside the strategic knife-edge ($1.5 \le R < 2.0$): it \emph{increases} mutual cooperation under immediate feedback ($d=0$: $\Delta=+0.0167$, bootstrap $95\%$ CI $[+0.0065,+0.0275]$, $p_{\mathrm{raw}}=0.0016$, Holm--Bonferroni $p_{\mathrm{holm}}=0.0081$) and \emph{decreases} it under a two-round lag ($d=2$: $\Delta=-0.0588$, median $-0.0625$, bootstrap $95\%$ CI $[-0.1101,-0.0086]$, $p_{\mathrm{raw}}=0.0245$, $p_{\mathrm{holm}}=0.0982$). This sign flip holds in \textbf{15 of 15} parameter-sensitivity configurations varying lookahead horizon, discount factor, switching cost, policy-change hazard, and action tremble, and persists under continuous Gaussian execution-cost jitter ($\sigma=0.15$). A fresh-seed out-of-sample holdout ($n=500$ paired episodes/delay, disjoint seeds) confirms both directions decisively under Holm--Bonferroni correction ($d=0$: $\Delta=+0.0244$, $95\%$ CI $[+0.0170,+0.0316]$, $p_{\mathrm{holm}}<0.0001$; $d=2$: $\Delta=-0.0731$, $95\%$ CI $[-0.1041,-0.0425]$, $p_{\mathrm{holm}}<0.0001$). Mechanism diagnostics trace the $d=2$ penalty to fast-agent policy thrashing on stale beliefs (switching doubles from $0.086$ to $0.160$/round), while boundary checks show the flip disappears on a finer $49$-policy grid and under noisy cost planning ($\sigma=0.15$).
 \end{abstract}
 
 \section{Introduction and Three-Clock Framework}
@@ -79,7 +79,7 @@ We simulated $2{,}400$ core encounters and $900$ one-at-a-time ablations across 
   \label{fig:classical}
 \end{figure}
 
-As shown in Figure~\ref{fig:classical}, either zero delay or zero prior suspicion completely eliminates preemptive strikes. Higher reasoning depth removes tech-jump deterrence: at $d=2, p_{\mathrm{boom}}=0.10$, naive pairs ($k=(0,0)$) strike in only $0.360$ of encounters, whereas $k=(1,1)$, $k=(2,2)$, and asymmetric $k=(2,0)$ strike at $1.000$. Reducing detectability to $10\%$ converts strikes ($0.390$) into silent hiding ($0.829$ of rounds, mutual survival $0.710$).
+As shown in Figure~\ref{fig:classical}, either zero delay or zero prior suspicion completely eliminates preemptive strikes (using bounded Wilson score $95\%$ CIs throughout: \texttt{baseline\_fixed\_pie} $[0.916,0.990]$, \texttt{abundant\_resources} $0.980$ $[0.930,0.995]$, \texttt{zero\_delay} $0.000$ $[0.000,0.037]$, \texttt{zero\_hostile\_prior} $0.000$ $[0.000,0.037]$). Higher reasoning depth removes tech-jump deterrence: at $d=2, p_{\mathrm{boom}}=0.10$, naive pairs ($k=(0,0)$) strike in only $0.360$ of encounters, whereas $k=(1,1)$, $k=(2,2)$, and asymmetric $k=(2,0)$ strike at $1.000$. Reducing detectability to $10\%$ converts strikes ($0.390$) into silent hiding ($0.829$ of rounds, mutual survival $0.710$).
 
 \section{Diagnostic Pitfalls and Stag Hunt Collapse}
 
@@ -174,11 +174,43 @@ Finally, adding Gaussian cost jitter ($\sigma=0.15$) to realized execution costs
   \label{fig:smooth}
 \end{figure}
 
+\subsection{Out-of-Sample Holdout, Mechanism Diagnostic, and Boundary Conditions}
+
+To resolve the borderline Holm--Bonferroni result at $d=2$ in Table~\ref{tab:audit} ($p_{\mathrm{holm}}=0.0982$), we ran a pre-specified fresh-seed holdout on \texttt{balanced\_pie} ($R=1.6$, $\rho=20$, $n=500$ paired episodes/delay, disjoint seeds $10000$--$10499$). We then ran a mechanism diagnostic ($n=100$ pairs/delay), a finer $7\times 7=49$-policy grid check ($n=80$ pairs/delay), and a noisy-planning check where agents perceive costs with Gaussian jitter ($\sigma=0.15$, $n=80$ pairs/delay). Table~\ref{tab:solid} summarizes all four checks.
+
+\begin{table}[!htbp]
+\centering
+\caption{Solidification checks on \texttt{balanced\_pie} ($R=1.6$, $\rho=20$). Positive $\Delta$ means asynchronous cognition helps mutual cooperation; negative $\Delta$ means it hurts. $p_{\mathrm{holm}}$ applies 2-test Holm--Bonferroni correction across the holdout pair.}
+\label{tab:solid}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrrrrr}
+\toprule
+Check & $d$ & $n$ & Mean $\Delta$ & Median & Bootstrap 95\% CI & Role A & Role B & $p$ \\
+\midrule
+Fresh-seed holdout & 0 & 500 & $+0.0244$ & $+0.0083$ & $[+0.0170,+0.0316]$ & $+0.0276$ & $+0.0212$ & $p_{\mathrm{holm}}<0.0001$ \\
+Fresh-seed holdout & 2 & 500 & $-0.0731$ & $-0.0375$ & $[-0.1041,-0.0425]$ & $-0.0690$ & $-0.0772$ & $p_{\mathrm{holm}}<0.0001$ \\
+\midrule
+49-policy grid ($7\times 7$) & 0 & 80 & $+0.0005$ & $0.0000$ & $[-0.0177,+0.0168]$ & $+0.0080$ & $-0.0070$ & $p_{\mathrm{raw}}=0.9541$ \\
+49-policy grid ($7\times 7$) & 2 & 80 & $+0.0012$ & $0.0000$ & $[-0.0410,+0.0439]$ & $+0.0236$ & $-0.0212$ & $p_{\mathrm{raw}}=0.9557$ \\
+\midrule
+Jittered planning ($\sigma=0.15$) & 0 & 80 & $+0.0189$ & $+0.0042$ & $[+0.0073,+0.0304]$ & $+0.0248$ & $+0.0130$ & $p_{\mathrm{raw}}=0.0012$ \\
+Jittered planning ($\sigma=0.15$) & 2 & 80 & $+0.0105$ & $+0.0250$ & $[-0.0527,+0.0709]$ & $+0.0231$ & $-0.0022$ & $p_{\mathrm{raw}}=0.7400$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\textbf{Out-of-sample replication:} Both signs replicate strongly on $500$ unseen seed pairs with near-identical magnitudes across roles ($d=0$: $+0.0244$, $p_{\mathrm{holm}}<0.0001$; $d=2$: $-0.0731$, $p_{\mathrm{holm}}<0.0001$), decisively confirming the sign flip within the canonical $25$-policy, nominal-cost setting.
+
+\textbf{Mechanism (policy thrashing on stale beliefs):} In the mechanism diagnostic ($n=100$ pairs/delay), asynchronous speed behaves oppositely by lag: at $d=0$, mutual cooperation rises from $0.916$ to $0.937$, fast-agent belief entropy drops slightly ($1.994\to 1.970$), and fast-agent belief accuracy improves ($0.205\to 0.218$) with only modest switching ($0.023\to 0.046$/round). At $d=2$, mutual cooperation falls from $0.573$ to $0.467$, fast-agent switching nearly \emph{doubles} ($0.086\to 0.160$/round), belief entropy rises ($2.213\to 2.247$), and fast-agent belief accuracy drops ($0.144\to 0.135$).
+
+\textbf{Boundary conditions:} Two stress tests delineate where the effect stops holding. Moving from a $25$-policy ($5\times 5$) to a $49$-policy ($7\times 7$) grid eliminates both signs at $\rho=20$ (because each fast tick covers only $20/49=41\%$ of the grid rather than $80\%$, and finer step sizes damp jumps straight to \texttt{ALL\_D}). Similarly, injecting $\sigma=0.15$ noise directly into the \emph{planning} costs preserves the $d=0$ gain ($+0.0189$, $p=0.0012$) but washes out the $d=2$ penalty ($+0.0105$, $p=0.7400$).
+
 \takeaway{Synthesis}{Neither spatial distance nor cognitive speed causes conflict on its own. In both the Classical (\emph{Three-Body Problem}) baseline and the Temporal Dark Forest, hostility emerges from delayed mutual observability, unverifiable current state, and strategic incentives where unilateral defense pays off while mutual delay or contention is costly. In the Temporal model, speed is strictly an \emph{amplifier}—helping under immediate or transparent feedback and hurting under short lag inside the balanced-pie knife-edge.}
 
 \section{Limitations and Reproducibility}
 
-Key limitations remain transparent: (i) the $25$-policy grid saturates above $\rho=25$; (ii) expected-value planning still relies on nominal cost thresholds even under realized cost jitter; and (iii) results reflect stylized two-agent Bayesian models rather than deployed LLM agents or multi-agent networks. All scripts, automated unit tests, raw CSVs, and vector figures are pure Python 3.11 standard library (plus \texttt{matplotlib} for plotting) with fixed paired seeds.
+Key limitations and boundary conditions remain transparent: (i) the $d=2$ sign flip is clear and replicates out-of-sample ($p_{\mathrm{holm}}<0.0001$) on the $25$-policy grid with nominal cost planning, but disappears on a $49$-policy grid at $\rho=20$ and washes out when planning itself receives noisy costs ($\sigma=0.15$); (ii) the $25$-policy grid saturates above $\rho=25$; and (iii) results reflect stylized two-agent Bayesian models rather than deployed LLM agents or multi-agent networks. All scripts, automated unit tests, raw CSVs, vector figures, \texttt{LICENSE} (MIT code / CC-BY-4.0 paper and data), and \texttt{CITATION.cff} are pure Python 3.11 standard library (plus \texttt{matplotlib} for plotting) with fixed paired seeds at \url{https://github.com/doku/temporal-dark-forest} (including a single-command \texttt{run\_all.py} reproduction script and \texttt{solidification\_suite.py}).
 
 \begin{thebibliography}{1}
 \bibitem{liu2008}

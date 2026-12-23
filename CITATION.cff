@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this code, data, or paper, please cite it using the metadata below."
+title: "When Thinking Faster Hurts Cooperation: A Plain-Language Experimental Study of Spatial and Temporal Dark Forest Dynamics"
+authors:
+  - given-names: "Jason"
+  family-names: "Wang"
+date-released: "2026-12-23"
+version: "3.0"
+license: "MIT"
+repository-code: "https://github.com/doku/temporal-dark-forest"
+url: "https://github.com/doku/temporal-dark-forest"

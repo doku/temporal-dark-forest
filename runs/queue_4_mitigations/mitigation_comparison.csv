@@ -1,0 +1,17 @@
+label,family,n,d2_mc_mean,d2_mc_p05,d2_jp_mean,d2_sw_fast,d0_mc_mean,d2_gain_vs_async
+Baseline sync (u=1),baseline,200,0.6087,0.1246,5.8609,0.0858,0.8961,0.1124
+Baseline async (no fix),baseline,200,0.4963,0.054,5.225,0.1644,0.9249,0.0
+Cooldown k=2,cooldown,200,0.4385,0.0665,4.9152,0.1553,0.9106,-0.0578
+Cooldown k=3,cooldown,200,0.5079,0.075,5.3156,0.122,0.9027,0.0116
+Cooldown k=5,cooldown,200,0.5182,0.0792,5.3524,0.0891,0.9061,0.0219
+Cooldown k=8,cooldown,200,0.6467,0.2065,6.0854,0.0552,0.8945,0.1504
+Hysteresis c=0.70,hysteresis,200,0.5117,0.0375,5.3142,0.1263,0.9236,0.0154
+Hysteresis c=1.25,hysteresis,200,0.5274,0.0413,5.4023,0.0896,0.9236,0.0311
+Hysteresis c=2.00,hysteresis,200,0.6119,0.054,5.8754,0.0589,0.9141,0.1156
+Hysteresis c=3.00,hysteresis,200,0.6955,0.1194,6.3442,0.0318,0.9071,0.1992
+Entropy pace H>1.5,entropy,200,0.6203,0.1865,5.9241,0.0839,0.8934,0.124
+Entropy pace H>2.0,entropy,200,0.5597,0.0581,5.5814,0.1004,0.889,0.0634
+Entropy pace H>2.3,entropy,200,0.5133,0.0417,5.3148,0.1163,0.894,0.017
+Entropy pace H>2.6,entropy,200,0.4801,0.0333,5.1294,0.1364,0.9101,-0.0162
+Burst compute,reference,200,0.8037,0.4496,6.9389,0.012,0.9452,0.3074
+Partial reveal (25%),reference,200,0.7803,0.0665,6.7797,0.0741,0.8815,0.284

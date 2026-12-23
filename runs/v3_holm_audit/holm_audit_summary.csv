@@ -1,0 +1,12 @@
+family,m_tests,raw_lt_005,holm_lt_005
+Q1.3 d x rho heatmap (rho>1),40,18,5
+Q2.1 continuous eta,20,11,7
+Q2.2 adaptive mem1,4,3,3
+Q2.3 symmetric hazard,18,9,6
+Q2.3 asymmetric hazard,6,2,1
+Q3.1 partial transparency,21,14,8
+Q3.2 channel noise,24,7,4
+Q3.3 asymmetric delay,8,6,6
+Q3.3 asymmetric stakes,9,5,5
+Q3.4 noisy cost planning,18,11,11
+Q5.1 multi-agent cascades,18,12,11

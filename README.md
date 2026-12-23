@@ -1,39 +1,55 @@
-# Temporal Dark Forest: Spatial vs. Asynchronous-Cognition Experiments
+# Temporal Dark Forest (`v3.0`)
 
-Reproducible pure-Python implementation of the **Classical (*Three-Body Problem*) Dark Forest baseline** and the **Temporal Dark Forest** repeated-game experiments, ablations, robustness checks, and paper.
+Reproducible simulation code, raw CSV outputs, vector figures, unit tests, and the plain-language research paper ([`docs/temporal_dark_forest_paper_v3.pdf`](docs/temporal_dark_forest_paper_v3.pdf)) investigating when **thinking faster than a counterpart** helps vs. hurts cooperation under delayed communication.
 
-The project asks whether asynchronous cognition — agents updating beliefs and policies at different rates, under communication delay — can destabilize cooperation in the same way spatial separation and suspicion destabilize contact in the classical Dark Forest setting.
+## Key Finding in Plain English
+
+Speed alone never causes conflict — acting on **stale information** does.
+
+- On balanced-pie Stag Hunt (`R=1.6`), extra thinking **helps** at instant feedback (`d=0`: `+0.0244`, `p_holm < 0.0001`, `n=500` unseen seed pairs) and **hurts** under `1–6` rounds of lag (`d*=1`: `-0.119`, `d=2`: `-0.0731`, `p_holm < 0.0001`).
+- The lag penalty disappears on finer grids (`7x7`, `9x9`), small continuous steps (`eta <= 0.30`), noisy cost planning (`sigma >= 0.10`), fast-forgetting beliefs (`h >= 0.20`), and `25%` periodic disclosure.
+- **`burst_compute`** (same total compute in periodic bursts) wins every mitigation metric in both two-agent (`0.496 -> 0.804` cooperation at `d=2`) and `3`/`5`-node networks.
 
 ## Quick Start
 
-The simulations use **Python 3.10+** and the standard library. `matplotlib` is only needed to regenerate the robustness figures.
+The simulations use **Python 3.10+** and the standard library. `matplotlib` is only needed to regenerate figures.
 
-Run the tests:
+Verify all 15 unit tests:
 
 ```bash
-python3 -m unittest -v test_resource_game_experiment.py
-python3 -m unittest -v test_exp1_simulator.py
+python3 -m unittest test_resource_game_experiment.py test_exp1_simulator.py test_fast_markov_engine.py
 ```
 
-Install the optional plotting dependency and reproduce the archived experiment suite:
+Install the optional plotting dependency and reproduce the original experiment suite:
 
 ```bash
 python3 -m pip install -r requirements.txt
 python3 run_all.py
 ```
 
-> **Note:** `run_all.py` reruns the experiments and writes into `runs/`, replacing the archived outputs and figures in a local checkout. Copy or commit anything you want to preserve before rerunning it.
+> **Note:** `run_all.py` reruns the original experiments and writes into `runs/`, replacing archived outputs and figures in a local checkout. The v3 queue scripts below each write to their own `runs/queue_*/` folder. Copy or commit anything you want to preserve before rerunning.
 
-## Key Results Summary
+## Key Scripts & Run Folders
 
-- **Classical baseline (`classical_dark_forest.py`, 3,300 encounters):** Strictly benevolent pairs still strike **97.0%** of the time at `d=8, k=(2,2)`, vs. **0.0%** at `d=0` or `p_hostile=0`.
-- **Shared-pool resource pilot (`resource_game_experiment.py`, 288 episodes):** Documents the exhaustion trap (89.5%–98.4% no-op rounds).
-- **Prisoner's Dilemma (`exp1_simulator.py`, 792 episodes):** `reveal_policy` increases mutual defection (0.831 → 0.931), showing finite-horizon dominance rather than uncertainty alone.
-- **Stag Hunt ablations (`stag_hunt_ablation_sweep.py`, 1,440 episodes):** `reveal_policy` achieves **91.0%** mutual cooperation at `ρ=20, d=2`; opaque `baseline` collapses to **0.2%**; `burst_compute` recovers **8.1%**.
-- **Fixed-pie knife-edge sweep (`balanced_pie_phase_sweep.py`, 6,000 main episodes, n=200 pairs/cell):** In `1.5 ≤ R < 2.0`, async cognition (`ρ=20`) **helps** at `d=0` (`Δ=+0.0167, p_holm=0.0081`) and **hurts** at `d=2` (`Δ=-0.0588, bootstrap 95% CI [-0.1101, -0.0086], p_raw=0.0245, p_holm=0.0982`).
-- **Robustness suite (`robustness_pipeline.py`):** **15/15** parameter-sensitivity settings preserve the sign flip across lookahead, discount, switching cost, hazard, and tremble.
+### v3 queue experiments
 
-## Experiments
+- `fast_markov_engine.py` — precomputed exact 4x4 Markov lookup engine (Queue 1.1)
+- `queue1_2_matched_coverage.py` → `runs/queue_1_2_matched_coverage/`
+- `queue1_3_delay_speed_heatmap.py` → `runs/queue_1_3_delay_speed_heatmap/`
+- `queue2_1_continuous_policies.py` → `runs/queue_2_1_continuous_policies/`
+- `queue2_2_memory1_strategies.py` → `runs/queue_2_2_memory1_strategies/`
+- `queue2_3_belief_stress_test.py` → `runs/queue_2_3_belief_stress_test/`
+- `queue3_1_partial_transparency.py` → `runs/queue_3_1_partial_transparency/`
+- `queue3_2_channel_noise.py` → `runs/queue_3_2_channel_noise/`
+- `queue3_3_asymmetry.py` → `runs/queue_3_3_asymmetry/`
+- `queue3_4_noisy_planning_sweep.py` → `runs/queue_3_4_noisy_planning_sweep/`
+- `queue4_mitigations.py` → `runs/queue_4_mitigations/`
+- `queue5_1_multiagent_ring.py` → `runs/queue_5_1_multiagent_cascades/`
+- `solidification_suite.py` → `runs/solidification_suite/`
+- `docs/Q5_EXPERIMENT_PLAN.md` — deferred low-cost LLM-agent pilot protocol (Queue 5.2)
+- `docs/TEMPORAL_DARK_FOREST_MASTER_QUEUE.md` — master experiment queue
+
+### Original experiments
 
 | Script | Purpose |
 | --- | --- |
@@ -49,19 +65,14 @@ python3 run_all.py
 
 ## Repository Layout
 
-- `docs/temporal_dark_forest_paper_v2.pdf` — Compiled 6-page research paper with embedded vector figures
-- `docs/temporal_dark_forest_paper_v2.tex` — LaTeX source for the paper
+- `docs/temporal_dark_forest_paper_v3.pdf` / `.tex` — Current (v3) research paper and LaTeX source
+- `docs/temporal_dark_forest_paper_v2.pdf` / `.tex` — Previous (v2) paper and LaTeX source
 - `docs/TEMPORAL_DARK_FOREST_BLOG_POST.md` — Detailed public-facing blog post
 - `docs/TEMPORAL_DARK_FOREST_RESULTS_ARCHIVE.md` — Verified numerical archive
 - `docs/TEMPORAL_DARK_FOREST_THEORY_HANDOFF.md` — Theory-first experimental reconstruction guide
-- `runs/` — Pre-computed CSVs, Markdown reports, a sample JSONL trace, and vector PDF/PNG figures
-- `test_exp1_simulator.py` — Unit tests for the Prisoner's Dilemma simulator
-- `test_resource_game_experiment.py` — Unit tests for the shared-resource experiment
-
-## Documentation
-
-Start with the [blog post](docs/TEMPORAL_DARK_FOREST_BLOG_POST.md) for the narrative version, the [results archive](docs/TEMPORAL_DARK_FOREST_RESULTS_ARCHIVE.md) for the verified numbers, or the [theory handoff](docs/TEMPORAL_DARK_FOREST_THEORY_HANDOFF.md) for the full reconstruction guide.
+- `runs/` — Pre-computed CSVs, JSON summaries, Markdown reports, a sample JSONL trace, and vector PDF/PNG figures
+- `CITATION.cff` — Citation metadata
 
 ## License
 
-No license has been selected for this repository yet.
+MIT for code; CC-BY-4.0 for paper, figures, and CSV datasets (see [`LICENSE`](LICENSE)).
