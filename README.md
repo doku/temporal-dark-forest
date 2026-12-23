@@ -1,4 +1,4 @@
-# Temporal Dark Forest (`v3.0`)
+# Temporal Dark Forest: When AI Chooses to Cooperate (`v3.0`)
 
 Reproducible simulation code, raw CSV outputs, vector figures, unit tests, and the plain-language research paper ([`docs/temporal_dark_forest_paper_v3.pdf`](docs/temporal_dark_forest_paper_v3.pdf)) investigating when **thinking faster than a counterpart** helps vs. hurts cooperation under delayed communication.
 
@@ -67,7 +67,8 @@ python3 run_all.py
 
 - `docs/temporal_dark_forest_paper_v3.pdf` / `.tex` — Current (v3) research paper and LaTeX source
 - `docs/temporal_dark_forest_paper_v2.pdf` / `.tex` — Previous (v2) paper and LaTeX source
-- `docs/TEMPORAL_DARK_FOREST_BLOG_POST.md` — Detailed public-facing blog post
+- `docs/TEMPORAL_DARK_FOREST_BLOG_POST_V2.md` / `.html` — Current public-facing blog post (Markdown and standalone HTML)
+- `docs/TEMPORAL_DARK_FOREST_BLOG_POST.md` — Earlier detailed blog post
 - `docs/TEMPORAL_DARK_FOREST_RESULTS_ARCHIVE.md` — Verified numerical archive
 - `docs/TEMPORAL_DARK_FOREST_THEORY_HANDOFF.md` — Theory-first experimental reconstruction guide
 - `runs/` — Pre-computed CSVs, JSON summaries, Markdown reports, a sample JSONL trace, and vector PDF/PNG figures
