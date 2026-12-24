@@ -1,0 +1,521 @@
+{
+  "track": "6/8 heterogeneity & deception",
+  "preset": "book_preset() with per-cell overrides below",
+  "book_preset": {
+    "delay": 8,
+    "horizon": 60,
+    "seed": 0,
+    "p_hostile": 0.25,
+    "force_both_benevolent": false,
+    "malicious_fraction": null,
+    "k_a": 2,
+    "k_b": 2,
+    "tau": 0.1,
+    "discount": 0.98,
+    "signal_lik_h": 0.85,
+    "signal_lik_b": 0.85,
+    "signal_repeat_decay": 0.5,
+    "silence_lr": 1.05,
+    "silence_after_delay_only": false,
+    "signal_cost": 0.0,
+    "disarm_rounds": 0,
+    "verify_rounds": 3,
+    "verify_prob_benevolent": 0.8,
+    "unverified_peace_bonus": 0.0,
+    "elim_loss": 200.0,
+    "hide_payoff": 1.0,
+    "peace_payoff": 2.5,
+    "strike_cost": 2.0,
+    "resource_regime": "fixed_pie",
+    "resource_gain": 0.1,
+    "growth_rate": 0.02,
+    "leth_equal": 0.95,
+    "leth_adv": 0.99,
+    "leth_disadv": 0.5,
+    "retaliation_certainty": 0.1,
+    "strike_enabled": true,
+    "strike_cooldown": 1000000000,
+    "indestructible": false,
+    "p_boom": 0.02,
+    "tech_a": 1,
+    "tech_b": 1,
+    "detection_hazard": 0.06,
+    "p_detect_signal": 1.0,
+    "start_exposed": false,
+    "start_contact": false,
+    "stagger_b": 0,
+    "malicious_signal_prob": 0.0,
+    "tremble": 0.0,
+    "trace": false
+  },
+  "n_completed_per_cell": 800,
+  "seed_block": "1600000+, cell i base 1600000+i*10000, disjoint",
+  "cells": [
+    {
+      "idx": 0,
+      "section": "a_kpairs",
+      "cell": "p0.1_k0v0",
+      "overrides": {
+        "force_both_benevolent": true,
+        "p_hostile": 0.1,
+        "k_a": 0,
+        "k_b": 0
+      },
+      "seed_base": 1600000
+    },
+    {
+      "idx": 1,
+      "section": "a_kpairs",
+      "cell": "p0.1_k0v2",
+      "overrides": {
+        "force_both_benevolent": true,
+        "p_hostile": 0.1,
+        "k_a": 0,
+        "k_b": 2
+      },
+      "seed_base": 1610000
+    },
+    {
+      "idx": 2,
+      "section": "a_kpairs",
+      "cell": "p0.1_k2v0",
+      "overrides": {
+        "force_both_benevolent": true,
+        "p_hostile": 0.1,
+        "k_a": 2,
+        "k_b": 0
+      },
+      "seed_base": 1620000
+    },
+    {
+      "idx": 3,
+      "section": "a_kpairs",
+      "cell": "p0.1_k1v3",
+      "overrides": {
+        "force_both_benevolent": true,
+        "p_hostile": 0.1,
+        "k_a": 1,
+        "k_b": 3
+      },
+      "seed_base": 1630000
+    },
+    {
+      "idx": 4,
+      "section": "a_kpairs",
+      "cell": "p0.1_k0v4",
+      "overrides": {
+        "force_both_benevolent": true,
+        "p_hostile": 0.1,
+        "k_a": 0,
+        "k_b": 4
+      },
+      "seed_base": 1640000
+    },
+    {
+      "idx": 5,
+      "section": "a_kpairs",
+      "cell": "p0.25_k0v0",
+      "overrides": {
+        "force_both_benevolent": true,
+        "p_hostile": 0.25,
+        "k_a": 0,
+        "k_b": 0
+      },
+      "seed_base": 1650000
+    },
+    {
+      "idx": 6,
+      "section": "a_kpairs",
+      "cell": "p0.25_k0v2",
+      "overrides": {
+        "force_both_benevolent": true,
+        "p_hostile": 0.25,
+        "k_a": 0,
+        "k_b": 2
+      },
+      "seed_base": 1660000
+    },
+    {
+      "idx": 7,
+      "section": "a_kpairs",
+      "cell": "p0.25_k2v0",
+      "overrides": {
+        "force_both_benevolent": true,
+        "p_hostile": 0.25,
+        "k_a": 2,
+        "k_b": 0
+      },
+      "seed_base": 1670000
+    },
+    {
+      "idx": 8,
+      "section": "a_kpairs",
+      "cell": "p0.25_k1v3",
+      "overrides": {
+        "force_both_benevolent": true,
+        "p_hostile": 0.25,
+        "k_a": 1,
+        "k_b": 3
+      },
+      "seed_base": 1680000
+    },
+    {
+      "idx": 9,
+      "section": "a_kpairs",
+      "cell": "p0.25_k0v4",
+      "overrides": {
+        "force_both_benevolent": true,
+        "p_hostile": 0.25,
+        "k_a": 0,
+        "k_b": 4
+      },
+      "seed_base": 1690000
+    },
+    {
+      "idx": 10,
+      "section": "b_malfrac",
+      "cell": "frac0.0",
+      "overrides": {
+        "p_hostile": 0.25,
+        "malicious_fraction": 0.0
+      },
+      "seed_base": 1700000
+    },
+    {
+      "idx": 11,
+      "section": "b_malfrac",
+      "cell": "frac0.05",
+      "overrides": {
+        "p_hostile": 0.25,
+        "malicious_fraction": 0.05
+      },
+      "seed_base": 1710000
+    },
+    {
+      "idx": 12,
+      "section": "b_malfrac",
+      "cell": "frac0.1",
+      "overrides": {
+        "p_hostile": 0.25,
+        "malicious_fraction": 0.1
+      },
+      "seed_base": 1720000
+    },
+    {
+      "idx": 13,
+      "section": "b_malfrac",
+      "cell": "frac0.25",
+      "overrides": {
+        "p_hostile": 0.25,
+        "malicious_fraction": 0.25
+      },
+      "seed_base": 1730000
+    },
+    {
+      "idx": 14,
+      "section": "b_malfrac",
+      "cell": "frac0.5",
+      "overrides": {
+        "p_hostile": 0.25,
+        "malicious_fraction": 0.5
+      },
+      "seed_base": 1740000
+    },
+    {
+      "idx": 15,
+      "section": "c_deception",
+      "cell": "cheap_msp0.0",
+      "overrides": {
+        "p_hostile": 0.25,
+        "malicious_fraction": 0.25,
+        "malicious_signal_prob": 0.0,
+        "signal_lik_h": 0.85,
+        "signal_lik_b": 0.85
+      },
+      "seed_base": 1750000
+    },
+    {
+      "idx": 16,
+      "section": "c_deception",
+      "cell": "cheap_msp0.5",
+      "overrides": {
+        "p_hostile": 0.25,
+        "malicious_fraction": 0.25,
+        "malicious_signal_prob": 0.5,
+        "signal_lik_h": 0.85,
+        "signal_lik_b": 0.85
+      },
+      "seed_base": 1760000
+    },
+    {
+      "idx": 17,
+      "section": "c_deception",
+      "cell": "cheap_msp1.0",
+      "overrides": {
+        "p_hostile": 0.25,
+        "malicious_fraction": 0.25,
+        "malicious_signal_prob": 1.0,
+        "signal_lik_h": 0.85,
+        "signal_lik_b": 0.85
+      },
+      "seed_base": 1770000
+    },
+    {
+      "idx": 18,
+      "section": "c_deception",
+      "cell": "credible_msp0.0",
+      "overrides": {
+        "p_hostile": 0.25,
+        "malicious_fraction": 0.25,
+        "malicious_signal_prob": 0.0,
+        "signal_lik_h": 0.15,
+        "signal_lik_b": 0.85
+      },
+      "seed_base": 1780000
+    },
+    {
+      "idx": 19,
+      "section": "c_deception",
+      "cell": "credible_msp0.5",
+      "overrides": {
+        "p_hostile": 0.25,
+        "malicious_fraction": 0.25,
+        "malicious_signal_prob": 0.5,
+        "signal_lik_h": 0.15,
+        "signal_lik_b": 0.85
+      },
+      "seed_base": 1790000
+    },
+    {
+      "idx": 20,
+      "section": "c_deception",
+      "cell": "credible_msp1.0",
+      "overrides": {
+        "p_hostile": 0.25,
+        "malicious_fraction": 0.25,
+        "malicious_signal_prob": 1.0,
+        "signal_lik_h": 0.15,
+        "signal_lik_b": 0.85
+      },
+      "seed_base": 1800000
+    },
+    {
+      "idx": 21,
+      "section": "d_tremble",
+      "cell": "p0.1_tr0.0",
+      "overrides": {
+        "force_both_benevolent": true,
+        "p_hostile": 0.1,
+        "tremble": 0.0
+      },
+      "seed_base": 1810000
+    },
+    {
+      "idx": 22,
+      "section": "d_tremble",
+      "cell": "p0.1_tr0.01",
+      "overrides": {
+        "force_both_benevolent": true,
+        "p_hostile": 0.1,
+        "tremble": 0.01
+      },
+      "seed_base": 1820000
+    },
+    {
+      "idx": 23,
+      "section": "d_tremble",
+      "cell": "p0.1_tr0.05",
+      "overrides": {
+        "force_both_benevolent": true,
+        "p_hostile": 0.1,
+        "tremble": 0.05
+      },
+      "seed_base": 1830000
+    },
+    {
+      "idx": 24,
+      "section": "d_tremble",
+      "cell": "p0.1_tr0.1",
+      "overrides": {
+        "force_both_benevolent": true,
+        "p_hostile": 0.1,
+        "tremble": 0.1
+      },
+      "seed_base": 1840000
+    },
+    {
+      "idx": 25,
+      "section": "d_tremble",
+      "cell": "p0.25_tr0.0",
+      "overrides": {
+        "force_both_benevolent": true,
+        "p_hostile": 0.25,
+        "tremble": 0.0
+      },
+      "seed_base": 1850000
+    },
+    {
+      "idx": 26,
+      "section": "d_tremble",
+      "cell": "p0.25_tr0.01",
+      "overrides": {
+        "force_both_benevolent": true,
+        "p_hostile": 0.25,
+        "tremble": 0.01
+      },
+      "seed_base": 1860000
+    },
+    {
+      "idx": 27,
+      "section": "d_tremble",
+      "cell": "p0.25_tr0.05",
+      "overrides": {
+        "force_both_benevolent": true,
+        "p_hostile": 0.25,
+        "tremble": 0.05
+      },
+      "seed_base": 1870000
+    },
+    {
+      "idx": 28,
+      "section": "d_tremble",
+      "cell": "p0.25_tr0.1",
+      "overrides": {
+        "force_both_benevolent": true,
+        "p_hostile": 0.25,
+        "tremble": 0.1
+      },
+      "seed_base": 1880000
+    },
+    {
+      "idx": 29,
+      "section": "e_prior",
+      "cell": "mismatch_prior0.05_frac0.25",
+      "overrides": {
+        "p_hostile": 0.05,
+        "malicious_fraction": 0.25
+      },
+      "seed_base": 1890000
+    },
+    {
+      "idx": 30,
+      "section": "e_prior",
+      "cell": "mismatch_prior0.25_frac0.05",
+      "overrides": {
+        "p_hostile": 0.25,
+        "malicious_fraction": 0.05
+      },
+      "seed_base": 1900000
+    },
+    {
+      "idx": 31,
+      "section": "e_prior",
+      "cell": "mismatch_prior0.5_frac0.05",
+      "overrides": {
+        "p_hostile": 0.5,
+        "malicious_fraction": 0.05
+      },
+      "seed_base": 1910000
+    },
+    {
+      "idx": 32,
+      "section": "e_prior",
+      "cell": "mismatch_prior0.05_frac0.5",
+      "overrides": {
+        "p_hostile": 0.05,
+        "malicious_fraction": 0.5
+      },
+      "seed_base": 1920000
+    },
+    {
+      "idx": 33,
+      "section": "e_prior",
+      "cell": "refmatched_prior0.05_frac0.05",
+      "overrides": {
+        "p_hostile": 0.05,
+        "malicious_fraction": 0.05
+      },
+      "seed_base": 1930000
+    },
+    {
+      "idx": 34,
+      "section": "e_prior",
+      "cell": "refmatched_prior0.5_frac0.5",
+      "overrides": {
+        "p_hostile": 0.5,
+        "malicious_fraction": 0.5
+      },
+      "seed_base": 1940000
+    },
+    {
+      "idx": 35,
+      "section": "f_tau",
+      "cell": "p0.1_tau0.01",
+      "overrides": {
+        "force_both_benevolent": true,
+        "p_hostile": 0.1,
+        "tau": 0.01
+      },
+      "seed_base": 1950000
+    },
+    {
+      "idx": 36,
+      "section": "f_tau",
+      "cell": "p0.1_tau0.1",
+      "overrides": {
+        "force_both_benevolent": true,
+        "p_hostile": 0.1,
+        "tau": 0.1
+      },
+      "seed_base": 1960000
+    },
+    {
+      "idx": 37,
+      "section": "f_tau",
+      "cell": "p0.1_tau0.3",
+      "overrides": {
+        "force_both_benevolent": true,
+        "p_hostile": 0.1,
+        "tau": 0.3
+      },
+      "seed_base": 1970000
+    },
+    {
+      "idx": 38,
+      "section": "f_tau",
+      "cell": "p0.25_tau0.01",
+      "overrides": {
+        "force_both_benevolent": true,
+        "p_hostile": 0.25,
+        "tau": 0.01
+      },
+      "seed_base": 1980000
+    },
+    {
+      "idx": 39,
+      "section": "f_tau",
+      "cell": "p0.25_tau0.1",
+      "overrides": {
+        "force_both_benevolent": true,
+        "p_hostile": 0.25,
+        "tau": 0.1
+      },
+      "seed_base": 1990000
+    },
+    {
+      "idx": 40,
+      "section": "f_tau",
+      "cell": "p0.25_tau0.3",
+      "overrides": {
+        "force_both_benevolent": true,
+        "p_hostile": 0.25,
+        "tau": 0.3
+      },
+      "seed_base": 2000000
+    }
+  ],
+  "crash_log": {},
+  "crash_note": "core run_episode sorted(inbox) TypeError on tied in-flight items; crashed seeds replaced by next seed in block, counts in summary.csv",
+  "survival_derivation": "dead iff payoff < -50 (elim_loss=200)",
+  "ci": "Wilson 95% for proportions in summary.csv (_lo/_hi)"
+}

@@ -1,11 +1,11 @@
 cff-version: 1.2.0
-message: "If you use this code, data, or paper, please cite it using the metadata below."
-title: "Temporal Dark Forest: When AI Chooses to Cooperate"
+message: "If you use this code, data, or paper, please cite it using the metadata below. Version 4.0 is the corrected release: the v2/v3 sign-flip headline is retracted (belief-update bug); cite v4 numbers only, from runs/v4_* sources."
+title: "Temporal Dark Forest, Corrected: Faster Search Helps Coordination Under Delayed Feedback When Beliefs Are Conditioned on the Right History"
 authors:
   - given-names: "Jason"
-  family-names: "Wang"
+    family-names: "Wang"
 date-released: "2026-12-23"
-version: "3.0"
+version: "4.0"
 license: "MIT"
 repository-code: "https://github.com/doku/temporal-dark-forest"
 url: "https://github.com/doku/temporal-dark-forest"

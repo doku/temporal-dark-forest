@@ -24,6 +24,15 @@ SOFTWARE.
 
 Paper & Generated Datasets (CC-BY-4.0)
 
-The manuscript (`docs/temporal_dark_forest_paper_v2.pdf`, `.tex`), figures,
-and generated CSV outputs under `runs/` are licensed under the Creative Commons
-Attribution 4.0 International License (CC-BY-4.0).
+The v4 manuscript (`docs/temporal_dark_forest_paper_v4.tex`, and any
+PDF built from it), the v4 blog post
+(`docs/TEMPORAL_DARK_FOREST_BLOG_POST_V4.md`), figures, and generated
+CSV outputs under `runs/` are licensed under the Creative Commons
+Attribution 4.0 International License (CC-BY-4.0). The superseded
+v2/v3 manuscripts retained for provenance in `docs/archive/`
+(`temporal_dark_forest_paper_v2.pdf` / `.tex`,
+`temporal_dark_forest_paper_v3.pdf` / `.tex`, with their SUPERSEDED
+banner files) and the bannered historical blog posts / results
+archive in `docs/` remain CC-BY-4.0 as historical documents; their
+retracted findings must not be cited as current results (see the
+correction notice in `README.md`).

@@ -1,0 +1,9 @@
+498 cells, 285000 episodes
+wrote cells.csv episodes.csv.gz config.json
+asym_tech 48 cells
+boom_horizon 54 cells
+boom_main 84 cells
+corners 192 cells
+deception 60 cells
+mad 48 cells
+tremble 12 cells

@@ -1,0 +1,356 @@
+== BOOM MAIN strike rate (n=500) ==
+p0.1 d2 a0.0: 0.024 0.024 0.024 0.022 0.022 0.016 0.016
+p0.1 d2 a1.0: 0.024 0.024 0.024 0.022 0.028 0.032 0.038
+  slope pb0.02-0 p0.1 d2 a0.0: +0.000 [+0.000,+0.000]
+  slope pb0.02-0 p0.1 d2 a1.0: +0.000 [+0.000,+0.000]
+  alpha effect pb0.02 p0.1 d2: +0.000 [+0.000,+0.000]
+  slope pb0.1-0 p0.1 d2 a0.0: -0.002 [-0.006,+0.002]
+  slope pb0.1-0 p0.1 d2 a1.0: +0.004 [-0.004,+0.012]
+  alpha effect pb0.1 p0.1 d2: +0.006 [-0.001,+0.013]
+  slope pb0.2-0 p0.1 d2 a0.0: -0.008 [-0.016,-0.000]
+  slope pb0.2-0 p0.1 d2 a1.0: +0.008 [-0.006,+0.022]
+  alpha effect pb0.2 p0.1 d2: +0.016 [+0.005,+0.027]
+  slope pb0.3-0 p0.1 d2 a0.0: -0.008 [-0.016,-0.000]
+  slope pb0.3-0 p0.1 d2 a1.0: +0.014 [-0.000,+0.028]
+  alpha effect pb0.3 p0.1 d2: +0.022 [+0.009,+0.035]
+p0.1 d8 a0.0: 0.272 0.266 0.260 0.236 0.220 0.196 0.166
+p0.1 d8 a1.0: 0.272 0.266 0.280 0.262 0.260 0.234 0.218
+  slope pb0.02-0 p0.1 d8 a0.0: -0.012 [-0.022,-0.002]
+  slope pb0.02-0 p0.1 d8 a1.0: +0.008 [-0.008,+0.024]
+  alpha effect pb0.02 p0.1 d8: +0.020 [+0.007,+0.033]
+  slope pb0.1-0 p0.1 d8 a0.0: -0.052 [-0.071,-0.033]
+  slope pb0.1-0 p0.1 d8 a1.0: -0.012 [-0.037,+0.013]
+  alpha effect pb0.1 p0.1 d8: +0.040 [+0.023,+0.057]
+  slope pb0.2-0 p0.1 d8 a0.0: -0.076 [-0.099,-0.053]
+  slope pb0.2-0 p0.1 d8 a1.0: -0.038 [-0.064,-0.012]
+  alpha effect pb0.2 p0.1 d8: +0.038 [+0.021,+0.055]
+  slope pb0.3-0 p0.1 d8 a0.0: -0.106 [-0.133,-0.079]
+  slope pb0.3-0 p0.1 d8 a1.0: -0.054 [-0.083,-0.025]
+  alpha effect pb0.3 p0.1 d8: +0.052 [+0.032,+0.072]
+p0.1 d20 a0.0: 0.684 0.654 0.586 0.526 0.450 0.442 0.412
+p0.1 d20 a1.0: 0.684 0.656 0.610 0.580 0.518 0.506 0.474
+  slope pb0.02-0 p0.1 d20 a0.0: -0.098 [-0.124,-0.072]
+  slope pb0.02-0 p0.1 d20 a1.0: -0.074 [-0.101,-0.047]
+  alpha effect pb0.02 p0.1 d20: +0.024 [+0.009,+0.039]
+  slope pb0.1-0 p0.1 d20 a0.0: -0.234 [-0.271,-0.197]
+  slope pb0.1-0 p0.1 d20 a1.0: -0.166 [-0.202,-0.130]
+  alpha effect pb0.1 p0.1 d20: +0.068 [+0.046,+0.090]
+  slope pb0.2-0 p0.1 d20 a0.0: -0.242 [-0.280,-0.204]
+  slope pb0.2-0 p0.1 d20 a1.0: -0.178 [-0.212,-0.144]
+  alpha effect pb0.2 p0.1 d20: +0.064 [+0.043,+0.085]
+  slope pb0.3-0 p0.1 d20 a0.0: -0.272 [-0.311,-0.233]
+  slope pb0.3-0 p0.1 d20 a1.0: -0.210 [-0.247,-0.173]
+  alpha effect pb0.3 p0.1 d20: +0.062 [+0.041,+0.083]
+p0.25 d2 a0.0: 0.816 0.758 0.686 0.606 0.560 0.540 0.494
+p0.25 d2 a1.0: 0.816 0.758 0.698 0.632 0.596 0.622 0.644
+  slope pb0.02-0 p0.25 d2 a0.0: -0.130 [-0.161,-0.099]
+  slope pb0.02-0 p0.25 d2 a1.0: -0.118 [-0.148,-0.088]
+  alpha effect pb0.02 p0.25 d2: +0.012 [+0.002,+0.022]
+  slope pb0.1-0 p0.25 d2 a0.0: -0.256 [-0.303,-0.209]
+  slope pb0.1-0 p0.25 d2 a1.0: -0.220 [-0.266,-0.174]
+  alpha effect pb0.1 p0.25 d2: +0.036 [+0.011,+0.061]
+  slope pb0.2-0 p0.25 d2 a0.0: -0.276 [-0.327,-0.225]
+  slope pb0.2-0 p0.25 d2 a1.0: -0.194 [-0.243,-0.145]
+  alpha effect pb0.2 p0.25 d2: +0.082 [+0.043,+0.121]
+  slope pb0.3-0 p0.25 d2 a0.0: -0.322 [-0.372,-0.272]
+  slope pb0.3-0 p0.25 d2 a1.0: -0.172 [-0.219,-0.125]
+  alpha effect pb0.3 p0.25 d2: +0.150 [+0.107,+0.193]
+p0.25 d8 a0.0: 0.882 0.830 0.746 0.684 0.656 0.602 0.608
+p0.25 d8 a1.0: 0.882 0.836 0.766 0.754 0.752 0.694 0.698
+  slope pb0.02-0 p0.25 d8 a0.0: -0.136 [-0.168,-0.104]
+  slope pb0.02-0 p0.25 d8 a1.0: -0.116 [-0.146,-0.086]
+  alpha effect pb0.02 p0.25 d8: +0.020 [+0.005,+0.035]
+  slope pb0.1-0 p0.25 d8 a0.0: -0.226 [-0.268,-0.184]
+  slope pb0.1-0 p0.25 d8 a1.0: -0.130 [-0.167,-0.093]
+  alpha effect pb0.1 p0.25 d8: +0.096 [+0.066,+0.126]
+  slope pb0.2-0 p0.25 d8 a0.0: -0.280 [-0.324,-0.236]
+  slope pb0.2-0 p0.25 d8 a1.0: -0.188 [-0.227,-0.149]
+  alpha effect pb0.2 p0.25 d8: +0.092 [+0.058,+0.126]
+  slope pb0.3-0 p0.25 d8 a0.0: -0.274 [-0.319,-0.229]
+  slope pb0.3-0 p0.25 d8 a1.0: -0.184 [-0.224,-0.144]
+  alpha effect pb0.3 p0.25 d8: +0.090 [+0.053,+0.127]
+p0.25 d20 a0.0: 0.962 0.948 0.888 0.864 0.844 0.814 0.816
+p0.25 d20 a1.0: 0.962 0.952 0.912 0.896 0.870 0.870 0.838
+  slope pb0.02-0 p0.25 d20 a0.0: -0.074 [-0.097,-0.051]
+  slope pb0.02-0 p0.25 d20 a1.0: -0.050 [-0.072,-0.028]
+  alpha effect pb0.02 p0.25 d20: +0.024 [+0.009,+0.039]
+  slope pb0.1-0 p0.25 d20 a0.0: -0.118 [-0.149,-0.087]
+  slope pb0.1-0 p0.25 d20 a1.0: -0.092 [-0.118,-0.066]
+  alpha effect pb0.1 p0.25 d20: +0.026 [+0.002,+0.050]
+  slope pb0.2-0 p0.25 d20 a0.0: -0.148 [-0.181,-0.115]
+  slope pb0.2-0 p0.25 d20 a1.0: -0.092 [-0.118,-0.066]
+  alpha effect pb0.2 p0.25 d20: +0.056 [+0.032,+0.080]
+  slope pb0.3-0 p0.25 d20 a0.0: -0.146 [-0.177,-0.115]
+  slope pb0.3-0 p0.25 d20 a1.0: -0.124 [-0.153,-0.095]
+  alpha effect pb0.3 p0.25 d20: +0.022 [-0.000,+0.044]
+sanity alpha@pb0 p0.1 d2: +0.000
+sanity alpha@pb0 p0.1 d8: +0.000
+sanity alpha@pb0 p0.1 d20: +0.000
+sanity alpha@pb0 p0.25 d2: +0.000
+sanity alpha@pb0 p0.25 d8: +0.000
+sanity alpha@pb0 p0.25 d20: +0.000
+boom_main striker ahead share a0.0 (pb>=.02, pooled): 0.180 (k=7001)
+boom_main striker equal share a0.0 (pb>=.02, pooled): 0.818 (k=7001)
+boom_main striker behind share a0.0 (pb>=.02, pooled): 0.002 (k=7001)
+boom_main striker ahead share a1.0 (pb>=.02, pooled): 0.213 (k=7664)
+boom_main striker equal share a1.0 (pb>=.02, pooled): 0.785 (k=7664)
+boom_main striker behind share a1.0 (pb>=.02, pooled): 0.001 (k=7664)
+
+== BOOM HORIZON (delay8, alpha1) strike ==
+p0.1 pb0.02 a0ref=0.240 H:1:0.242 2:0.242 4:0.246 8:0.260 20:0.276 60:0.288 lagF:8:0.178 20:0.124
+  lagF-lagT p0.1 pb0.02 H8: -0.082 [-0.106,-0.058]
+  lagF-lagT p0.1 pb0.02 H20: -0.152 [-0.184,-0.120]
+p0.1 pb0.1 a0ref=0.204 H:1:0.216 2:0.224 4:0.240 8:0.246 20:0.254 60:0.256 lagF:8:0.112 20:0.172
+  lagF-lagT p0.1 pb0.1 H8: -0.134 [-0.164,-0.104]
+  lagF-lagT p0.1 pb0.1 H20: -0.082 [-0.106,-0.058]
+p0.1 pb0.2 a0ref=0.170 H:1:0.188 2:0.200 4:0.214 8:0.214 20:0.210 60:0.210 lagF:8:0.128 20:0.164
+  lagF-lagT p0.1 pb0.2 H8: -0.086 [-0.111,-0.061]
+  lagF-lagT p0.1 pb0.2 H20: -0.046 [-0.064,-0.028]
+p0.25 pb0.02 a0ref=0.770 H:1:0.770 2:0.774 4:0.792 8:0.806 20:0.820 60:0.820 lagF:8:0.800 20:0.804
+  lagF-lagT p0.25 pb0.02 H8: -0.006 [-0.013,+0.001]
+  lagF-lagT p0.25 pb0.02 H20: -0.016 [-0.030,-0.002]
+p0.25 pb0.1 a0ref=0.680 H:1:0.702 2:0.720 4:0.746 8:0.742 20:0.720 60:0.722 lagF:8:0.722 20:0.688
+  lagF-lagT p0.25 pb0.1 H8: -0.020 [-0.045,+0.005]
+  lagF-lagT p0.25 pb0.1 H20: -0.032 [-0.060,-0.004]
+p0.25 pb0.2 a0ref=0.630 H:1:0.692 2:0.704 4:0.728 8:0.738 20:0.726 60:0.728 lagF:8:0.678 20:0.632
+  lagF-lagT p0.25 pb0.2 H8: -0.060 [-0.092,-0.028]
+  lagF-lagT p0.25 pb0.2 H20: -0.094 [-0.129,-0.059]
+
+== ASYM TECH strike / trailer-first / trailer-before-catchup ==
+p0.1 t(1, 1) a0.0: strike 0.252 0.236 0.192 0.164 trailer1st - - - - trailBeforeCatch - - - - leaderBeforeCatch - - - - catchup - - - -
+p0.1 t(1, 1) a1.0: strike 0.252 0.274 0.244 0.224 trailer1st - - - - trailBeforeCatch - - - - leaderBeforeCatch - - - - catchup - - - -
+  alpha eff p0.1 t(1, 1) pb0.02: +0.038 [+0.021,+0.055]
+  alpha eff p0.1 t(1, 1) pb0.1: +0.052 [+0.033,+0.071]
+  alpha eff p0.1 t(1, 1) pb0.2: +0.060 [+0.039,+0.081]
+p0.1 t(2, 1) a0.0: strike 0.016 0.028 0.050 0.096 trailer1st 0.25 0.29 0.44 0.46 trailBeforeCatch 0.25 0.07 0.04 0.02 leaderBeforeCatch 0.75 0.43 0.16 0.06 catchup 0.00 0.52 0.74 0.83
+p0.1 t(2, 1) a1.0: strike 0.016 0.032 0.084 0.134 trailer1st 0.25 0.25 0.50 0.42 trailBeforeCatch 0.25 0.06 0.02 0.01 leaderBeforeCatch 0.75 0.38 0.14 0.09 catchup 0.00 0.52 0.75 0.83
+  alpha eff p0.1 t(2, 1) pb0.02: +0.004 [-0.002,+0.010]
+  alpha eff p0.1 t(2, 1) pb0.1: +0.034 [+0.018,+0.050]
+  alpha eff p0.1 t(2, 1) pb0.2: +0.038 [+0.020,+0.056]
+p0.1 t(1, 3) a0.0: strike 0.008 0.008 0.012 0.018 trailer1st 0.00 0.00 0.17 0.33 trailBeforeCatch 0.00 0.00 0.00 0.00 leaderBeforeCatch 1.00 1.00 0.67 0.44 catchup 0.00 0.16 0.55 0.66
+p0.1 t(1, 3) a1.0: strike 0.008 0.008 0.022 0.038 trailer1st 0.00 0.00 0.18 0.42 trailBeforeCatch 0.00 0.00 0.00 0.00 leaderBeforeCatch 1.00 1.00 0.45 0.42 catchup 0.00 0.16 0.55 0.66
+  alpha eff p0.1 t(1, 3) pb0.02: +0.000 [+0.000,+0.000]
+  alpha eff p0.1 t(1, 3) pb0.1: +0.010 [+0.001,+0.019]
+  alpha eff p0.1 t(1, 3) pb0.2: +0.020 [+0.008,+0.032]
+p0.25 t(1, 1) a0.0: strike 0.890 0.768 0.680 0.658 trailer1st - - - - trailBeforeCatch - - - - leaderBeforeCatch - - - - catchup - - - -
+p0.25 t(1, 1) a1.0: strike 0.890 0.794 0.724 0.734 trailer1st - - - - trailBeforeCatch - - - - leaderBeforeCatch - - - - catchup - - - -
+  alpha eff p0.25 t(1, 1) pb0.02: +0.026 [+0.007,+0.045]
+  alpha eff p0.25 t(1, 1) pb0.1: +0.044 [+0.012,+0.076]
+  alpha eff p0.25 t(1, 1) pb0.2: +0.076 [+0.042,+0.110]
+p0.25 t(2, 1) a0.0: strike 0.292 0.454 0.592 0.600 trailer1st 0.05 0.37 0.53 0.54 trailBeforeCatch 0.05 0.03 0.02 0.02 leaderBeforeCatch 0.95 0.57 0.38 0.33 catchup 0.00 0.42 0.74 0.78
+p0.25 t(2, 1) a1.0: strike 0.292 0.490 0.700 0.660 trailer1st 0.05 0.29 0.39 0.39 trailBeforeCatch 0.05 0.02 0.01 0.01 leaderBeforeCatch 0.95 0.63 0.46 0.45 catchup 0.00 0.40 0.71 0.76
+  alpha eff p0.25 t(2, 1) pb0.02: +0.036 [+0.009,+0.063]
+  alpha eff p0.25 t(2, 1) pb0.1: +0.108 [+0.068,+0.148]
+  alpha eff p0.25 t(2, 1) pb0.2: +0.060 [+0.020,+0.100]
+p0.25 t(1, 3) a0.0: strike 0.302 0.320 0.444 0.508 trailer1st 0.02 0.08 0.34 0.43 trailBeforeCatch 0.02 0.02 0.01 0.01 leaderBeforeCatch 0.98 0.92 0.65 0.54 catchup 0.00 0.17 0.41 0.58
+p0.25 t(1, 3) a1.0: strike 0.302 0.330 0.500 0.566 trailer1st 0.02 0.10 0.36 0.43 trailBeforeCatch 0.02 0.02 0.01 0.00 leaderBeforeCatch 0.98 0.90 0.63 0.53 catchup 0.00 0.16 0.40 0.60
+  alpha eff p0.25 t(1, 3) pb0.02: +0.010 [-0.000,+0.020]
+  alpha eff p0.25 t(1, 3) pb0.1: +0.056 [+0.032,+0.080]
+  alpha eff p0.25 t(1, 3) pb0.2: +0.058 [+0.029,+0.087]
+
+== CORNERS strike pb 0/.05/.20/.30 and slope pb.30-0 ==
+delay20 p0.1 a0.0: 0.678 0.520 0.424 0.410 slope30 -0.268 [-0.307,-0.229]
+delay20 p0.1 a1.0: 0.678 0.584 0.508 0.498 slope30 -0.180 [-0.217,-0.143]
+  alpha eff delay20 p0.1 pb0.05: +0.064 [+0.043,+0.085]
+  alpha eff delay20 p0.1 pb0.2: +0.084 [+0.059,+0.109]
+  alpha eff delay20 p0.1 pb0.3: +0.088 [+0.063,+0.113]
+delay20 p0.25 a0.0: 0.944 0.826 0.820 0.800 slope30 -0.144 [-0.176,-0.112]
+delay20 p0.25 a1.0: 0.944 0.868 0.842 0.848 slope30 -0.096 [-0.123,-0.069]
+  alpha eff delay20 p0.25 pb0.05: +0.042 [+0.023,+0.061]
+  alpha eff delay20 p0.25 pb0.2: +0.022 [-0.000,+0.044]
+  alpha eff delay20 p0.25 pb0.3: +0.048 [+0.026,+0.070]
+delay40 p0.1 a0.0: 0.966 0.892 0.874 0.860 slope30 -0.106 [-0.133,-0.079]
+delay40 p0.1 a1.0: 0.966 0.890 0.874 0.878 slope30 -0.088 [-0.113,-0.063]
+  alpha eff delay40 p0.1 pb0.05: -0.002 [-0.015,+0.011]
+  alpha eff delay40 p0.1 pb0.2: +0.000 [-0.016,+0.016]
+  alpha eff delay40 p0.1 pb0.3: +0.018 [+0.003,+0.033]
+delay40 p0.25 a0.0: 0.998 0.982 0.962 0.958 slope30 -0.040 [-0.058,-0.022]
+delay40 p0.25 a1.0: 0.998 0.982 0.970 0.962 slope30 -0.036 [-0.053,-0.019]
+  alpha eff delay40 p0.25 pb0.05: +0.000 [-0.008,+0.008]
+  alpha eff delay40 p0.25 pb0.2: +0.008 [+0.000,+0.016]
+  alpha eff delay40 p0.25 pb0.3: +0.004 [-0.006,+0.014]
+elim1000 p0.1 a0.0: 0.832 0.662 0.640 0.610 slope30 -0.222 [-0.266,-0.178]
+elim1000 p0.1 a1.0: 0.832 0.774 0.730 0.710 slope30 -0.122 [-0.162,-0.082]
+  alpha eff elim1000 p0.1 pb0.05: +0.112 [+0.081,+0.143]
+  alpha eff elim1000 p0.1 pb0.2: +0.090 [+0.058,+0.122]
+  alpha eff elim1000 p0.1 pb0.3: +0.100 [+0.068,+0.132]
+elim1000 p0.25 a0.0: 0.856 0.884 0.882 0.888 slope30 +0.032 [-0.000,+0.064]
+elim1000 p0.25 a1.0: 0.856 0.964 0.916 0.896 slope30 +0.040 [+0.007,+0.073]
+  alpha eff elim1000 p0.25 pb0.05: +0.080 [+0.056,+0.104]
+  alpha eff elim1000 p0.25 pb0.2: +0.034 [+0.017,+0.051]
+  alpha eff elim1000 p0.25 pb0.3: +0.008 [-0.004,+0.020]
+elim10000 p0.1 a0.0: 0.000 0.602 0.694 0.744 slope30 +0.744 [+0.706,+0.782]
+elim10000 p0.1 a1.0: 0.000 0.794 0.728 0.670 slope30 +0.670 [+0.629,+0.711]
+  alpha eff elim10000 p0.1 pb0.05: +0.192 [+0.157,+0.227]
+  alpha eff elim10000 p0.1 pb0.2: +0.034 [+0.003,+0.065]
+  alpha eff elim10000 p0.1 pb0.3: -0.074 [-0.097,-0.051]
+elim10000 p0.25 a0.0: 0.000 0.236 0.332 0.364 slope30 +0.364 [+0.322,+0.406]
+elim10000 p0.25 a1.0: 0.000 0.786 0.656 0.452 slope30 +0.452 [+0.408,+0.496]
+  alpha eff elim10000 p0.25 pb0.05: +0.550 [+0.506,+0.594]
+  alpha eff elim10000 p0.25 pb0.2: +0.324 [+0.281,+0.367]
+  alpha eff elim10000 p0.25 pb0.3: +0.088 [+0.050,+0.126]
+peace1.5 p0.1 a0.0: 0.970 0.908 0.878 0.874 slope30 -0.096 [-0.127,-0.065]
+peace1.5 p0.1 a1.0: 0.970 0.906 0.906 0.896 slope30 -0.074 [-0.101,-0.047]
+  alpha eff peace1.5 p0.1 pb0.05: -0.002 [-0.024,+0.020]
+  alpha eff peace1.5 p0.1 pb0.2: +0.028 [-0.002,+0.058]
+  alpha eff peace1.5 p0.1 pb0.3: +0.022 [-0.008,+0.052]
+peace1.5 p0.25 a0.0: 0.992 0.956 0.968 0.974 slope30 -0.018 [-0.034,-0.002]
+peace1.5 p0.25 a1.0: 0.992 0.968 0.968 0.970 slope30 -0.022 [-0.038,-0.006]
+  alpha eff peace1.5 p0.25 pb0.05: +0.012 [-0.003,+0.027]
+  alpha eff peace1.5 p0.25 pb0.2: +0.000 [-0.014,+0.014]
+  alpha eff peace1.5 p0.25 pb0.3: -0.004 [-0.015,+0.007]
+peace1.0 p0.1 a0.0: 1.000 0.998 0.996 1.000 slope30 +0.000 [+0.000,+0.000]
+peace1.0 p0.1 a1.0: 1.000 0.998 0.998 1.000 slope30 +0.000 [+0.000,+0.000]
+  alpha eff peace1.0 p0.1 pb0.05: +0.000 [+0.000,+0.000]
+  alpha eff peace1.0 p0.1 pb0.2: +0.002 [-0.002,+0.006]
+  alpha eff peace1.0 p0.1 pb0.3: +0.000 [+0.000,+0.000]
+peace1.0 p0.25 a0.0: 1.000 0.996 1.000 0.996 slope30 -0.004 [-0.010,+0.002]
+peace1.0 p0.25 a1.0: 1.000 0.998 1.000 0.996 slope30 -0.004 [-0.010,+0.002]
+  alpha eff peace1.0 p0.25 pb0.05: +0.002 [-0.002,+0.006]
+  alpha eff peace1.0 p0.25 pb0.2: +0.000 [+0.000,+0.000]
+  alpha eff peace1.0 p0.25 pb0.3: +0.000 [+0.000,+0.000]
+delay20_elim1000 p0.1 a0.0: 0.916 0.870 0.824 0.828 slope30 -0.088 [-0.120,-0.056]
+delay20_elim1000 p0.1 a1.0: 0.916 0.928 0.874 0.864 slope30 -0.052 [-0.084,-0.020]
+  alpha eff delay20_elim1000 p0.1 pb0.05: +0.058 [+0.035,+0.081]
+  alpha eff delay20_elim1000 p0.1 pb0.2: +0.050 [+0.029,+0.071]
+  alpha eff delay20_elim1000 p0.1 pb0.3: +0.036 [+0.017,+0.055]
+delay20_elim1000 p0.25 a0.0: 0.904 0.944 0.982 0.972 slope30 +0.068 [+0.041,+0.095]
+delay20_elim1000 p0.25 a1.0: 0.904 0.970 0.984 0.968 slope30 +0.064 [+0.038,+0.090]
+  alpha eff delay20_elim1000 p0.25 pb0.05: +0.026 [+0.011,+0.041]
+  alpha eff delay20_elim1000 p0.25 pb0.2: +0.002 [-0.002,+0.006]
+  alpha eff delay20_elim1000 p0.25 pb0.3: -0.004 [-0.012,+0.004]
+delay20_peace1.5 p0.1 a0.0: 1.000 0.968 0.968 0.958 slope30 -0.042 [-0.060,-0.024]
+delay20_peace1.5 p0.1 a1.0: 1.000 0.982 0.968 0.960 slope30 -0.040 [-0.057,-0.023]
+  alpha eff delay20_peace1.5 p0.1 pb0.05: +0.014 [-0.000,+0.028]
+  alpha eff delay20_peace1.5 p0.1 pb0.2: +0.000 [-0.017,+0.017]
+  alpha eff delay20_peace1.5 p0.1 pb0.3: +0.002 [-0.014,+0.018]
+delay20_peace1.5 p0.25 a0.0: 0.998 0.986 0.986 0.978 slope30 -0.020 [-0.033,-0.007]
+delay20_peace1.5 p0.25 a1.0: 0.998 0.990 0.988 0.976 slope30 -0.022 [-0.035,-0.009]
+  alpha eff delay20_peace1.5 p0.25 pb0.05: +0.004 [-0.006,+0.014]
+  alpha eff delay20_peace1.5 p0.25 pb0.2: +0.002 [-0.007,+0.011]
+  alpha eff delay20_peace1.5 p0.25 pb0.3: -0.002 [-0.012,+0.008]
+elim1000_peace1.5 p0.1 a0.0: 0.942 0.960 0.970 0.962 slope30 +0.020 [-0.005,+0.045]
+elim1000_peace1.5 p0.1 a1.0: 0.942 0.980 0.960 0.964 slope30 +0.022 [-0.003,+0.047]
+  alpha eff elim1000_peace1.5 p0.1 pb0.05: +0.020 [+0.004,+0.036]
+  alpha eff elim1000_peace1.5 p0.1 pb0.2: -0.010 [-0.024,+0.004]
+  alpha eff elim1000_peace1.5 p0.1 pb0.3: +0.002 [-0.012,+0.016]
+elim1000_peace1.5 p0.25 a0.0: 0.902 0.968 0.984 0.980 slope30 +0.078 [+0.051,+0.105]
+elim1000_peace1.5 p0.25 a1.0: 0.902 0.986 0.986 0.980 slope30 +0.078 [+0.051,+0.105]
+  alpha eff elim1000_peace1.5 p0.25 pb0.05: +0.018 [+0.006,+0.030]
+  alpha eff elim1000_peace1.5 p0.25 pb0.2: +0.002 [-0.005,+0.009]
+  alpha eff elim1000_peace1.5 p0.25 pb0.3: +0.000 [+0.000,+0.000]
+delay20_elim1000_peace1.5 p0.1 a0.0: 0.952 0.968 0.972 0.978 slope30 +0.026 [+0.006,+0.046]
+delay20_elim1000_peace1.5 p0.1 a1.0: 0.952 0.982 0.972 0.982 slope30 +0.030 [+0.010,+0.050]
+  alpha eff delay20_elim1000_peace1.5 p0.1 pb0.05: +0.014 [+0.001,+0.027]
+  alpha eff delay20_elim1000_peace1.5 p0.1 pb0.2: +0.000 [-0.006,+0.006]
+  alpha eff delay20_elim1000_peace1.5 p0.1 pb0.3: +0.004 [-0.004,+0.012]
+delay20_elim1000_peace1.5 p0.25 a0.0: 0.874 0.984 0.990 0.990 slope30 +0.116 [+0.086,+0.146]
+delay20_elim1000_peace1.5 p0.25 a1.0: 0.874 0.994 0.992 0.992 slope30 +0.118 [+0.089,+0.147]
+  alpha eff delay20_elim1000_peace1.5 p0.25 pb0.05: +0.010 [+0.001,+0.019]
+  alpha eff delay20_elim1000_peace1.5 p0.25 pb0.2: +0.002 [-0.002,+0.006]
+  alpha eff delay20_elim1000_peace1.5 p0.25 pb0.3: +0.002 [-0.002,+0.006]
+leth_disadv0.1 p0.1 a0.0: 0.274 0.232 0.182 0.162 slope30 -0.112 [-0.140,-0.084]
+leth_disadv0.1 p0.1 a1.0: 0.274 0.296 0.250 0.216 slope30 -0.058 [-0.090,-0.026]
+  alpha eff leth_disadv0.1 p0.1 pb0.05: +0.064 [+0.042,+0.086]
+  alpha eff leth_disadv0.1 p0.1 pb0.2: +0.068 [+0.046,+0.090]
+  alpha eff leth_disadv0.1 p0.1 pb0.3: +0.054 [+0.034,+0.074]
+leth_disadv0.1 p0.25 a0.0: 0.896 0.608 0.498 0.478 slope30 -0.418 [-0.464,-0.372]
+leth_disadv0.1 p0.25 a1.0: 0.896 0.724 0.698 0.654 slope30 -0.242 [-0.284,-0.200]
+  alpha eff leth_disadv0.1 p0.25 pb0.05: +0.116 [+0.087,+0.145]
+  alpha eff leth_disadv0.1 p0.25 pb0.2: +0.200 [+0.157,+0.243]
+  alpha eff leth_disadv0.1 p0.25 pb0.3: +0.176 [+0.134,+0.218]
+boom_jump p0.1 a0.0: 0.000 0.000 0.002 0.002 slope30 +0.002 [-0.002,+0.006]
+boom_jump p0.1 a1.0: 0.000 0.002 0.006 0.006 slope30 +0.006 [-0.001,+0.013]
+  alpha eff boom_jump p0.1 pb0.05: +0.002 [-0.002,+0.006]
+  alpha eff boom_jump p0.1 pb0.2: +0.004 [-0.004,+0.012]
+  alpha eff boom_jump p0.1 pb0.3: +0.004 [-0.004,+0.012]
+boom_jump p0.25 a0.0: 0.096 0.070 0.048 0.042 slope30 -0.054 [-0.075,-0.033]
+boom_jump p0.25 a1.0: 0.096 0.126 0.258 0.292 slope30 +0.196 [+0.156,+0.236]
+  alpha eff boom_jump p0.25 pb0.05: +0.056 [+0.034,+0.078]
+  alpha eff boom_jump p0.25 pb0.2: +0.210 [+0.174,+0.246]
+  alpha eff boom_jump p0.25 pb0.3: +0.250 [+0.212,+0.288]
+corner cells with alpha1 slope(pb.3-0)>0: [('elim1000', 0.25, 0.04, 0.007358219232042398, 0.0726417807679576), ('elim10000', 0.1, 0.67, 0.6287427601543759, 0.7112572398456242), ('elim10000', 0.25, 0.452, 0.4083317995486267, 0.49566820045137333), ('delay20_elim1000', 0.25, 0.064, 0.037985821408786494, 0.09001417859121351), ('elim1000_peace1.5', 0.1, 0.022, -0.0030511247032502624, 0.04705112470325026), ('elim1000_peace1.5', 0.25, 0.078, 0.05082614034596863, 0.10517385965403137), ('delay20_elim1000_peace1.5', 0.1, 0.03, 0.00978130788052689, 0.05021869211947311), ('delay20_elim1000_peace1.5', 0.25, 0.118, 0.08862606633155312, 0.14737393366844687), ('boom_jump', 0.1, 0.006, -0.0007760190132064023, 0.012776019013206403), ('boom_jump', 0.25, 0.196, 0.15583156967979983, 0.23616843032020018)]
+
+== MAD p0.25 strike leth x ret ==
+alpha0.0 ret: 0 / 0.1 / 0.5 / 1
+ leth0.35: 0.134 0.052 0.038 0.034  <0.10 cells: 3/4
+ leth0.5: 0.344 0.150 0.052 0.048  <0.10 cells: 2/4
+ leth0.8: 0.648 0.558 0.140 0.100  <0.10 cells: 0/4
+ leth0.95: 0.778 0.758 0.692 0.552  <0.10 cells: 0/4
+ leth0.99: 0.806 0.792 0.778 0.774  <0.10 cells: 0/4
+ leth1.0: 0.816 0.804 0.798 0.798  <0.10 cells: 0/4
+ alpha0.0 strike<0.10 cells: [(0.35, 0.1), (0.35, 0.5), (0.35, 1.0), (0.5, 0.5), (0.5, 1.0)]
+alpha1.0 ret: 0 / 0.1 / 0.5 / 1
+ leth0.35: 0.242 0.086 0.054 0.054  <0.10 cells: 3/4
+ leth0.5: 0.370 0.188 0.064 0.068  <0.10 cells: 2/4
+ leth0.8: 0.678 0.580 0.172 0.132  <0.10 cells: 0/4
+ leth0.95: 0.804 0.788 0.764 0.706  <0.10 cells: 0/4
+ leth0.99: 0.832 0.830 0.830 0.826  <0.10 cells: 0/4
+ leth1.0: 0.832 0.830 0.830 0.828  <0.10 cells: 0/4
+ alpha1.0 strike<0.10 cells: [(0.35, 0.1), (0.35, 0.5), (0.35, 1.0), (0.5, 0.5), (0.5, 1.0)]
+  MAD alpha eff leth0.35 ret0.0: +0.108 [+0.080,+0.136]
+  MAD alpha eff leth0.35 ret0.1: +0.034 [+0.018,+0.050]
+  MAD alpha eff leth0.5 ret0.1: +0.038 [+0.019,+0.057]
+  MAD alpha eff leth0.8 ret0.0: +0.030 [+0.012,+0.048]
+  MAD alpha eff leth0.8 ret0.5: +0.032 [+0.014,+0.050]
+  MAD alpha eff leth0.8 ret1.0: +0.032 [+0.014,+0.050]
+  MAD alpha eff leth0.95 ret0.1: +0.030 [+0.014,+0.046]
+  MAD alpha eff leth0.95 ret0.5: +0.072 [+0.049,+0.095]
+  MAD alpha eff leth0.95 ret1.0: +0.154 [+0.121,+0.187]
+  MAD alpha eff leth0.99 ret0.1: +0.038 [+0.019,+0.057]
+  MAD alpha eff leth0.99 ret0.5: +0.052 [+0.032,+0.072]
+  MAD alpha eff leth0.99 ret1.0: +0.052 [+0.032,+0.072]
+  MAD alpha eff leth1.0 ret0.5: +0.032 [+0.016,+0.048]
+  MAD alpha eff leth1.0 ret1.0: +0.030 [+0.014,+0.046]
+
+== DECEPTION strike / mixed mal surv / mixed benev surv / mixed mal 1st share ==
+p0.1 cheap a0.0: strike 0.398 0.398 0.398 mixMalSurv 0.810 0.799 0.810 mixBenSurv 0.132 0.143 0.148 mixMal1st 0.915 0.910 0.915 mixed_n~189 viol=0
+p0.1 cheap a1.0: strike 0.418 0.418 0.418 mixMalSurv 0.810 0.767 0.794 mixBenSurv 0.132 0.164 0.148 mixMal1st 0.899 0.894 0.899 mixed_n~189 viol=0
+  alpha eff p0.1 cheap msp1: +0.020 [+0.011,+0.029]
+p0.1 credible a0.0: strike 0.251 0.251 0.251 mixMalSurv 0.905 0.899 0.884 mixBenSurv 0.069 0.079 0.106 mixMal1st 0.984 0.984 0.984 mixed_n~189 viol=0
+p0.1 credible a1.0: strike 0.256 0.256 0.256 mixMalSurv 0.910 0.899 0.878 mixBenSurv 0.069 0.079 0.106 mixMal1st 0.984 0.984 0.984 mixed_n~189 viol=0
+  alpha eff p0.1 credible msp1: +0.005 [+0.001,+0.009]
+p0.1 cheap_obs_cost5_mult3 a0.0: strike 0.346 0.346 0.346 mixMalSurv 0.847 0.836 0.841 mixBenSurv 0.074 0.101 0.106 mixMal1st 0.931 0.931 0.931 mixed_n~189 viol=0
+p0.1 cheap_obs_cost5_mult3 a1.0: strike 0.351 0.351 0.351 mixMalSurv 0.836 0.825 0.825 mixBenSurv 0.079 0.101 0.101 mixMal1st 0.921 0.921 0.921 mixed_n~189 viol=0
+  alpha eff p0.1 cheap_obs_cost5_mult3 msp1: +0.005 [+0.001,+0.009]
+p0.1 credible_obs_cost5_mult3 a0.0: strike 0.346 0.346 0.346 mixMalSurv 0.847 0.836 0.841 mixBenSurv 0.074 0.101 0.106 mixMal1st 0.931 0.931 0.931 mixed_n~189 viol=0
+p0.1 credible_obs_cost5_mult3 a1.0: strike 0.351 0.351 0.351 mixMalSurv 0.836 0.825 0.825 mixBenSurv 0.079 0.101 0.101 mixMal1st 0.921 0.921 0.921 mixed_n~189 viol=0
+  alpha eff p0.1 credible_obs_cost5_mult3 msp1: +0.005 [+0.001,+0.009]
+p0.1 cheap_unobs_cost5 a0.0: strike 0.579 0.579 0.579 mixMalSurv 0.672 0.630 0.656 mixBenSurv 0.206 0.233 0.238 mixMal1st 0.820 0.788 0.799 mixed_n~189 viol=0
+p0.1 cheap_unobs_cost5 a1.0: strike 0.587 0.587 0.587 mixMalSurv 0.651 0.598 0.635 mixBenSurv 0.206 0.265 0.254 mixMal1st 0.804 0.772 0.783 mixed_n~189 viol=0
+  alpha eff p0.1 cheap_unobs_cost5 msp1: +0.008 [+0.002,+0.014]
+p0.25 cheap a0.0: strike 0.860 0.860 0.860 mixMalSurv 0.483 0.286 0.267 mixBenSurv 0.289 0.369 0.342 mixMal1st 0.642 0.517 0.489 mixed_n~360 viol=0
+p0.25 cheap a1.0: strike 0.870 0.870 0.870 mixMalSurv 0.467 0.256 0.236 mixBenSurv 0.289 0.369 0.356 mixMal1st 0.622 0.478 0.458 mixed_n~360 viol=0
+  alpha eff p0.25 cheap msp1: +0.010 [+0.003,+0.017]
+p0.25 credible a0.0: strike 0.802 0.802 0.802 mixMalSurv 0.539 0.639 0.656 mixBenSurv 0.231 0.197 0.194 mixMal1st 0.694 0.764 0.775 mixed_n~360 viol=0
+p0.25 credible a1.0: strike 0.804 0.804 0.804 mixMalSurv 0.536 0.617 0.661 mixBenSurv 0.214 0.203 0.186 mixMal1st 0.692 0.753 0.764 mixed_n~360 viol=0
+  alpha eff p0.25 credible msp1: +0.002 [-0.008,+0.012]
+p0.25 cheap_obs_cost5_mult3 a0.0: strike 0.836 0.836 0.836 mixMalSurv 0.489 0.622 0.656 mixBenSurv 0.264 0.214 0.194 mixMal1st 0.661 0.753 0.767 mixed_n~360 viol=0
+p0.25 cheap_obs_cost5_mult3 a1.0: strike 0.836 0.836 0.836 mixMalSurv 0.506 0.631 0.644 mixBenSurv 0.225 0.194 0.194 mixMal1st 0.656 0.744 0.758 mixed_n~360 viol=0
+  alpha eff p0.25 cheap_obs_cost5_mult3 msp1: +0.000 [-0.008,+0.008]
+p0.25 credible_obs_cost5_mult3 a0.0: strike 0.836 0.836 0.836 mixMalSurv 0.483 0.625 0.656 mixBenSurv 0.267 0.217 0.197 mixMal1st 0.658 0.753 0.767 mixed_n~360 viol=0
+p0.25 credible_obs_cost5_mult3 a1.0: strike 0.836 0.836 0.836 mixMalSurv 0.506 0.628 0.647 mixBenSurv 0.222 0.192 0.194 mixMal1st 0.653 0.744 0.758 mixed_n~360 viol=0
+  alpha eff p0.25 credible_obs_cost5_mult3 msp1: +0.000 [-0.008,+0.008]
+p0.25 cheap_unobs_cost5 a0.0: strike 0.893 0.893 0.893 mixMalSurv 0.469 0.275 0.244 mixBenSurv 0.292 0.367 0.344 mixMal1st 0.622 0.486 0.467 mixed_n~360 viol=0
+p0.25 cheap_unobs_cost5 a1.0: strike 0.912 0.912 0.912 mixMalSurv 0.464 0.236 0.225 mixBenSurv 0.281 0.381 0.347 mixMal1st 0.608 0.453 0.439 mixed_n~360 viol=0
+  alpha eff p0.25 cheap_unobs_cost5 msp1: +0.019 [+0.010,+0.028]
+
+== TREMBLE strike ==
+p0.1 a0.0: 0.237 0.470 0.876 fsr_med 1.0 4.0 15.0 signal 0.586 0.611 0.666
+p0.1 a1.0: 0.256 0.492 0.876 fsr_med 1.0 4.0 14.0 signal 0.581 0.606 0.656
+  alpha eff p0.1 trem0.0: +0.019 [+0.011,+0.027]
+  alpha eff p0.1 trem0.01: +0.022 [+0.005,+0.039]
+  alpha eff p0.1 trem0.05: +0.000 [-0.013,+0.013]
+  tremble slope p0.1 a0.0 t0.01: +0.233 [+0.197,+0.269]
+  tremble slope p0.1 a0.0 t0.05: +0.639 [+0.607,+0.671]
+  tremble slope p0.1 a1.0 t0.01: +0.236 [+0.198,+0.274]
+  tremble slope p0.1 a1.0 t0.05: +0.620 [+0.587,+0.653]
+p0.25 a0.0: 0.763 0.825 0.952 fsr_med 5.0 5.0 6.0 signal 0.181 0.183 0.205
+p0.25 a1.0: 0.793 0.840 0.952 fsr_med 5.0 5.0 6.0 signal 0.161 0.166 0.188
+  alpha eff p0.25 trem0.0: +0.030 [+0.019,+0.041]
+  alpha eff p0.25 trem0.01: +0.015 [+0.001,+0.029]
+  alpha eff p0.25 trem0.05: +0.000 [-0.012,+0.012]
+  tremble slope p0.25 a0.0 t0.01: +0.062 [+0.026,+0.098]
+  tremble slope p0.25 a0.0 t0.05: +0.189 [+0.159,+0.219]
+  tremble slope p0.25 a1.0 t0.01: +0.047 [+0.013,+0.081]
+  tremble slope p0.25 a1.0 t0.05: +0.159 [+0.130,+0.188]

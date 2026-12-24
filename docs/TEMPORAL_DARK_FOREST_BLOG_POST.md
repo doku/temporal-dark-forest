@@ -1,5 +1,28 @@
 # From Light-Years to Clock Cycles: Testing the Dark Forest Across Space and Time
 
+> **HISTORICAL / SUPERSEDED — v4 correction (2026-12-23).** This
+> pre-queue post (2026-12-22) is retained for provenance only; do not
+> cite its findings as current. Its delay-harm / sign-flip story was
+> produced under a belief-update bug (delayed observations conditioned
+> on the wrong own-action history) and is **retracted**; the classical
+> strike switch likewise came from an oracle/leakage model. Under
+> corrected beliefs faster search helps at every delay tested in the
+> canonical design (Δ = +0.0247/+0.0213/+0.0214 at d = 0/1/2,
+> interaction −0.0033 ns; n = 500 pairs/cell, seeds 550000–550499;
+> `runs/v4_headline/headline_table.md`). Current post:
+> [`TEMPORAL_DARK_FOREST_BLOG_POST_V4.md`](TEMPORAL_DARK_FOREST_BLOG_POST_V4.md);
+> current paper: `temporal_dark_forest_paper_v4.tex`. (Earlier audit
+> fixes below — classical Wilson CIs, the 91.0%/0.2% conflation, raw
+> vs Holm p — remain as recorded, but are superseded by this notice.)
+
+> **Superseded / pre-queue post (2026-12-22).** This is the original detailed
+> blog post, written before the v3 queue experiments (heatmap, mitigations,
+> networks). The current public-facing post is
+> [`TEMPORAL_DARK_FOREST_BLOG_POST_V2.md`](TEMPORAL_DARK_FOREST_BLOG_POST_V2.md)
+> and the current paper is v3. Numbers below have been corrected where the
+> audit found errors (classical Wilson CIs; the 91.0%/0.2% comparison; raw vs
+> Holm-corrected p-values), but the framing and coverage are historical.
+
 In Liu Cixin’s *The Three-Body Problem*, the universe is eerily quiet—not because life is rare, and not because alien civilizations are naturally cruel, but because survival under uncertainty pushes even benevolent civilizations to shoot first.
 
 It is one of the most memorable ideas in modern science fiction. But does it actually hold up when you formalize it as a game-theoretic experiment? And more interestingly: **does the same trap appear when two agents occupy the same room, but think at radically different speeds?**
@@ -29,17 +52,17 @@ We swept interstellar delay (`d ∈ {0, 2, 8, 20}`), technological explosion rat
 
 ### Baseline Results: Delay + Suspicion Create a 97% First-Strike Rate
 
-| Ablation (`ref: d=8, p_boom=0.02, p_hostile=0.25, k=(2,2)`) | Strike Rate [95% CI] | Mutual Survival | Peace Frac | Hide Frac | Dark Forest Eq |
+| Ablation (`ref: d=8, p_boom=0.02, p_hostile=0.25, k=(2,2)`) | Strike Rate [Wilson 95% CI] | Mutual Survival | Peace Frac | Hide Frac | Dark Forest Eq |
 |---|---:|---:|---:|---:|---:|
-| `baseline_fixed_pie` | **0.970** [0.936, 1.004] | 0.120 | 0.000 | 0.284 | 1.000 |
-| `abundant_resources` | 0.980 [0.952, 1.008] | 0.110 | 0.000 | 0.128 | 0.980 |
-| **`zero_delay` (`d = 0`)** | **0.000** [0.000, 0.000] | **1.000** | **1.000** | 0.000 | **0.000** |
-| **`zero_hostile_prior` (`p_hostile = 0`)** | **0.000** [0.000, 0.000] | **1.000** | **0.730** | 0.101 | **0.000** |
-| `zero_tech_boom` | 0.960 [0.921, 0.999] | 0.160 | 0.000 | 0.128 | 0.960 |
-| `high_hostile_prior_50` | 1.000 [1.000, 1.000] | 0.100 | 0.000 | 0.128 | 1.000 |
-| `naive_k0` | 0.830 [0.756, 0.904] | 0.450 | 0.310 | 0.128 | 0.830 |
-| **`low_detect_10pct` (stealth)** | **0.390** [0.294, 0.486] | **0.710** | 0.000 | **0.829** | 1.000 |
-| `asym_intel_k2_k0` | 0.970 [0.936, 1.004] | 0.180 | 0.000 | 0.237 | 1.000 |
+| `baseline_fixed_pie` | **0.970** [0.916, 0.990] | 0.120 | 0.000 | 0.284 | 1.000 |
+| `abundant_resources` | 0.980 [0.930, 0.995] | 0.110 | 0.000 | 0.128 | 0.980 |
+| **`zero_delay` (`d = 0`)** | **0.000** [0.000, 0.037] | **1.000** | **1.000** | 0.000 | **0.000** |
+| **`zero_hostile_prior` (`p_hostile = 0`)** | **0.000** [0.000, 0.037] | **1.000** | **0.730** | 0.101 | **0.000** |
+| `zero_tech_boom` | 0.960 [0.902, 0.984] | 0.160 | 0.000 | 0.128 | 0.960 |
+| `high_hostile_prior_50` | 1.000 [0.963, 1.000] | 0.100 | 0.000 | 0.128 | 1.000 |
+| `naive_k0` | 0.830 [0.745, 0.891] | 0.450 | 0.310 | 0.128 | 0.830 |
+| **`low_detect_10pct` (stealth)** | **0.390** [0.300, 0.488] | **0.710** | 0.000 | **0.829** | 1.000 |
+| `asym_intel_k2_k0` | 0.970 [0.916, 0.990] | 0.180 | 0.000 | 0.237 | 1.000 |
 
 Three patterns jump straight out:
 
@@ -102,8 +125,8 @@ Across a `1,440`-episode sweep (`40` episodes per cell, `240` rounds):
 | **`burst_compute`** | **20** | **2** | **0.081 [0.007, 0.155]** | **0.868** | **4.274** |
 
 - Under **transparency (`reveal_policy`)**, faster thinking *helps* coordination across every delay (`0.764 → 0.919` at `d=0`; `0.759 → 0.910` at `d=2`; `0.701 → 0.889` at `d=8`).
-- Under **delayed, opaque beliefs (`baseline`)**, adding just `2` rounds of lag drops mutual cooperation from **`91.0%` to `0.2%`** and locks agents into defensive defection (**`95.6%`**).
-- Spacing the exact same number of updates into bursts (`burst_compute`) rescues **`40×`** more cooperation at `delay = 2, ratio = 20` (`0.081` vs `0.002`).
+- Under **delayed, opaque beliefs (`baseline`, plain Stag Hunt, `ratio = 20`)**, adding `2` rounds of lag drops mutual cooperation from **`0.210` at `d = 0` to `0.002` at `d = 2`** (`0.209` at `ratio = 1, d = 0`) and locks agents into defensive defection (**`95.6%`**). (An earlier version of this post wrote "91.0% to 0.2%"; that conflated two different ablations — `0.910` is `reveal_policy` at `d = 2`, so the `91%` vs `0.2%` contrast is the effect of *transparency* at fixed delay, not the effect of delay.)
+- Spacing updates into bursts (`burst_compute`, **plain Stag Hunt**, `delay = 2, ratio = 20`) raises mutual cooperation to `0.081` vs the `0.002` opaque baseline in the same game. Do not confuse this with the later balanced-pie mitigation result (`0.496 → 0.804`, Queue 4): same intervention name, different game and baseline.
 
 ### Success 2: The High-Powered Resource Knife-Edge (6,000 Episodes)
 
@@ -121,8 +144,8 @@ We ran `6,000` main episodes (`25` paired seeds = **`200` paired episodes per `(
 
 Inside the exact **knife-edge zone (`1.5 ≤ R < 2.0`)** where unilateral hoarding works safely but mutual hoarding collides, **the exact same speed advantage flips sign**:
 
-- At **`delay = 0`**, faster thinking **significantly helps** (`+1.7%` mutual cooperation, `p = 0.0016`; `+0.089` joint payoff, `p = 0.0025`).
-- At **`delay = 2`**, faster thinking **significantly hurts** (`-5.9%` mutual cooperation, `p = 0.0245`; `-0.329` joint payoff, `p = 0.0250`; `+3.5%` squeeze collisions).
+- At **`delay = 0`**, faster thinking **helps** (`+1.7%` mutual cooperation, raw `p = 0.0016`, Holm-corrected `p_holm = 0.0081`; `+0.089` joint payoff, raw `p = 0.0025`).
+- At **`delay = 2`**, faster thinking **hurts on the raw test but is only borderline after correction** (`-5.9%` mutual cooperation, raw `p = 0.0245`, Holm-corrected `p_holm = 0.0982`; `-0.329` joint payoff, raw `p = 0.0250`; `+3.5%` squeeze collisions). The stronger `d = 2` evidence is the later fresh-seed holdout (`-0.0731`, `p_holm < 0.0001`, `n = 500` pairs; paper v2/v3), not this sweep cell.
 - Turn on **`reveal_policy`** at `delay = 2`, and cooperation snaps straight back to **`91.0%`** (`7.499 / 8.0`).
 - Push delay to `8`, and *both* sync and async agents lose track—washing out the speed difference (`p = 0.1533`).
 
@@ -134,8 +157,8 @@ Inside the exact **knife-edge zone (`1.5 ≤ R < 2.0`)** where unilateral hoardi
 |---|---|---|
 | Source of mismatch | Light-speed delay + tech explosion | Asynchronous cognitive speed + hidden policy drift |
 | Stakes | Existential elimination (`-12` vs `+3.5` peace) | Repeated Stag Hunt + zero-sum per-round squeeze |
-| At `delay = 0` | Peace holds (`0%` strikes, `100%` survival) | Speed **helps** cooperation (`+1.7%, p = 0.0016`) |
-| At `delay > 0` | Benevolent civs strike (`97%`) when `k ≥ 1` | Speed **hurts** cooperation (`-5.9%, p = 0.0245` at `d=2`) |
+| At `delay = 0` | Peace holds (`0%` strikes, `100%` survival) | Speed **helps** cooperation (`+1.7%`, raw `p = 0.0016`, `p_holm = 0.0081`) |
+| At `delay > 0` | Benevolent civs strike (`97%`) when `k ≥ 1` | Speed **hurts** cooperation (`-5.9%` at `d=2`, raw `p = 0.0245`, `p_holm = 0.0982` — borderline) |
 | Transparency fix | `p_hostile = 0` or `d = 0` eliminates strikes | `reveal_policy` restores `91.0%` cooperation |
 | Scarcity role | Increases silent hiding (`0.128 → 0.284`) | Creates sharp knife-edge (`1.5 ≤ R < 2.0`) |
 

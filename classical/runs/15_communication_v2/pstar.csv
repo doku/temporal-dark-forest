@@ -1,0 +1,12 @@
+section,condition,pstar_50,pstar_50_note,pstar_10,pstar_10_note,strike_at_p0_05,strike_at_p0_10,strike_at_p0_25,strike_at_p0_50
+a_credibility,cheap_0.85_0.85,0.13664596273291926,interpolated,0.08291666666666667,interpolated,0.002,0.264,0.776,0.95
+a_credibility,perverse_0.85_0.15,0.00946969696969697,interpolated,0.001893939393939394,interpolated,0.834,0.86,0.942,0.984
+a_credibility,shipped_0.15_0.85,0.18548387096774194,interpolated,0.1028169014084507,interpolated,0.002,0.084,0.638,0.888
+a_credibility,strong_0.05_0.95,0.18548387096774194,interpolated,0.1028169014084507,interpolated,0.002,0.084,0.638,0.888
+a_credibility,weak_0.4_0.6,0.17285714285714285,interpolated,0.10220125786163523,interpolated,0.002,0.086,0.692,0.94
+b_silence,lr1.05_after0,0.13611111111111113,interpolated,0.08326612903225807,interpolated,0.002,0.266,0.82,0.94
+b_silence,lr1.0_after0,0.14420731707317072,interpolated,0.0863861386138614,interpolated,0.0,0.21,0.794,0.924
+b_silence,lr1.2_after0,0.08980769230769231,interpolated,0.0398,interpolated,0.202,0.606,0.898,0.974
+b_silence,lr1.2_after1,0.1347107438016529,interpolated,0.07542372881355933,interpolated,0.05,0.332,0.844,0.946
+d_disarm,cheap_disarm60,0.14023668639053255,interpolated,0.08596491228070176,interpolated,0.0,0.228,0.734,0.904
+d_disarm,credible_disarm60,0.2529411764705882,interpolated,0.15301724137931033,interpolated,0.0,0.016,0.494,0.8

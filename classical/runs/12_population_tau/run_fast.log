@@ -1,0 +1,15 @@
+240 cells, 58800 episodes (C port)
+resume: 0 checkpointed, 240 to run
+cell 20/240 elapsed=7s
+cell 40/240 elapsed=42s
+cell 60/240 elapsed=60s
+cell 80/240 elapsed=72s
+cell 100/240 elapsed=152s
+cell 120/240 elapsed=158s
+cell 140/240 elapsed=225s
+cell 160/240 elapsed=261s
+cell 180/240 elapsed=291s
+cell 200/240 elapsed=322s
+cell 220/240 elapsed=328s
+cell 240/240 elapsed=433s
+done 240 cells, 58800 episodes in 458s

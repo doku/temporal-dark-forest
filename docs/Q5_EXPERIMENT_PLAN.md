@@ -1,6 +1,8 @@
 # Queue 5 — Experiment Plan: Multi-Agent Cascades & LLM-Agent Pilot Protocol
 
-*Status: Planned & specified (ready to run; no LLM API calls executed in this environment).*
+*Status: **5.1 executed** (results in paper v3 §8 and
+`runs/queue_5_1_multiagent_cascades/`; criterion accounting below).
+**5.2 deferred** — protocol specified, no LLM API calls executed.*
 
 ---
 
@@ -34,6 +36,30 @@ When **one** fast agent (`ρ = 20`) sits inside a network of `N - 1` slow agents
 ### Compute Budget
 - Pure Python 3.11 + `fast_markov_engine.py` (`FastMarkovTable` reused across all edges).
 - Estimated runtime: ~60–90 seconds locally on CPU (`0` API cost).
+
+### Executed outcome vs pre-specified criteria (audit accounting)
+
+Ran as designed (`triangle_3` / `ring_5` / `complete_5`, `d ∈ {0,1,2}`,
+`n=120` seeds/cell, fresh `R=1.6` pie per edge). Indirect-edge
+`Δ = indirect_mc(one_fast) - indirect_mc(all_sync)`:
+
+| Topology | d=1 indirect Δ | d=2 indirect Δ | Cascade criterion (`Δ < -0.05`) |
+|---|---:|---:|---|
+| `triangle_3` | -0.061 | -0.041 | **Met at d=1 only** |
+| `ring_5` | -0.017 | -0.006 | Not met |
+| `complete_5` | -0.017 | -0.009 | Not met |
+
+So the pre-specified cascade criterion is met in **1 of 6** delayed cells
+(`triangle_3`, `d=1`); spillover in the 5-node graphs is real but smaller
+than the `-0.05` bar. (The archived CSV reports network-level p-values, not
+indirect-edge bootstrap CIs, so the CI-excludes-zero part of the criterion
+cannot be re-verified from the archive.) At `d=0` indirect Δ ≈ 0 in all
+topologies (`+0.003` / `-0.000` / `+0.001`), as the criterion requires.
+The **mitigation-win criterion is met in all 6 delayed cells**:
+`one_fast_burst` recovers more than 100% of the network-wide loss
+(it finishes above `all_sync` by `+0.008` to `+0.085` at `d ∈ {1,2}`).
+Paper v3 reports spillover generally; this table is the criterion-level
+record and should accompany any "cascade confirmed" claim.
 
 ---
 

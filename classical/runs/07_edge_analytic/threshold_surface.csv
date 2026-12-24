@@ -1,0 +1,961 @@
+p_exp,elim_loss,retaliation,lethality,analytic_threshold_q,thr_class,gap_q0,gap_q1,true_crossing_q,crossing_direction,true_class,crossing_vs_max_hide_signal,crossing_vs_max_direction
+0,0,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0,0,0,0.35,inf,inf,-0.0219438,-0.0219438,,none,strike<hide for all q,,none
+0,0,0,0.8,0,zero,0.0230562,0.0230562,,none,strike>hide for all q,0.547999,up
+0,0,0,0.95,0,zero,0.0380562,0.0380562,,none,strike>hide for all q,0.498682,up
+0,0,0,1,0,zero,0.0430562,0.0430562,,none,strike>hide for all q,0.48387,up
+0,0,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0,0,0.1,0.35,inf,inf,-0.0446938,-0.0446938,,none,strike<hide for all q,,none
+0,0,0.1,0.8,0,zero,0.00705619,0.00705619,,none,strike>hide for all q,0.556786,up
+0,0,0.1,0.95,0,zero,0.0333062,0.0333062,,none,strike>hide for all q,0.501092,up
+0,0,0.1,1,0,zero,0.0430562,0.0430562,,none,strike>hide for all q,0.48387,up
+0,0,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0,0,0.5,0.35,inf,inf,-0.135694,-0.135694,,none,strike<hide for all q,,none
+0,0,0.5,0.8,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0,0,0.5,0.95,0,zero,0.0143062,0.0143062,,none,strike>hide for all q,0.510732,up
+0,0,0.5,1,0,zero,0.0430562,0.0430562,,none,strike>hide for all q,0.48387,up
+0,0,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0,0,1,0.35,inf,inf,-0.249444,-0.249444,,none,strike<hide for all q,,none
+0,0,1,0.8,inf,inf,-0.136944,-0.136944,,none,strike<hide for all q,,none
+0,0,1,0.95,inf,inf,-0.00944381,-0.00944381,,none,strike<hide for all q,,none
+0,0,1,1,0,zero,0.0430562,0.0430562,,none,strike>hide for all q,0.48387,up
+0,1,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0,1,0,0.35,inf,inf,-0.0219438,-0.0219438,,none,strike<hide for all q,,none
+0,1,0,0.8,0,zero,0.0230562,0.0230562,,none,strike>hide for all q,0.541229,up
+0,1,0,0.95,0,zero,0.0380562,0.0380562,,none,strike>hide for all q,0.491931,up
+0,1,0,1,0,zero,0.0430562,0.0430562,,none,strike>hide for all q,0.477147,up
+0,1,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0,1,0.1,0.35,inf,inf,-0.0453415,-0.0453415,,none,strike<hide for all q,,none
+0,1,0.1,0.8,0,zero,0.00660064,0.00660064,,none,strike>hide for all q,0.550154,up
+0,1,0.1,0.95,0,zero,0.0331709,0.0331709,,none,strike>hide for all q,0.494376,up
+0,1,0.1,1,0,zero,0.0430562,0.0430562,,none,strike>hide for all q,0.477147,up
+0,1,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0,1,0.5,0.35,inf,inf,-0.138932,-0.138932,,none,strike<hide for all q,,none
+0,1,0.5,0.8,inf,inf,-0.0592216,-0.0592216,,none,strike<hide for all q,,none
+0,1,0.5,0.95,0,zero,0.01363,0.01363,,none,strike>hide for all q,0.504156,up
+0,1,0.5,1,0,zero,0.0430562,0.0430562,,none,strike>hide for all q,0.477147,up
+0,1,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0,1,1,0.35,inf,inf,-0.255921,-0.255921,,none,strike<hide for all q,,none
+0,1,1,0.8,inf,inf,-0.141499,-0.141499,,none,strike<hide for all q,,none
+0,1,1,0.95,inf,inf,-0.0107962,-0.0107962,,none,strike<hide for all q,,none
+0,1,1,1,0,zero,0.0430562,0.0430562,,none,strike>hide for all q,0.477147,up
+0,12,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0,12,0,0.35,inf,inf,-0.0219438,-0.0219438,,none,strike<hide for all q,,none
+0,12,0,0.8,0,zero,0.0230562,0.0230562,,none,strike>hide for all q,0.476477,up
+0,12,0,0.95,0,zero,0.0380562,0.0380562,,none,strike>hide for all q,0.428169,up
+0,12,0,1,0,zero,0.0430562,0.0430562,,none,strike>hide for all q,0.413895,up
+0,12,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0,12,0.1,0.35,inf,inf,-0.0524666,-0.0524666,,none,strike<hide for all q,,none
+0,12,0.1,0.8,0,zero,0.00158958,0.00158958,,none,strike>hide for all q,0.486727,up
+0,12,0.1,0.95,0,zero,0.0316833,0.0316833,,none,strike>hide for all q,0.430945,up
+0,12,0.1,1,0,zero,0.0430562,0.0430562,,none,strike>hide for all q,0.413895,up
+0,12,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0,12,0.5,0.35,inf,inf,-0.174558,-0.174558,,none,strike<hide for all q,,none
+0,12,0.5,0.8,inf,inf,-0.0842768,-0.0842768,,none,strike<hide for all q,,none
+0,12,0.5,0.95,0,zero,0.0061917,0.0061917,,none,strike>hide for all q,0.44205,up
+0,12,0.5,1,0,zero,0.0430562,0.0430562,,none,strike>hide for all q,0.413895,up
+0,12,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0,12,1,0.35,inf,inf,-0.327172,-0.327172,,none,strike<hide for all q,,none
+0,12,1,0.8,inf,inf,-0.19161,-0.19161,,none,strike<hide for all q,,none
+0,12,1,0.95,inf,inf,-0.0256728,-0.0256728,,none,strike<hide for all q,,none
+0,12,1,1,0,zero,0.0430562,0.0430562,,none,strike>hide for all q,0.413895,up
+0,50,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0,50,0,0.35,inf,inf,-0.0219438,-0.0219438,,none,strike<hide for all q,,none
+0,50,0,0.8,0,zero,0.0230562,0.0230562,,none,strike>hide for all q,0.337138,up
+0,50,0,0.95,0,zero,0.0380562,0.0380562,,none,strike>hide for all q,0.295745,up
+0,50,0,1,0,zero,0.0430562,0.0430562,,none,strike>hide for all q,0.283889,up
+0,50,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0,50,0.1,0.35,inf,inf,-0.0770806,-0.0770806,,none,strike<hide for all q,,none
+0,50,0.1,0.8,inf,inf,-0.0157213,-0.0157213,,none,strike<hide for all q,,none
+0,50,0.1,0.95,0,zero,0.0265441,0.0265441,,none,strike>hide for all q,0.299209,up
+0,50,0.1,1,0,zero,0.0430562,0.0430562,,none,strike>hide for all q,0.283889,up
+0,50,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0,50,0.5,0.35,inf,inf,-0.297628,-0.297628,,none,strike<hide for all q,,none
+0,50,0.5,0.8,inf,inf,-0.170831,-0.170831,,none,strike<hide for all q,,none
+0,50,0.5,0.95,inf,inf,-0.0195042,-0.0195042,,none,strike<hide for all q,,none
+0,50,0.5,1,0,zero,0.0430562,0.0430562,,none,strike>hide for all q,0.283889,up
+0,50,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0,50,1,0.35,inf,inf,-0.573312,-0.573312,,none,strike<hide for all q,,none
+0,50,1,0.8,inf,inf,-0.364719,-0.364719,,none,strike<hide for all q,,none
+0,50,1,0.95,inf,inf,-0.0770646,-0.0770646,,none,strike<hide for all q,,none
+0,50,1,1,0,zero,0.0430562,0.0430562,,none,strike>hide for all q,0.283889,up
+0,200,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0,200,0,0.35,inf,inf,-0.0219438,-0.0219438,,none,strike<hide for all q,,none
+0,200,0,0.8,0,zero,0.0230562,0.0230562,,none,strike>hide for all q,0.156492,up
+0,200,0,0.95,0,zero,0.0380562,0.0380562,,none,strike>hide for all q,0.133168,up
+0,200,0,1,0,zero,0.0430562,0.0430562,,none,strike>hide for all q,0.126743,up
+0,200,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0,200,0.1,0.35,inf,inf,-0.174241,-0.174241,,none,strike<hide for all q,,none
+0,200,0.1,0.8,inf,inf,-0.0840539,-0.0840539,,none,strike<hide for all q,,none
+0,200,0.1,0.95,0,zero,0.00625788,0.00625788,,none,strike>hide for all q,0.137477,up
+0,200,0.1,1,0,zero,0.0430562,0.0430562,,none,strike>hide for all q,0.126743,up
+0,200,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0,200,0.5,0.35,inf,inf,-0.78343,-0.78343,,none,strike<hide for all q,,none
+0,200,0.5,0.8,inf,inf,-0.512494,-0.512494,,none,strike<hide for all q,,none
+0,200,0.5,0.95,inf,inf,-0.120935,-0.120935,,none,strike<hide for all q,,none
+0,200,0.5,1,0,zero,0.0430562,0.0430562,,none,strike>hide for all q,0.126743,up
+0,200,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0,200,1,0.35,inf,inf,-1.54492,-1.54492,,none,strike<hide for all q,,none
+0,200,1,0.8,inf,inf,-1.04804,-1.04804,,none,strike<hide for all q,,none
+0,200,1,0.95,inf,inf,-0.279927,-0.279927,,none,strike<hide for all q,,none
+0,200,1,1,0,zero,0.0430562,0.0430562,,none,strike>hide for all q,0.126743,up
+0,1000,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0,1000,0,0.35,inf,inf,-0.0219438,-0.0219438,,none,strike<hide for all q,,none
+0,1000,0,0.8,0,zero,0.0230562,0.0230562,,none,strike>hide for all q,0.040566,up
+0,1000,0,0.95,0,zero,0.0380562,0.0380562,,none,strike>hide for all q,0.0338693,up
+0,1000,0,1,0,zero,0.0430562,0.0430562,,none,strike>hide for all q,0.0320685,up
+0,1000,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0,1000,0.1,0.35,inf,inf,-0.69243,-0.69243,,none,strike<hide for all q,,none
+0,1000,0.1,0.8,inf,inf,-0.448494,-0.448494,,none,strike<hide for all q,,none
+0,1000,0.1,0.95,inf,inf,-0.101935,-0.101935,,none,strike<hide for all q,,none
+0,1000,0.1,1,0,zero,0.0430562,0.0430562,,none,strike>hide for all q,0.0320685,up
+0,1000,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0,1000,0.5,0.35,inf,inf,-3.37437,-3.37437,,none,strike<hide for all q,,none
+0,1000,0.5,0.8,inf,inf,-2.3347,-2.3347,,none,strike<hide for all q,,none
+0,1000,0.5,0.95,inf,inf,-0.661902,-0.661902,,none,strike<hide for all q,,none
+0,1000,0.5,1,0,zero,0.0430562,0.0430562,,none,strike>hide for all q,0.0320685,up
+0,1000,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0,1000,1,0.35,inf,inf,-6.7268,-6.7268,,none,strike<hide for all q,,none
+0,1000,1,0.8,inf,inf,-4.69245,-4.69245,,none,strike<hide for all q,,none
+0,1000,1,0.95,inf,inf,-1.36186,-1.36186,,none,strike<hide for all q,,none
+0,1000,1,1,0,zero,0.0430562,0.0430562,,none,strike>hide for all q,0.0320685,up
+0.01,0,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.01,0,0,0.35,inf,inf,-0.0219438,-0.0243333,,none,strike<hide for all q,,none
+0.01,0,0,0.8,0,zero,0.0230562,0.020829,,none,strike>hide for all q,0.551096,up
+0.01,0,0,0.95,0,zero,0.0380562,0.0366832,,none,strike>hide for all q,0.501449,up
+0.01,0,0,1,0,zero,0.0430562,0.0420562,,none,strike>hide for all q,0.486518,up
+0.01,0,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.01,0,0.1,0.35,inf,inf,-0.0446938,-0.0469244,,none,strike<hide for all q,,none
+0.01,0,0.1,0.8,0,zero,0.00705619,0.00508397,,none,strike>hide for all q,0.559853,up
+0.01,0,0.1,0.95,0,zero,0.0333062,0.032023,,none,strike>hide for all q,0.503849,up
+0.01,0,0.1,1,0,zero,0.0430562,0.0420562,,none,strike>hide for all q,0.486518,up
+0.01,0,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.01,0,0.5,0.35,inf,inf,-0.135694,-0.137288,,none,strike<hide for all q,,none
+0.01,0,0.5,0.8,inf,inf,-0.0569438,-0.0578961,,none,strike<hide for all q,,none
+0.01,0,0.5,0.95,0,zero,0.0143062,0.0133823,,none,strike>hide for all q,0.513448,up
+0.01,0,0.5,1,0,zero,0.0430562,0.0420562,,none,strike>hide for all q,0.486518,up
+0.01,0,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.01,0,1,0.35,inf,inf,-0.249444,-0.250244,,none,strike<hide for all q,,none
+0.01,0,1,0.8,inf,inf,-0.136944,-0.136621,,none,strike<hide for all q,,none
+0.01,0,1,0.95,inf,inf,-0.00944381,-0.00991858,,none,strike<hide for all q,,none
+0.01,0,1,1,0,zero,0.0430562,0.0420562,,none,strike>hide for all q,0.486518,up
+0.01,1,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.01,1,0,0.35,inf,inf,-0.0219438,-0.0243979,,none,strike<hide for all q,,none
+0.01,1,0,0.8,0,zero,0.0230562,0.0207838,,none,strike>hide for all q,0.54433,up
+0.01,1,0,0.95,0,zero,0.0380562,0.0366698,,none,strike>hide for all q,0.494694,up
+0.01,1,0,1,0,zero,0.0430562,0.0420562,,none,strike>hide for all q,0.479789,up
+0.01,1,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.01,1,0.1,0.35,inf,inf,-0.0453415,-0.0476321,,none,strike<hide for all q,,none
+0.01,1,0.1,0.8,0,zero,0.00660064,0.00459049,,none,strike>hide for all q,0.553228,up
+0.01,1,0.1,0.95,0,zero,0.0331709,0.0318769,,none,strike>hide for all q,0.497129,up
+0.01,1,0.1,1,0,zero,0.0430562,0.0420562,,none,strike>hide for all q,0.479789,up
+0.01,1,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.01,1,0.5,0.35,inf,inf,-0.138932,-0.140569,,none,strike<hide for all q,,none
+0.01,1,0.5,0.8,inf,inf,-0.0592216,-0.0601828,,none,strike<hide for all q,,none
+0.01,1,0.5,0.95,0,zero,0.01363,0.0127055,,none,strike>hide for all q,0.50687,up
+0.01,1,0.5,1,0,zero,0.0430562,0.0420562,,none,strike>hide for all q,0.479789,up
+0.01,1,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.01,1,1,0.35,inf,inf,-0.255921,-0.25674,,none,strike<hide for all q,,none
+0.01,1,1,0.8,inf,inf,-0.141499,-0.141149,,none,strike<hide for all q,,none
+0.01,1,1,0.95,inf,inf,-0.0107962,-0.0112588,,none,strike<hide for all q,,none
+0.01,1,1,1,0,zero,0.0430562,0.0420562,,none,strike>hide for all q,0.479789,up
+0.01,12,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.01,12,0,0.35,inf,inf,-0.0219438,-0.0251079,,none,strike<hide for all q,,none
+0.01,12,0,0.8,0,zero,0.0230562,0.0202867,,none,strike>hide for all q,0.479571,up
+0.01,12,0,0.95,0,zero,0.0380562,0.0365225,,none,strike>hide for all q,0.43085,up
+0.01,12,0,1,0,zero,0.0430562,0.0420562,,none,strike>hide for all q,0.416436,up
+0.01,12,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.01,12,0.1,0.35,inf,inf,-0.0524666,-0.0554175,,none,strike<hide for all q,,none
+0.01,12,0.1,0.8,inf,inf,0.00158958,-0.000837811,0.653378,down,crosses DOWN (strike favoured at low q only),0.489807,up
+0.01,12,0.1,0.95,0,zero,0.0316833,0.0302701,,none,strike>hide for all q,0.43362,up
+0.01,12,0.1,1,0,zero,0.0430562,0.0420562,,none,strike>hide for all q,0.416436,up
+0.01,12,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.01,12,0.5,0.35,inf,inf,-0.174558,-0.176656,,none,strike<hide for all q,,none
+0.01,12,0.5,0.8,inf,inf,-0.0842768,-0.0853359,,none,strike<hide for all q,,none
+0.01,12,0.5,0.95,0,zero,0.0061917,0.00526051,,none,strike>hide for all q,0.4447,up
+0.01,12,0.5,1,0,zero,0.0430562,0.0420562,,none,strike>hide for all q,0.416436,up
+0.01,12,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.01,12,1,0.35,inf,inf,-0.327172,-0.328203,,none,strike<hide for all q,,none
+0.01,12,1,0.8,inf,inf,-0.19161,-0.190958,,none,strike<hide for all q,,none
+0.01,12,1,0.95,inf,inf,-0.0256728,-0.0260014,,none,strike<hide for all q,,none
+0.01,12,1,1,0,zero,0.0430562,0.0420562,,none,strike>hide for all q,0.416436,up
+0.01,50,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.01,50,0,0.35,inf,inf,-0.0219438,-0.0275607,,none,strike<hide for all q,,none
+0.01,50,0,0.8,0,zero,0.0230562,0.0185695,,none,strike>hide for all q,0.339882,up
+0.01,50,0,0.95,0,zero,0.0380562,0.0360134,,none,strike>hide for all q,0.297994,up
+0.01,50,0,1,0,zero,0.0430562,0.0420562,,none,strike>hide for all q,0.285984,up
+0.01,50,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.01,50,0.1,0.35,inf,inf,-0.0770806,-0.0823122,,none,strike<hide for all q,,none
+0.01,50,0.1,0.8,inf,inf,-0.0157213,-0.0195901,,none,strike<hide for all q,,none
+0.01,50,0.1,0.95,0,zero,0.0265441,0.024719,,none,strike>hide for all q,0.301464,up
+0.01,50,0.1,1,0,zero,0.0430562,0.0420562,,none,strike>hide for all q,0.285984,up
+0.01,50,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.01,50,0.5,0.35,inf,inf,-0.297628,-0.301318,,none,strike<hide for all q,,none
+0.01,50,0.5,0.8,inf,inf,-0.170831,-0.172228,,none,strike<hide for all q,,none
+0.01,50,0.5,0.95,inf,inf,-0.0195042,-0.0204585,,none,strike<hide for all q,,none
+0.01,50,0.5,1,0,zero,0.0430562,0.0420562,,none,strike>hide for all q,0.285984,up
+0.01,50,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.01,50,1,0.35,inf,inf,-0.573312,-0.575076,,none,strike<hide for all q,,none
+0.01,50,1,0.8,inf,inf,-0.364719,-0.363026,,none,strike<hide for all q,,none
+0.01,50,1,0.95,inf,inf,-0.0770646,-0.0769304,,none,strike<hide for all q,,none
+0.01,50,1,1,0,zero,0.0430562,0.0420562,,none,strike>hide for all q,0.285984,up
+0.01,200,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.01,200,0,0.35,inf,inf,-0.0219438,-0.0372427,,none,strike<hide for all q,,none
+0.01,200,0,0.8,0,zero,0.0230562,0.0117909,,none,strike>hide for all q,0.158101,up
+0.01,200,0,0.95,0,zero,0.0380562,0.0340041,,none,strike>hide for all q,0.134401,up
+0.01,200,0,1,0,zero,0.0430562,0.0420562,,none,strike>hide for all q,0.127869,up
+0.01,200,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.01,200,0.1,0.35,inf,inf,-0.174241,-0.188476,,none,strike<hide for all q,,none
+0.01,200,0.1,0.8,inf,inf,-0.0840539,-0.0936123,,none,strike<hide for all q,,none
+0.01,200,0.1,0.95,0,zero,0.00625788,0.00280706,,none,strike>hide for all q,0.138738,up
+0.01,200,0.1,1,0,zero,0.0430562,0.0420562,,none,strike>hide for all q,0.127869,up
+0.01,200,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.01,200,0.5,0.35,inf,inf,-0.78343,-0.793407,,none,strike<hide for all q,,none
+0.01,200,0.5,0.8,inf,inf,-0.512494,-0.515225,,none,strike<hide for all q,,none
+0.01,200,0.5,0.95,inf,inf,-0.120935,-0.121981,,none,strike<hide for all q,,none
+0.01,200,0.5,1,0,zero,0.0430562,0.0420562,,none,strike>hide for all q,0.127869,up
+0.01,200,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.01,200,1,0.35,inf,inf,-1.54492,-1.54957,,none,strike<hide for all q,,none
+0.01,200,1,0.8,inf,inf,-1.04804,-1.04224,,none,strike<hide for all q,,none
+0.01,200,1,0.95,inf,inf,-0.279927,-0.277966,,none,strike<hide for all q,,none
+0.01,200,1,1,0,zero,0.0430562,0.0420562,,none,strike>hide for all q,0.127869,up
+0.01,1000,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.01,1000,0,0.35,inf,inf,-0.0219438,-0.0888802,,none,strike<hide for all q,,none
+0.01,1000,0,0.8,inf,inf,0.0230562,-0.0243616,0.484248,down,crosses DOWN (strike favoured at low q only),0.041039,up
+0.01,1000,0,0.95,0,zero,0.0380562,0.0232875,,none,strike>hide for all q,0.0342169,up
+0.01,1000,0,1,0,zero,0.0430562,0.0420562,,none,strike>hide for all q,0.0323826,up
+0.01,1000,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.01,1000,0.1,0.35,inf,inf,-0.69243,-0.754681,,none,strike<hide for all q,,none
+0.01,1000,0.1,0.8,inf,inf,-0.448494,-0.488397,,none,strike<hide for all q,,none
+0.01,1000,0.1,0.95,inf,inf,-0.101935,-0.114057,,none,strike<hide for all q,,none
+0.01,1000,0.1,1,0,zero,0.0430562,0.0420562,,none,strike>hide for all q,0.0323826,up
+0.01,1000,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.01,1000,0.5,0.35,inf,inf,-3.37437,-3.41788,,none,strike<hide for all q,,none
+0.01,1000,0.5,0.8,inf,inf,-2.3347,-2.34454,,none,strike<hide for all q,,none
+0.01,1000,0.5,0.95,inf,inf,-0.661902,-0.663434,,none,strike<hide for all q,,none
+0.01,1000,0.5,1,0,zero,0.0430562,0.0420562,,none,strike>hide for all q,0.0323826,up
+0.01,1000,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.01,1000,1,0.35,inf,inf,-6.7268,-6.74689,,none,strike<hide for all q,,none
+0.01,1000,1,0.8,inf,inf,-4.69245,-4.66472,,none,strike<hide for all q,,none
+0.01,1000,1,0.95,inf,inf,-1.36186,-1.35016,,none,strike<hide for all q,,none
+0.01,1000,1,1,0,zero,0.0430562,0.0420562,,none,strike>hide for all q,0.0323826,up
+0.05,0,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.05,0,0,0.35,inf,inf,-0.0219438,-0.0337322,,none,strike<hide for all q,,none
+0.05,0,0,0.8,0,zero,0.0230562,0.0121762,,none,strike>hide for all q,0.563796,up
+0.05,0,0,0.95,0,zero,0.0380562,0.0312815,,none,strike>hide for all q,0.512818,up
+0.05,0,0,1,0,zero,0.0430562,0.0380562,,none,strike>hide for all q,0.497407,up
+0.05,0,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.05,0,0.1,0.35,inf,inf,-0.0446938,-0.055693,,none,strike<hide for all q,,none
+0.05,0,0.1,0.8,inf,inf,0.00705619,-0.00256941,0.726995,down,crosses DOWN (strike favoured at low q only),0.572425,up
+0.05,0,0.1,0.95,0,zero,0.0333062,0.026972,,none,strike>hide for all q,0.515176,up
+0.05,0,0.1,1,0,zero,0.0430562,0.0380562,,none,strike>hide for all q,0.497407,up
+0.05,0,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.05,0,0.5,0.35,inf,inf,-0.135694,-0.143536,,none,strike<hide for all q,,none
+0.05,0,0.5,0.8,inf,inf,-0.0569438,-0.0615518,,none,strike<hide for all q,,none
+0.05,0,0.5,0.95,0,zero,0.0143062,0.00973417,,none,strike>hide for all q,0.524599,up
+0.05,0,0.5,1,0,zero,0.0430562,0.0380562,,none,strike>hide for all q,0.497407,up
+0.05,0,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.05,0,1,0.35,inf,inf,-0.249444,-0.253339,,none,strike<hide for all q,,none
+0.05,0,1,0.8,inf,inf,-0.136944,-0.13528,,none,strike<hide for all q,,none
+0.05,0,1,0.95,inf,inf,-0.00944381,-0.0118132,,none,strike<hide for all q,,none
+0.05,0,1,1,0,zero,0.0430562,0.0380562,,none,strike>hide for all q,0.497407,up
+0.05,1,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.05,1,0,0.35,inf,inf,-0.0219438,-0.0340504,,none,strike<hide for all q,,none
+0.05,1,0,0.8,0,zero,0.0230562,0.0119575,,none,strike>hide for all q,0.557056,up
+0.05,1,0,0.95,0,zero,0.0380562,0.0312171,,none,strike>hide for all q,0.506051,up
+0.05,1,0,1,0,zero,0.0430562,0.0380562,,none,strike>hide for all q,0.490656,up
+0.05,1,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.05,1,0.1,0.35,inf,inf,-0.0453415,-0.0566364,,none,strike<hide for all q,,none
+0.05,1,0.1,0.8,inf,inf,0.00660064,-0.00320791,0.666082,down,crosses DOWN (strike favoured at low q only),0.56583,up
+0.05,1,0.1,0.95,0,zero,0.0331709,0.0267849,,none,strike>hide for all q,0.508446,up
+0.05,1,0.1,1,0,zero,0.0430562,0.0380562,,none,strike>hide for all q,0.490656,up
+0.05,1,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.05,1,0.5,0.35,inf,inf,-0.138932,-0.14698,,none,strike<hide for all q,,none
+0.05,1,0.5,0.8,inf,inf,-0.0592216,-0.0638697,,none,strike<hide for all q,,none
+0.05,1,0.5,0.95,0,zero,0.01363,0.00905626,,none,strike>hide for all q,0.518016,up
+0.05,1,0.5,1,0,zero,0.0430562,0.0380562,,none,strike>hide for all q,0.490656,up
+0.05,1,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.05,1,1,0.35,inf,inf,-0.255921,-0.25991,,none,strike<hide for all q,,none
+0.05,1,1,0.8,inf,inf,-0.141499,-0.139697,,none,strike<hide for all q,,none
+0.05,1,1,0.95,inf,inf,-0.0107962,-0.0131046,,none,strike<hide for all q,,none
+0.05,1,1,1,0,zero,0.0430562,0.0380562,,none,strike>hide for all q,0.490656,up
+0.05,12,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.05,12,0,0.35,inf,inf,-0.0219438,-0.0375506,,none,strike<hide for all q,,none
+0.05,12,0,0.8,0,zero,0.0230562,0.00955222,,none,strike>hide for all q,0.492319,up
+0.05,12,0,0.95,0,zero,0.0380562,0.0305086,,none,strike>hide for all q,0.441907,up
+0.05,12,0,1,0,zero,0.0430562,0.0380562,,none,strike>hide for all q,0.426921,up
+0.05,12,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.05,12,0.1,0.35,inf,inf,-0.0524666,-0.0670145,,none,strike<hide for all q,,none
+0.05,12,0.1,0.8,inf,inf,0.00158958,-0.0102314,0.130676,down,crosses DOWN (strike favoured at low q only),,none
+0.05,12,0.1,0.95,0,zero,0.0316833,0.0247267,,none,strike>hide for all q,0.444652,up
+0.05,12,0.1,1,0,zero,0.0430562,0.0380562,,none,strike>hide for all q,0.426921,up
+0.05,12,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.05,12,0.5,0.35,inf,inf,-0.174558,-0.18487,,none,strike<hide for all q,,none
+0.05,12,0.5,0.8,inf,inf,-0.0842768,-0.0893659,,none,strike<hide for all q,,none
+0.05,12,0.5,0.95,0,zero,0.0061917,0.00159934,,none,strike>hide for all q,0.455619,up
+0.05,12,0.5,1,0,zero,0.0430562,0.0380562,,none,strike>hide for all q,0.426921,up
+0.05,12,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.05,12,1,0.35,inf,inf,-0.327172,-0.332189,,none,strike<hide for all q,,none
+0.05,12,1,0.8,inf,inf,-0.19161,-0.188284,,none,strike<hide for all q,,none
+0.05,12,1,0.95,inf,inf,-0.0256728,-0.0273099,,none,strike<hide for all q,,none
+0.05,12,1,1,0,zero,0.0430562,0.0380562,,none,strike>hide for all q,0.426921,up
+0.05,50,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.05,50,0,0.35,inf,inf,-0.0219438,-0.0496423,,none,strike<hide for all q,,none
+0.05,50,0,0.8,0,zero,0.0230562,0.00124298,,none,strike>hide for all q,0.351293,up
+0.05,50,0,0.95,0,zero,0.0380562,0.0280611,,none,strike>hide for all q,0.307333,up
+0.05,50,0,1,0,zero,0.0430562,0.0380562,,none,strike>hide for all q,0.294684,up
+0.05,50,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.05,50,0.1,0.35,inf,inf,-0.0770806,-0.102866,,none,strike<hide for all q,,none
+0.05,50,0.1,0.8,inf,inf,-0.0157213,-0.0344944,,none,strike<hide for all q,,none
+0.05,50,0.1,0.95,0,zero,0.0265441,0.0176167,,none,strike>hide for all q,0.310827,up
+0.05,50,0.1,1,0,zero,0.0430562,0.0380562,,none,strike>hide for all q,0.294684,up
+0.05,50,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.05,50,0.5,0.35,inf,inf,-0.297628,-0.315762,,none,strike<hide for all q,,none
+0.05,50,0.5,0.8,inf,inf,-0.170831,-0.177444,,none,strike<hide for all q,,none
+0.05,50,0.5,0.95,inf,inf,-0.0195042,-0.024161,,none,strike<hide for all q,,none
+0.05,50,0.5,1,0,zero,0.0430562,0.0380562,,none,strike>hide for all q,0.294684,up
+0.05,50,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.05,50,1,0.35,inf,inf,-0.573312,-0.581881,,none,strike<hide for all q,,none
+0.05,50,1,0.8,inf,inf,-0.364719,-0.356131,,none,strike<hide for all q,,none
+0.05,50,1,0.95,inf,inf,-0.0770646,-0.076383,,none,strike<hide for all q,,none
+0.05,50,1,1,0,zero,0.0430562,0.0380562,,none,strike>hide for all q,0.294684,up
+0.05,200,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.05,200,0,0.35,inf,inf,-0.0219438,-0.0973723,,none,strike<hide for all q,,none
+0.05,200,0,0.8,inf,inf,0.0230562,-0.0315567,0.412668,down,crosses DOWN (strike favoured at low q only),0.164874,up
+0.05,200,0,0.95,0,zero,0.0380562,0.0183997,,none,strike>hide for all q,0.139565,up
+0.05,200,0,1,0,zero,0.0430562,0.0380562,,none,strike>hide for all q,0.132581,up
+0.05,200,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.05,200,0.1,0.35,inf,inf,-0.174241,-0.244386,,none,strike<hide for all q,,none
+0.05,200,0.1,0.8,inf,inf,-0.0840539,-0.130269,,none,strike<hide for all q,,none
+0.05,200,0.1,0.95,inf,inf,0.00625788,-0.0104495,0.365076,down,crosses DOWN (strike favoured at low q only),0.144019,up
+0.05,200,0.1,1,0,zero,0.0430562,0.0380562,,none,strike>hide for all q,0.132581,up
+0.05,200,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.05,200,0.5,0.35,inf,inf,-0.78343,-0.832439,,none,strike<hide for all q,,none
+0.05,200,0.5,0.8,inf,inf,-0.512494,-0.52512,,none,strike<hide for all q,,none
+0.05,200,0.5,0.95,inf,inf,-0.120935,-0.125846,,none,strike<hide for all q,,none
+0.05,200,0.5,1,0,zero,0.0430562,0.0380562,,none,strike>hide for all q,0.132581,up
+0.05,200,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.05,200,1,0.35,inf,inf,-1.54492,-1.56751,,none,strike<hide for all q,,none
+0.05,200,1,0.8,inf,inf,-1.04804,-1.01868,,none,strike<hide for all q,,none
+0.05,200,1,0.95,inf,inf,-0.279927,-0.270092,,none,strike<hide for all q,,none
+0.05,200,1,1,0,zero,0.0430562,0.0380562,,none,strike>hide for all q,0.132581,up
+0.05,1000,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.05,1000,0,0.35,inf,inf,-0.0219438,-0.351932,,none,strike<hide for all q,,none
+0.05,1000,0,0.8,inf,inf,0.0230562,-0.206488,0.0968496,down,crosses DOWN (strike favoured at low q only),0.0430464,up
+0.05,1000,0,0.95,inf,inf,0.0380562,-0.0331273,0.522969,down,crosses DOWN (strike favoured at low q only),0.0356821,up
+0.05,1000,0,1,0,zero,0.0430562,0.0380562,,none,strike>hide for all q,0.0337028,up
+0.05,1000,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.05,1000,0.1,0.35,inf,inf,-0.69243,-0.999157,,none,strike<hide for all q,,none
+0.05,1000,0.1,0.8,inf,inf,-0.448494,-0.641069,,none,strike<hide for all q,,none
+0.05,1000,0.1,0.95,inf,inf,-0.101935,-0.160135,,none,strike<hide for all q,,none
+0.05,1000,0.1,1,0,zero,0.0430562,0.0380562,,none,strike>hide for all q,0.0337028,up
+0.05,1000,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.05,1000,0.5,0.35,inf,inf,-3.37437,-3.58805,,none,strike<hide for all q,,none
+0.05,1000,0.5,0.8,inf,inf,-2.3347,-2.37939,,none,strike<hide for all q,,none
+0.05,1000,0.5,0.95,inf,inf,-0.661902,-0.668168,,none,strike<hide for all q,,none
+0.05,1000,0.5,1,0,zero,0.0430562,0.0380562,,none,strike>hide for all q,0.0337028,up
+0.05,1000,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.05,1000,1,0.35,inf,inf,-6.7268,-6.82417,,none,strike<hide for all q,,none
+0.05,1000,1,0.8,inf,inf,-4.69245,-4.5523,,none,strike<hide for all q,,none
+0.05,1000,1,0.95,inf,inf,-1.36186,-1.30321,,none,strike<hide for all q,,none
+0.05,1000,1,1,0,zero,0.0430562,0.0380562,,none,strike>hide for all q,0.0337028,up
+0.1,0,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.1,0,0,0.35,inf,inf,-0.0219438,-0.0451226,,none,strike<hide for all q,,none
+0.1,0,0,0.8,0,zero,0.0230562,0.00193619,,none,strike>hide for all q,0.580401,up
+0.1,0,0,0.95,0,zero,0.0380562,0.0247324,,none,strike>hide for all q,0.527744,up
+0.1,0,0,1,0,zero,0.0430562,0.0330562,,none,strike>hide for all q,0.511723,up
+0.1,0,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.1,0,0.1,0.35,inf,inf,-0.0446938,-0.0663079,,none,strike<hide for all q,,none
+0.1,0,0.1,0.8,inf,inf,0.00705619,-0.0116062,0.363497,down,crosses DOWN (strike favoured at low q only),,none
+0.1,0,0.1,0.95,0,zero,0.0333062,0.0208421,,none,strike>hide for all q,0.530044,up
+0.1,0,0.1,1,0,zero,0.0430562,0.0330562,,none,strike>hide for all q,0.511723,up
+0.1,0,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.1,0,0.5,0.35,inf,inf,-0.135694,-0.151049,,none,strike<hide for all q,,none
+0.1,0,0.5,0.8,inf,inf,-0.0569438,-0.0657758,,none,strike<hide for all q,,none
+0.1,0,0.5,0.95,0,zero,0.0143062,0.0052806,,none,strike>hide for all q,0.539222,up
+0.1,0,0.5,1,0,zero,0.0430562,0.0330562,,none,strike>hide for all q,0.511723,up
+0.1,0,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.1,0,1,0.35,inf,inf,-0.249444,-0.256976,,none,strike<hide for all q,,none
+0.1,0,1,0.8,inf,inf,-0.136944,-0.133488,,none,strike<hide for all q,,none
+0.1,0,1,0.95,inf,inf,-0.00944381,-0.0141712,,none,strike<hide for all q,,none
+0.1,0,1,1,0,zero,0.0430562,0.0330562,,none,strike>hide for all q,0.511723,up
+0.1,1,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.1,1,0,0.35,inf,inf,-0.0219438,-0.0457476,,none,strike<hide for all q,,none
+0.1,1,0,0.8,0,zero,0.0230562,0.00151708,,none,strike>hide for all q,0.573708,up
+0.1,1,0,0.95,0,zero,0.0380562,0.02461,,none,strike>hide for all q,0.520971,up
+0.1,1,0,1,0,zero,0.0430562,0.0330562,,none,strike>hide for all q,0.504952,up
+0.1,1,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.1,1,0.1,0.35,inf,inf,-0.0453415,-0.0675362,,none,strike<hide for all q,,none
+0.1,1,0.1,0.8,inf,inf,0.00660064,-0.0124109,0.333041,down,crosses DOWN (strike favoured at low q only),,none
+0.1,1,0.1,0.95,0,zero,0.0331709,0.0206089,,none,strike>hide for all q,0.523309,up
+0.1,1,0.1,1,0,zero,0.0430562,0.0330562,,none,strike>hide for all q,0.504952,up
+0.1,1,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.1,1,0.5,0.35,inf,inf,-0.138932,-0.15469,,none,strike<hide for all q,,none
+0.1,1,0.5,0.8,inf,inf,-0.0592216,-0.0681228,,none,strike<hide for all q,,none
+0.1,1,0.5,0.95,0,zero,0.01363,0.00460437,,none,strike>hide for all q,0.53264,up
+0.1,1,0.5,1,0,zero,0.0430562,0.0330562,,none,strike>hide for all q,0.504952,up
+0.1,1,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.1,1,1,0.35,inf,inf,-0.255921,-0.263633,,none,strike<hide for all q,,none
+0.1,1,1,0.8,inf,inf,-0.141499,-0.137763,,none,strike<hide for all q,,none
+0.1,1,1,0.95,inf,inf,-0.0107962,-0.0154013,,none,strike<hide for all q,,none
+0.1,1,1,1,0,zero,0.0430562,0.0330562,,none,strike>hide for all q,0.504952,up
+0.1,12,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.1,12,0,0.35,inf,inf,-0.0219438,-0.0526233,,none,strike<hide for all q,,none
+0.1,12,0,0.8,inf,inf,0.0230562,-0.00309309,0.874507,down,crosses DOWN (strike favoured at low q only),0.509133,up
+0.1,12,0,0.95,0,zero,0.0380562,0.0232637,,none,strike>hide for all q,0.456525,up
+0.1,12,0,1,0,zero,0.0430562,0.0330562,,none,strike>hide for all q,0.440792,up
+0.1,12,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.1,12,0.1,0.35,inf,inf,-0.0524666,-0.081047,,none,strike<hide for all q,,none
+0.1,12,0.1,0.8,inf,inf,0.00158958,-0.0212624,0.0653378,down,crosses DOWN (strike favoured at low q only),,none
+0.1,12,0.1,0.95,0,zero,0.0316833,0.0180442,,none,strike>hide for all q,0.459232,up
+0.1,12,0.1,1,0,zero,0.0430562,0.0330562,,none,strike>hide for all q,0.440792,up
+0.1,12,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.1,12,0.5,0.35,inf,inf,-0.174558,-0.194741,,none,strike<hide for all q,,none
+0.1,12,0.5,0.8,inf,inf,-0.0842768,-0.0939398,,none,strike<hide for all q,,none
+0.1,12,0.5,0.95,inf,inf,0.0061917,-0.0028341,0.678316,down,crosses DOWN (strike favoured at low q only),0.470031,up
+0.1,12,0.5,1,0,zero,0.0430562,0.0330562,,none,strike>hide for all q,0.440792,up
+0.1,12,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.1,12,1,0.35,inf,inf,-0.327172,-0.33686,,none,strike<hide for all q,,none
+0.1,12,1,0.8,inf,inf,-0.19161,-0.184786,,none,strike<hide for all q,,none
+0.1,12,1,0.95,inf,inf,-0.0256728,-0.0289319,,none,strike<hide for all q,,none
+0.1,12,1,1,0,zero,0.0430562,0.0330562,,none,strike>hide for all q,0.440792,up
+0.1,50,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.1,50,0,0.35,inf,inf,-0.0219438,-0.0763758,,none,strike<hide for all q,,none
+0.1,50,0,0.8,inf,inf,0.0230562,-0.0190191,0.529606,down,crosses DOWN (strike favoured at low q only),0.366609,up
+0.1,50,0,0.95,0,zero,0.0380562,0.0186128,,none,strike>hide for all q,0.319847,up
+0.1,50,0,1,0,zero,0.0430562,0.0330562,,none,strike>hide for all q,0.306332,up
+0.1,50,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.1,50,0.1,0.35,inf,inf,-0.0770806,-0.127721,,none,strike<hide for all q,,none
+0.1,50,0.1,0.8,inf,inf,-0.0157213,-0.0518404,,none,strike<hide for all q,,none
+0.1,50,0.1,0.95,0,zero,0.0265441,0.00918408,,none,strike>hide for all q,0.323367,up
+0.1,50,0.1,1,0,zero,0.0430562,0.0330562,,none,strike>hide for all q,0.306332,up
+0.1,50,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.1,50,0.5,0.35,inf,inf,-0.297628,-0.3331,,none,strike<hide for all q,,none
+0.1,50,0.5,0.8,inf,inf,-0.170831,-0.183126,,none,strike<hide for all q,,none
+0.1,50,0.5,0.95,inf,inf,-0.0195042,-0.0285306,,none,strike<hide for all q,,none
+0.1,50,0.5,1,0,zero,0.0430562,0.0330562,,none,strike>hide for all q,0.306332,up
+0.1,50,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.1,50,1,0.35,inf,inf,-0.573312,-0.589823,,none,strike<hide for all q,,none
+0.1,50,1,0.8,inf,inf,-0.364719,-0.347232,,none,strike<hide for all q,,none
+0.1,50,1,0.95,inf,inf,-0.0770646,-0.075674,,none,strike<hide for all q,,none
+0.1,50,1,1,0,zero,0.0430562,0.0330562,,none,strike>hide for all q,0.306332,up
+0.1,200,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.1,200,0,0.35,inf,inf,-0.0219438,-0.170136,,none,strike<hide for all q,,none
+0.1,200,0,0.8,inf,inf,0.0230562,-0.0818851,0.206334,down,crosses DOWN (strike favoured at low q only),0.174181,up
+0.1,200,0,0.95,0,zero,0.0380562,0.00025372,,none,strike>hide for all q,0.146603,up
+0.1,200,0,1,0,zero,0.0430562,0.0330562,,none,strike>hide for all q,0.138982,up
+0.1,200,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.1,200,0.1,0.35,inf,inf,-0.174241,-0.311959,,none,strike<hide for all q,,none
+0.1,200,0.1,0.8,inf,inf,-0.0840539,-0.172543,,none,strike<hide for all q,,none
+0.1,200,0.1,0.95,inf,inf,0.00625788,-0.0257899,0.182538,down,crosses DOWN (strike favoured at low q only),0.15121,up
+0.1,200,0.1,1,0,zero,0.0430562,0.0330562,,none,strike>hide for all q,0.138982,up
+0.1,200,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.1,200,0.5,0.35,inf,inf,-0.78343,-0.87925,,none,strike<hide for all q,,none
+0.1,200,0.5,0.8,inf,inf,-0.512494,-0.535175,,none,strike<hide for all q,,none
+0.1,200,0.5,0.95,inf,inf,-0.120935,-0.129964,,none,strike<hide for all q,,none
+0.1,200,0.5,1,0,zero,0.0430562,0.0330562,,none,strike>hide for all q,0.138982,up
+0.1,200,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.1,200,1,0.35,inf,inf,-1.54492,-1.58836,,none,strike<hide for all q,,none
+0.1,200,1,0.8,inf,inf,-1.04804,-0.988465,,none,strike<hide for all q,,none
+0.1,200,1,0.95,inf,inf,-0.279927,-0.260182,,none,strike<hide for all q,,none
+0.1,200,1,1,0,zero,0.0430562,0.0330562,,none,strike>hide for all q,0.138982,up
+0.1,1000,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.1,1000,0,0.35,inf,inf,-0.0219438,-0.670188,,none,strike<hide for all q,,none
+0.1,1000,0,0.8,inf,inf,0.0230562,-0.41717,0.0484248,down,crosses DOWN (strike favoured at low q only),,none
+0.1,1000,0,0.95,inf,inf,0.0380562,-0.0976612,0.261484,down,crosses DOWN (strike favoured at low q only),0.0376995,up
+0.1,1000,0,1,0,zero,0.0430562,0.0330562,,none,strike>hide for all q,0.0355125,up
+0.1,1000,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.1,1000,0.1,0.35,inf,inf,-0.69243,-1.29456,,none,strike<hide for all q,,none
+0.1,1000,0.1,0.8,inf,inf,-0.448494,-0.816291,,none,strike<hide for all q,,none
+0.1,1000,0.1,0.95,inf,inf,-0.101935,-0.212318,,none,strike<hide for all q,,none
+0.1,1000,0.1,1,0,zero,0.0430562,0.0330562,,none,strike>hide for all q,0.0355125,up
+0.1,1000,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.1,1000,0.5,0.35,inf,inf,-3.37437,-3.79205,,none,strike<hide for all q,,none
+0.1,1000,0.5,0.8,inf,inf,-2.3347,-2.41277,,none,strike<hide for all q,,none
+0.1,1000,0.5,0.95,inf,inf,-0.661902,-0.670944,,none,strike<hide for all q,,none
+0.1,1000,0.5,1,0,zero,0.0430562,0.0330562,,none,strike>hide for all q,0.0355125,up
+0.1,1000,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.1,1000,1,0.35,inf,inf,-6.7268,-6.91392,,none,strike<hide for all q,,none
+0.1,1000,1,0.8,inf,inf,-4.69245,-4.40837,,none,strike<hide for all q,,none
+0.1,1000,1,0.95,inf,inf,-1.36186,-1.24423,,none,strike<hide for all q,,none
+0.1,1000,1,1,0,zero,0.0430562,0.0330562,,none,strike>hide for all q,0.0355125,up
+0.25,0,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.25,0,0,0.35,inf,inf,-0.0219438,-0.0769047,,none,strike<hide for all q,,none
+0.25,0,0,0.8,inf,inf,0.0230562,-0.0249438,0.439285,down,crosses DOWN (strike favoured at low q only),,none
+0.25,0,0,0.95,0,zero,0.0380562,0.006439,,none,strike>hide for all q,0.577946,up
+0.25,0,0,1,0,zero,0.0430562,0.0180562,,none,strike>hide for all q,0.560084,up
+0.25,0,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.25,0,0.1,0.35,inf,inf,-0.0446938,-0.0958477,,none,strike<hide for all q,,none
+0.25,0,0.1,0.8,inf,inf,0.00705619,-0.0351838,0.145399,down,crosses DOWN (strike favoured at low q only),,none
+0.25,0,0.1,0.95,0,zero,0.0333062,0.00367732,,none,strike>hide for all q,0.58002,up
+0.25,0,0.1,1,0,zero,0.0430562,0.0180562,,none,strike>hide for all q,0.560084,up
+0.25,0,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.25,0,0.5,0.35,inf,inf,-0.135694,-0.171619,,none,strike<hide for all q,,none
+0.25,0,0.5,0.8,inf,inf,-0.0569438,-0.0761438,,none,strike<hide for all q,,none
+0.25,0,0.5,0.95,inf,inf,0.0143062,-0.0073694,0.64436,down,crosses DOWN (strike favoured at low q only),0.588272,up
+0.25,0,0.5,1,0,zero,0.0430562,0.0180562,,none,strike>hide for all q,0.560084,up
+0.25,0,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.25,0,1,0.35,inf,inf,-0.249444,-0.266334,,none,strike<hide for all q,,none
+0.25,0,1,0.8,inf,inf,-0.136944,-0.127344,,none,strike<hide for all q,,none
+0.25,0,1,0.95,inf,inf,-0.00944381,-0.0211778,,none,strike<hide for all q,,none
+0.25,0,1,1,0,zero,0.0430562,0.0180562,,none,strike>hide for all q,0.560084,up
+0.25,1,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.25,1,0,0.35,inf,inf,-0.0219438,-0.0783824,,none,strike<hide for all q,,none
+0.25,1,0,0.8,inf,inf,0.0230562,-0.0258549,0.430156,down,crosses DOWN (strike favoured at low q only),,none
+0.25,1,0,0.95,0,zero,0.0380562,0.0061812,,none,strike>hide for all q,0.571236,up
+0.25,1,0,1,0,zero,0.0430562,0.0180562,,none,strike>hide for all q,0.553317,up
+0.25,1,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.25,1,0.1,0.35,inf,inf,-0.0453415,-0.0978647,,none,strike<hide for all q,,none
+0.25,1,0.1,0.8,inf,inf,0.00660064,-0.0363865,0.133216,down,crosses DOWN (strike favoured at low q only),,none
+0.25,1,0.1,0.95,0,zero,0.0331709,0.00334089,,none,strike>hide for all q,0.573353,up
+0.25,1,0.1,1,0,zero,0.0430562,0.0180562,,none,strike>hide for all q,0.553317,up
+0.25,1,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.25,1,0.5,0.35,inf,inf,-0.138932,-0.175794,,none,strike<hide for all q,,none
+0.25,1,0.5,0.8,inf,inf,-0.0592216,-0.0785127,,none,strike<hide for all q,,none
+0.25,1,0.5,0.95,inf,inf,0.01363,-0.00802035,0.612862,down,crosses DOWN (strike favoured at low q only),0.58177,up
+0.25,1,0.5,1,0,zero,0.0430562,0.0180562,,none,strike>hide for all q,0.553317,up
+0.25,1,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.25,1,1,0.35,inf,inf,-0.255921,-0.273205,,none,strike<hide for all q,,none
+0.25,1,1,0.8,inf,inf,-0.141499,-0.13117,,none,strike<hide for all q,,none
+0.25,1,1,0.95,inf,inf,-0.0107962,-0.0222219,,none,strike<hide for all q,,none
+0.25,1,1,1,0,zero,0.0430562,0.0180562,,none,strike>hide for all q,0.553317,up
+0.25,12,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.25,12,0,0.35,inf,inf,-0.0219438,-0.0946365,,none,strike<hide for all q,,none
+0.25,12,0,0.8,inf,inf,0.0230562,-0.035877,0.349803,down,crosses DOWN (strike favoured at low q only),,none
+0.25,12,0,0.95,0,zero,0.0380562,0.00334535,,none,strike>hide for all q,0.506557,up
+0.25,12,0,1,0,zero,0.0430562,0.0180562,,none,strike>hide for all q,0.488402,up
+0.25,12,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.25,12,0.1,0.35,inf,inf,-0.0524666,-0.120052,,none,strike<hide for all q,,none
+0.25,12,0.1,0.8,inf,inf,0.00158958,-0.0496156,0.0261351,down,crosses DOWN (strike favoured at low q only),,none
+0.25,12,0.1,0.95,inf,inf,0.0316833,-0.00035989,0.987444,down,crosses DOWN (strike favoured at low q only),0.509093,up
+0.25,12,0.1,1,0,zero,0.0430562,0.0180562,,none,strike>hide for all q,0.488402,up
+0.25,12,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.25,12,0.5,0.35,inf,inf,-0.174558,-0.221712,,none,strike<hide for all q,,none
+0.25,12,0.5,0.8,inf,inf,-0.0842768,-0.10457,,none,strike<hide for all q,,none
+0.25,12,0.5,0.95,inf,inf,0.0061917,-0.0151809,0.271326,down,crosses DOWN (strike favoured at low q only),,none
+0.25,12,0.5,1,0,zero,0.0430562,0.0180562,,none,strike>hide for all q,0.488402,up
+0.25,12,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.25,12,1,0.35,inf,inf,-0.327172,-0.348787,,none,strike<hide for all q,,none
+0.25,12,1,0.8,inf,inf,-0.19161,-0.173263,,none,strike<hide for all q,,none
+0.25,12,1,0.95,inf,inf,-0.0256728,-0.0337071,,none,strike<hide for all q,,none
+0.25,12,1,1,0,zero,0.0430562,0.0180562,,none,strike>hide for all q,0.488402,up
+0.25,50,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.25,50,0,0.35,inf,inf,-0.0219438,-0.150787,,none,strike<hide for all q,,none
+0.25,50,0,0.8,inf,inf,0.0230562,-0.0704989,0.211843,down,crosses DOWN (strike favoured at low q only),,none
+0.25,50,0,0.95,inf,inf,0.0380562,-0.00645121,0.833768,down,crosses DOWN (strike favoured at low q only),0.364174,up
+0.25,50,0,1,0,zero,0.0430562,0.0180562,,none,strike>hide for all q,0.347546,up
+0.25,50,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.25,50,0.1,0.35,inf,inf,-0.0770806,-0.196697,,none,strike<hide for all q,,none
+0.25,50,0.1,0.8,inf,inf,-0.0157213,-0.0953165,,none,strike<hide for all q,,none
+0.25,50,0.1,0.95,inf,inf,0.0265441,-0.0131444,0.632585,down,crosses DOWN (strike favoured at low q only),0.367724,up
+0.25,50,0.1,1,0,zero,0.0430562,0.0180562,,none,strike>hide for all q,0.347546,up
+0.25,50,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.25,50,0.5,0.35,inf,inf,-0.297628,-0.380337,,none,strike<hide for all q,,none
+0.25,50,0.5,0.8,inf,inf,-0.170831,-0.194587,,none,strike<hide for all q,,none
+0.25,50,0.5,0.95,inf,inf,-0.0195042,-0.0399172,,none,strike<hide for all q,,none
+0.25,50,0.5,1,0,zero,0.0430562,0.0180562,,none,strike>hide for all q,0.347546,up
+0.25,50,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.25,50,1,0.35,inf,inf,-0.573312,-0.609887,,none,strike<hide for all q,,none
+0.25,50,1,0.8,inf,inf,-0.364719,-0.318675,,none,strike<hide for all q,,none
+0.25,50,1,0.95,inf,inf,-0.0770646,-0.0733831,,none,strike<hide for all q,,none
+0.25,50,1,1,0,zero,0.0430562,0.0180562,,none,strike>hide for all q,0.347546,up
+0.25,200,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.25,200,0,0.35,inf,inf,-0.0219438,-0.372434,,none,strike<hide for all q,,none
+0.25,200,0,0.8,inf,inf,0.0230562,-0.207164,0.0825336,down,crosses DOWN (strike favoured at low q only),,none
+0.25,200,0,0.95,inf,inf,0.0380562,-0.0451218,0.40292,down,crosses DOWN (strike favoured at low q only),0.172678,up
+0.25,200,0,1,0,zero,0.0430562,0.0180562,,none,strike>hide for all q,0.162524,up
+0.25,200,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.25,200,0.1,0.35,inf,inf,-0.174241,-0.499245,,none,strike<hide for all q,,none
+0.25,200,0.1,0.8,inf,inf,-0.0840539,-0.275714,,none,strike<hide for all q,,none
+0.25,200,0.1,0.95,inf,inf,0.00625788,-0.0636096,0.0730153,down,crosses DOWN (strike favoured at low q only),,none
+0.25,200,0.1,1,0,zero,0.0430562,0.0180562,,none,strike>hide for all q,0.162524,up
+0.25,200,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.25,200,0.5,0.35,inf,inf,-0.78343,-1.00649,,none,strike<hide for all q,,none
+0.25,200,0.5,0.8,inf,inf,-0.512494,-0.549916,,none,strike<hide for all q,,none
+0.25,200,0.5,0.95,inf,inf,-0.120935,-0.137561,,none,strike<hide for all q,,none
+0.25,200,0.5,1,0,zero,0.0430562,0.0180562,,none,strike>hide for all q,0.162524,up
+0.25,200,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.25,200,1,0.35,inf,inf,-1.54492,-1.64055,,none,strike<hide for all q,,none
+0.25,200,1,0.8,inf,inf,-1.04804,-0.892669,,none,strike<hide for all q,,none
+0.25,200,1,0.95,inf,inf,-0.279927,-0.229999,,none,strike<hide for all q,,none
+0.25,200,1,1,0,zero,0.0430562,0.0180562,,none,strike>hide for all q,0.162524,up
+0.25,1000,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.25,1000,0,0.35,inf,inf,-0.0219438,-1.55455,,none,strike<hide for all q,,none
+0.25,1000,0,0.8,inf,inf,0.0230562,-0.936045,0.0193699,down,crosses DOWN (strike favoured at low q only),,none
+0.25,1000,0,0.95,inf,inf,0.0380562,-0.251365,0.104594,down,crosses DOWN (strike favoured at low q only),0.0453958,up
+0.25,1000,0,1,0,zero,0.0430562,0.0180562,,none,strike>hide for all q,0.0423319,up
+0.25,1000,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.25,1000,0.1,0.35,inf,inf,-0.69243,-2.11284,,none,strike<hide for all q,,none
+0.25,1000,0.1,0.8,inf,inf,-0.448494,-1.23784,,none,strike<hide for all q,,none
+0.25,1000,0.1,0.95,inf,inf,-0.101935,-0.332757,,none,strike<hide for all q,,none
+0.25,1000,0.1,1,0,zero,0.0430562,0.0180562,,none,strike>hide for all q,0.0423319,up
+0.25,1000,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.25,1000,0.5,0.35,inf,inf,-3.37437,-4.34597,,none,strike<hide for all q,,none
+0.25,1000,0.5,0.8,inf,inf,-2.3347,-2.44501,,none,strike<hide for all q,,none
+0.25,1000,0.5,0.95,inf,inf,-0.661902,-0.658325,,none,strike<hide for all q,,none
+0.25,1000,0.5,1,0,zero,0.0430562,0.0180562,,none,strike>hide for all q,0.0423319,up
+0.25,1000,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.25,1000,1,0.35,inf,inf,-6.7268,-7.13739,,none,strike<hide for all q,,none
+0.25,1000,1,0.8,inf,inf,-4.69245,-3.95397,,none,strike<hide for all q,,none
+0.25,1000,1,0.95,inf,inf,-1.36186,-1.06528,,none,strike<hide for all q,,none
+0.25,1000,1,1,0,zero,0.0430562,0.0180562,,none,strike>hide for all q,0.0423319,up
+0.5,0,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.5,0,0,0.35,inf,inf,-0.0219438,-0.121913,,none,strike<hide for all q,,none
+0.5,0,0,0.8,inf,inf,0.0230562,-0.0569438,0.219643,down,crosses DOWN (strike favoured at low q only),,none
+0.5,0,0,0.95,inf,inf,0.0380562,-0.0195376,0.614362,down,crosses DOWN (strike favoured at low q only),,none
+0.5,0,0,1,inf,inf,0.0430562,-0.00694381,0.861124,down,crosses DOWN (strike favoured at low q only),0.664796,up
+0.5,0,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.5,0,0.1,0.35,inf,inf,-0.0446938,-0.137397,,none,strike<hide for all q,,none
+0.5,0,0.1,0.8,inf,inf,0.00705619,-0.0627038,0.0726995,down,crosses DOWN (strike favoured at low q only),,none
+0.5,0,0.1,0.95,inf,inf,0.0333062,-0.0208468,0.568799,down,crosses DOWN (strike favoured at low q only),,none
+0.5,0,0.1,1,inf,inf,0.0430562,-0.00694381,0.861124,down,crosses DOWN (strike favoured at low q only),0.664796,up
+0.5,0,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.5,0,0.5,0.35,inf,inf,-0.135694,-0.199334,,none,strike<hide for all q,,none
+0.5,0,0.5,0.8,inf,inf,-0.0569438,-0.0857438,,none,strike<hide for all q,,none
+0.5,0,0.5,0.95,inf,inf,0.0143062,-0.0260837,0.32218,down,crosses DOWN (strike favoured at low q only),,none
+0.5,0,0.5,1,inf,inf,0.0430562,-0.00694381,0.861124,down,crosses DOWN (strike favoured at low q only),0.664796,up
+0.5,0,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.5,0,1,0.35,inf,inf,-0.249444,-0.276755,,none,strike<hide for all q,,none
+0.5,0,1,0.8,inf,inf,-0.136944,-0.114544,,none,strike<hide for all q,,none
+0.5,0,1,0.95,inf,inf,-0.00944381,-0.0326297,,none,strike<hide for all q,,none
+0.5,0,1,1,inf,inf,0.0430562,-0.00694381,0.861124,down,crosses DOWN (strike favoured at low q only),0.664796,up
+0.5,1,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.5,1,0,0.35,inf,inf,-0.0219438,-0.124584,,none,strike<hide for all q,,none
+0.5,1,0,0.8,inf,inf,0.0230562,-0.0583105,0.215078,down,crosses DOWN (strike favoured at low q only),,none
+0.5,1,0,0.95,inf,inf,0.0380562,-0.0198926,0.609048,down,crosses DOWN (strike favoured at low q only),,none
+0.5,1,0,1,inf,inf,0.0430562,-0.00694381,0.861124,down,crosses DOWN (strike favoured at low q only),0.658424,up
+0.5,1,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.5,1,0.1,0.35,inf,inf,-0.0453415,-0.14051,,none,strike<hide for all q,,none
+0.5,1,0.1,0.8,inf,inf,0.00660064,-0.0642345,0.0666082,down,crosses DOWN (strike favoured at low q only),,none
+0.5,1,0.1,0.95,inf,inf,0.0331709,-0.0212391,0.562147,down,crosses DOWN (strike favoured at low q only),,none
+0.5,1,0.1,1,inf,inf,0.0430562,-0.00694381,0.861124,down,crosses DOWN (strike favoured at low q only),0.658424,up
+0.5,1,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.5,1,0.5,0.35,inf,inf,-0.138932,-0.20421,,none,strike<hide for all q,,none
+0.5,1,0.5,0.8,inf,inf,-0.0592216,-0.0879305,,none,strike<hide for all q,,none
+0.5,1,0.5,0.95,inf,inf,0.01363,-0.026625,0.306431,down,crosses DOWN (strike favoured at low q only),,none
+0.5,1,0.5,1,inf,inf,0.0430562,-0.00694381,0.861124,down,crosses DOWN (strike favoured at low q only),0.658424,up
+0.5,1,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.5,1,1,0.35,inf,inf,-0.255921,-0.283835,,none,strike<hide for all q,,none
+0.5,1,1,0.8,inf,inf,-0.141499,-0.11755,,none,strike<hide for all q,,none
+0.5,1,1,0.95,inf,inf,-0.0107962,-0.0333575,,none,strike<hide for all q,,none
+0.5,1,1,1,inf,inf,0.0430562,-0.00694381,0.861124,down,crosses DOWN (strike favoured at low q only),0.658424,up
+0.5,12,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.5,12,0,0.35,inf,inf,-0.0219438,-0.153975,,none,strike<hide for all q,,none
+0.5,12,0,0.8,inf,inf,0.0230562,-0.0733436,0.174901,down,crosses DOWN (strike favoured at low q only),,none
+0.5,12,0,0.95,inf,inf,0.0380562,-0.0237977,0.55482,down,crosses DOWN (strike favoured at low q only),,none
+0.5,12,0,1,inf,inf,0.0430562,-0.00694381,0.861124,down,crosses DOWN (strike favoured at low q only),0.595621,up
+0.5,12,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.5,12,0.1,0.35,inf,inf,-0.0524666,-0.17475,,none,strike<hide for all q,,none
+0.5,12,0.1,0.8,inf,inf,0.00158958,-0.0810716,0.0130676,down,crosses DOWN (strike favoured at low q only),,none
+0.5,12,0.1,0.95,inf,inf,0.0316833,-0.0255542,0.493722,down,crosses DOWN (strike favoured at low q only),,none
+0.5,12,0.1,1,inf,inf,0.0430562,-0.00694381,0.861124,down,crosses DOWN (strike favoured at low q only),0.595621,up
+0.5,12,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.5,12,0.5,0.35,inf,inf,-0.174558,-0.257848,,none,strike<hide for all q,,none
+0.5,12,0.5,0.8,inf,inf,-0.0842768,-0.111984,,none,strike<hide for all q,,none
+0.5,12,0.5,0.95,inf,inf,0.0061917,-0.0325803,0.135663,down,crosses DOWN (strike favoured at low q only),,none
+0.5,12,0.5,1,inf,inf,0.0430562,-0.00694381,0.861124,down,crosses DOWN (strike favoured at low q only),0.595621,up
+0.5,12,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.5,12,1,0.35,inf,inf,-0.327172,-0.361721,,none,strike<hide for all q,,none
+0.5,12,1,0.8,inf,inf,-0.19161,-0.150623,,none,strike<hide for all q,,none
+0.5,12,1,0.95,inf,inf,-0.0256728,-0.041363,,none,strike<hide for all q,,none
+0.5,12,1,1,inf,inf,0.0430562,-0.00694381,0.861124,down,crosses DOWN (strike favoured at low q only),0.595621,up
+0.5,50,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.5,50,0,0.35,inf,inf,-0.0219438,-0.255508,,none,strike<hide for all q,,none
+0.5,50,0,0.8,inf,inf,0.0230562,-0.125276,0.105921,down,crosses DOWN (strike favoured at low q only),,none
+0.5,50,0,0.95,inf,inf,0.0380562,-0.037288,0.416884,down,crosses DOWN (strike favoured at low q only),,none
+0.5,50,0,1,inf,inf,0.0430562,-0.00694381,0.861124,down,crosses DOWN (strike favoured at low q only),0.448002,up
+0.5,50,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.5,50,0.1,0.35,inf,inf,-0.0770806,-0.293036,,none,strike<hide for all q,,none
+0.5,50,0.1,0.8,inf,inf,-0.0157213,-0.139236,,none,strike<hide for all q,,none
+0.5,50,0.1,0.95,inf,inf,0.0265441,-0.040461,0.316293,down,crosses DOWN (strike favoured at low q only),,none
+0.5,50,0.1,1,inf,inf,0.0430562,-0.00694381,0.861124,down,crosses DOWN (strike favoured at low q only),0.448002,up
+0.5,50,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.5,50,0.5,0.35,inf,inf,-0.297628,-0.443145,,none,strike<hide for all q,,none
+0.5,50,0.5,0.8,inf,inf,-0.170831,-0.195076,,none,strike<hide for all q,,none
+0.5,50,0.5,0.95,inf,inf,-0.0195042,-0.0531531,,none,strike<hide for all q,,none
+0.5,50,0.5,1,inf,inf,0.0430562,-0.00694381,0.861124,down,crosses DOWN (strike favoured at low q only),0.448002,up
+0.5,50,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.5,50,1,0.35,inf,inf,-0.573312,-0.630783,,none,strike<hide for all q,,none
+0.5,50,1,0.8,inf,inf,-0.364719,-0.264875,,none,strike<hide for all q,,none
+0.5,50,1,0.95,inf,inf,-0.0770646,-0.0690182,,none,strike<hide for all q,,none
+0.5,50,1,1,inf,inf,0.0430562,-0.00694381,0.861124,down,crosses DOWN (strike favoured at low q only),0.448002,up
+0.5,200,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.5,200,0,0.35,inf,inf,-0.0219438,-0.656295,,none,strike<hide for all q,,none
+0.5,200,0,0.8,inf,inf,0.0230562,-0.330274,0.0412668,down,crosses DOWN (strike favoured at low q only),,none
+0.5,200,0,0.95,inf,inf,0.0380562,-0.0905394,0.20146,down,crosses DOWN (strike favoured at low q only),,none
+0.5,200,0,1,inf,inf,0.0430562,-0.00694381,0.861124,down,crosses DOWN (strike favoured at low q only),0.226456,up
+0.5,200,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.5,200,0.1,0.35,inf,inf,-0.174241,-0.759952,,none,strike<hide for all q,,none
+0.5,200,0.1,0.8,inf,inf,-0.0840539,-0.368834,,none,strike<hide for all q,,none
+0.5,200,0.1,0.95,inf,inf,0.00625788,-0.0993038,0.0365076,down,crosses DOWN (strike favoured at low q only),,none
+0.5,200,0.1,1,inf,inf,0.0430562,-0.00694381,0.861124,down,crosses DOWN (strike favoured at low q only),0.226456,up
+0.5,200,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.5,200,0.5,0.35,inf,inf,-0.78343,-1.17458,,none,strike<hide for all q,,none
+0.5,200,0.5,0.8,inf,inf,-0.512494,-0.523072,,none,strike<hide for all q,,none
+0.5,200,0.5,0.95,inf,inf,-0.120935,-0.134361,,none,strike<hide for all q,,none
+0.5,200,0.5,1,inf,inf,0.0430562,-0.00694381,0.861124,down,crosses DOWN (strike favoured at low q only),0.226456,up
+0.5,200,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.5,200,1,0.35,inf,inf,-1.54492,-1.69287,,none,strike<hide for all q,,none
+0.5,200,1,0.8,inf,inf,-1.04804,-0.71587,,none,strike<hide for all q,,none
+0.5,200,1,0.95,inf,inf,-0.279927,-0.178183,,none,strike<hide for all q,,none
+0.5,200,1,1,inf,inf,0.0430562,-0.00694381,0.861124,down,crosses DOWN (strike favoured at low q only),0.226456,up
+0.5,1000,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.5,1000,0,0.35,inf,inf,-0.0219438,-2.79382,,none,strike<hide for all q,,none
+0.5,1000,0,0.8,inf,inf,0.0230562,-1.4236,0.00968496,down,crosses DOWN (strike favoured at low q only),,none
+0.5,1000,0,0.95,inf,inf,0.0380562,-0.374547,0.0522969,down,crosses DOWN (strike favoured at low q only),,none
+0.5,1000,0,1,inf,inf,0.0430562,-0.00694381,0.861124,down,crosses DOWN (strike favoured at low q only),0.0622568,up
+0.5,1000,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.5,1000,0.1,0.35,inf,inf,-0.69243,-3.25017,,none,strike<hide for all q,,none
+0.5,1000,0.1,0.8,inf,inf,-0.448494,-1.59335,,none,strike<hide for all q,,none
+0.5,1000,0.1,0.95,inf,inf,-0.101935,-0.413132,,none,strike<hide for all q,,none
+0.5,1000,0.1,1,inf,inf,0.0430562,-0.00694381,0.861124,down,crosses DOWN (strike favoured at low q only),0.0622568,up
+0.5,1000,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.5,1000,0.5,0.35,inf,inf,-3.37437,-5.07557,,none,strike<hide for all q,,none
+0.5,1000,0.5,0.8,inf,inf,-2.3347,-2.27239,,none,strike<hide for all q,,none
+0.5,1000,0.5,0.95,inf,inf,-0.661902,-0.567472,,none,strike<hide for all q,,none
+0.5,1000,0.5,1,inf,inf,0.0430562,-0.00694381,0.861124,down,crosses DOWN (strike favoured at low q only),0.0622568,up
+0.5,1000,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.5,1000,1,0.35,inf,inf,-6.7268,-7.35732,,none,strike<hide for all q,,none
+0.5,1000,1,0.8,inf,inf,-4.69245,-3.12118,,none,strike<hide for all q,,none
+0.5,1000,1,0.95,inf,inf,-1.36186,-0.760398,,none,strike<hide for all q,,none
+0.5,1000,1,1,inf,inf,0.0430562,-0.00694381,0.861124,down,crosses DOWN (strike favoured at low q only),0.0622568,up
+0.75,0,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.75,0,0,0.35,inf,inf,-0.0219438,-0.156967,,none,strike<hide for all q,,none
+0.75,0,0,0.8,inf,inf,0.0230562,-0.0729438,0.146428,down,crosses DOWN (strike favoured at low q only),,none
+0.75,0,0,0.95,inf,inf,0.0380562,-0.0398735,0.409575,down,crosses DOWN (strike favoured at low q only),,none
+0.75,0,0,1,inf,inf,0.0430562,-0.0319438,0.574083,down,crosses DOWN (strike favoured at low q only),,none
+0.75,0,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.75,0,0.1,0.35,inf,inf,-0.0446938,-0.169341,,none,strike<hide for all q,,none
+0.75,0,0.1,0.8,inf,inf,0.00705619,-0.0755038,0.0484663,down,crosses DOWN (strike favoured at low q only),,none
+0.75,0,0.1,0.95,inf,inf,0.0333062,-0.0402661,0.379199,down,crosses DOWN (strike favoured at low q only),,none
+0.75,0,0.1,1,inf,inf,0.0430562,-0.0319438,0.574083,down,crosses DOWN (strike favoured at low q only),,none
+0.75,0,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.75,0,0.5,0.35,inf,inf,-0.135694,-0.218837,,none,strike<hide for all q,,none
+0.75,0,0.5,0.8,inf,inf,-0.0569438,-0.0857438,,none,strike<hide for all q,,none
+0.75,0,0.5,0.95,inf,inf,0.0143062,-0.0418366,0.214787,down,crosses DOWN (strike favoured at low q only),,none
+0.75,0,0.5,1,inf,inf,0.0430562,-0.0319438,0.574083,down,crosses DOWN (strike favoured at low q only),,none
+0.75,0,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.75,0,1,0.35,inf,inf,-0.249444,-0.280706,,none,strike<hide for all q,,none
+0.75,0,1,0.8,inf,inf,-0.136944,-0.0985438,,none,strike<hide for all q,,none
+0.75,0,1,0.95,inf,inf,-0.00944381,-0.0437997,,none,strike<hide for all q,,none
+0.75,0,1,1,inf,inf,0.0430562,-0.0319438,0.574083,down,crosses DOWN (strike favoured at low q only),,none
+0.75,1,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.75,1,0,0.35,inf,inf,-0.0219438,-0.16055,,none,strike<hide for all q,,none
+0.75,1,0,0.8,inf,inf,0.0230562,-0.0743105,0.143385,down,crosses DOWN (strike favoured at low q only),,none
+0.75,1,0,0.95,inf,inf,0.0380562,-0.0401651,0.406032,down,crosses DOWN (strike favoured at low q only),,none
+0.75,1,0,1,inf,inf,0.0430562,-0.0319438,0.574083,down,crosses DOWN (strike favoured at low q only),,none
+0.75,1,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.75,1,0.1,0.35,inf,inf,-0.0453415,-0.173276,,none,strike<hide for all q,,none
+0.75,1,0.1,0.8,inf,inf,0.00660064,-0.0769433,0.0444055,down,crosses DOWN (strike favoured at low q only),,none
+0.75,1,0.1,0.95,inf,inf,0.0331709,-0.0405689,0.374765,down,crosses DOWN (strike favoured at low q only),,none
+0.75,1,0.1,1,inf,inf,0.0430562,-0.0319438,0.574083,down,crosses DOWN (strike favoured at low q only),,none
+0.75,1,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.75,1,0.5,0.35,inf,inf,-0.138932,-0.224181,,none,strike<hide for all q,,none
+0.75,1,0.5,0.8,inf,inf,-0.0592216,-0.0874749,,none,strike<hide for all q,,none
+0.75,1,0.5,0.95,inf,inf,0.01363,-0.0421841,0.204287,down,crosses DOWN (strike favoured at low q only),,none
+0.75,1,0.5,1,inf,inf,0.0430562,-0.0319438,0.574083,down,crosses DOWN (strike favoured at low q only),,none
+0.75,1,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.75,1,1,0.35,inf,inf,-0.255921,-0.287812,,none,strike<hide for all q,,none
+0.75,1,1,0.8,inf,inf,-0.141499,-0.100639,,none,strike<hide for all q,,none
+0.75,1,1,0.95,inf,inf,-0.0107962,-0.0442031,,none,strike<hide for all q,,none
+0.75,1,1,1,inf,inf,0.0430562,-0.0319438,0.574083,down,crosses DOWN (strike favoured at low q only),,none
+0.75,12,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.75,12,0,0.35,inf,inf,-0.0219438,-0.199961,,none,strike<hide for all q,,none
+0.75,12,0,0.8,inf,inf,0.0230562,-0.0893436,0.116601,down,crosses DOWN (strike favoured at low q only),,none
+0.75,12,0,0.95,inf,inf,0.0380562,-0.0433729,0.36988,down,crosses DOWN (strike favoured at low q only),,none
+0.75,12,0,1,inf,inf,0.0430562,-0.0319438,0.574083,down,crosses DOWN (strike favoured at low q only),,none
+0.75,12,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.75,12,0.1,0.35,inf,inf,-0.0524666,-0.216562,,none,strike<hide for all q,,none
+0.75,12,0.1,0.8,inf,inf,0.00158958,-0.0927783,0.00871171,down,crosses DOWN (strike favoured at low q only),,none
+0.75,12,0.1,0.95,inf,inf,0.0316833,-0.0438996,0.329148,down,crosses DOWN (strike favoured at low q only),,none
+0.75,12,0.1,1,inf,inf,0.0430562,-0.0319438,0.574083,down,crosses DOWN (strike favoured at low q only),,none
+0.75,12,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.75,12,0.5,0.35,inf,inf,-0.174558,-0.282969,,none,strike<hide for all q,,none
+0.75,12,0.5,0.8,inf,inf,-0.0842768,-0.106517,,none,strike<hide for all q,,none
+0.75,12,0.5,0.95,inf,inf,0.0061917,-0.0460067,0.0904421,down,crosses DOWN (strike favoured at low q only),,none
+0.75,12,0.5,1,inf,inf,0.0430562,-0.0319438,0.574083,down,crosses DOWN (strike favoured at low q only),,none
+0.75,12,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.75,12,1,0.35,inf,inf,-0.327172,-0.365976,,none,strike<hide for all q,,none
+0.75,12,1,0.8,inf,inf,-0.19161,-0.12369,,none,strike<hide for all q,,none
+0.75,12,1,0.95,inf,inf,-0.0256728,-0.0486405,,none,strike<hide for all q,,none
+0.75,12,1,1,inf,inf,0.0430562,-0.0319438,0.574083,down,crosses DOWN (strike favoured at low q only),,none
+0.75,50,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.75,50,0,0.35,inf,inf,-0.0219438,-0.336107,,none,strike<hide for all q,,none
+0.75,50,0,0.8,inf,inf,0.0230562,-0.141276,0.0706142,down,crosses DOWN (strike favoured at low q only),,none
+0.75,50,0,0.95,inf,inf,0.0380562,-0.0544542,0.277923,down,crosses DOWN (strike favoured at low q only),,none
+0.75,50,0,1,inf,inf,0.0430562,-0.0319438,0.574083,down,crosses DOWN (strike favoured at low q only),,none
+0.75,50,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.75,50,0.1,0.35,inf,inf,-0.0770806,-0.366096,,none,strike<hide for all q,,none
+0.75,50,0.1,0.8,inf,inf,-0.0157213,-0.147481,,none,strike<hide for all q,,none
+0.75,50,0.1,0.95,inf,inf,0.0265441,-0.0554058,0.210862,down,crosses DOWN (strike favoured at low q only),,none
+0.75,50,0.1,1,inf,inf,0.0430562,-0.0319438,0.574083,down,crosses DOWN (strike favoured at low q only),,none
+0.75,50,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.75,50,0.5,0.35,inf,inf,-0.297628,-0.486053,,none,strike<hide for all q,,none
+0.75,50,0.5,0.8,inf,inf,-0.170831,-0.172298,,none,strike<hide for all q,,none
+0.75,50,0.5,0.95,inf,inf,-0.0195042,-0.059212,,none,strike<hide for all q,,none
+0.75,50,0.5,1,inf,inf,0.0430562,-0.0319438,0.574083,down,crosses DOWN (strike favoured at low q only),,none
+0.75,50,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.75,50,1,0.35,inf,inf,-0.573312,-0.635999,,none,strike<hide for all q,,none
+0.75,50,1,0.8,inf,inf,-0.364719,-0.20332,,none,strike<hide for all q,,none
+0.75,50,1,0.95,inf,inf,-0.0770646,-0.0639697,,none,strike<hide for all q,,none
+0.75,50,1,1,inf,inf,0.0430562,-0.0319438,0.574083,down,crosses DOWN (strike favoured at low q only),,none
+0.75,200,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.75,200,0,0.35,inf,inf,-0.0219438,-0.873525,,none,strike<hide for all q,,none
+0.75,200,0,0.8,inf,inf,0.0230562,-0.346274,0.0275112,down,crosses DOWN (strike favoured at low q only),,none
+0.75,200,0,0.95,inf,inf,0.0380562,-0.0981964,0.134307,down,crosses DOWN (strike favoured at low q only),,none
+0.75,200,0,1,inf,inf,0.0430562,-0.0319438,0.574083,down,crosses DOWN (strike favoured at low q only),0.373298,up
+0.75,200,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.75,200,0.1,0.35,inf,inf,-0.174241,-0.95636,,none,strike<hide for all q,,none
+0.75,200,0.1,0.8,inf,inf,-0.0840539,-0.363412,,none,strike<hide for all q,,none
+0.75,200,0.1,0.95,inf,inf,0.00625788,-0.100825,0.0243384,down,crosses DOWN (strike favoured at low q only),,none
+0.75,200,0.1,1,inf,inf,0.0430562,-0.0319438,0.574083,down,crosses DOWN (strike favoured at low q only),0.373298,up
+0.75,200,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.75,200,0.5,0.35,inf,inf,-0.78343,-1.2877,,none,strike<hide for all q,,none
+0.75,200,0.5,0.8,inf,inf,-0.512494,-0.431962,,none,strike<hide for all q,,none
+0.75,200,0.5,0.95,inf,inf,-0.120935,-0.111338,,none,strike<hide for all q,,none
+0.75,200,0.5,1,inf,inf,0.0430562,-0.0319438,0.574083,down,crosses DOWN (strike favoured at low q only),0.373298,up
+0.75,200,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.75,200,1,0.35,inf,inf,-1.54492,-1.70188,,none,strike<hide for all q,,none
+0.75,200,1,0.8,inf,inf,-1.04804,-0.51765,,none,strike<hide for all q,,none
+0.75,200,1,0.95,inf,inf,-0.279927,-0.12448,,none,strike<hide for all q,,none
+0.75,200,1,1,inf,inf,0.0430562,-0.0319438,0.574083,down,crosses DOWN (strike favoured at low q only),0.373298,up
+0.75,1000,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.75,1000,0,0.35,inf,inf,-0.0219438,-3.73976,,none,strike<hide for all q,,none
+0.75,1000,0,0.8,inf,inf,0.0230562,-1.4396,0.00645664,down,crosses DOWN (strike favoured at low q only),,none
+0.75,1000,0,0.95,inf,inf,0.0380562,-0.331488,0.0348646,down,crosses DOWN (strike favoured at low q only),,none
+0.75,1000,0,1,inf,inf,0.0430562,-0.0319438,0.574083,down,crosses DOWN (strike favoured at low q only),0.117618,up
+0.75,1000,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.75,1000,0.1,0.35,inf,inf,-0.69243,-4.10444,,none,strike<hide for all q,,none
+0.75,1000,0.1,0.8,inf,inf,-0.448494,-1.51504,,none,strike<hide for all q,,none
+0.75,1000,0.1,0.95,inf,inf,-0.101935,-0.343059,,none,strike<hide for all q,,none
+0.75,1000,0.1,1,inf,inf,0.0430562,-0.0319438,0.574083,down,crosses DOWN (strike favoured at low q only),0.117618,up
+0.75,1000,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.75,1000,0.5,0.35,inf,inf,-3.37437,-5.56316,,none,strike<hide for all q,,none
+0.75,1000,0.5,0.8,inf,inf,-2.3347,-1.81684,,none,strike<hide for all q,,none
+0.75,1000,0.5,0.95,inf,inf,-0.661902,-0.389344,,none,strike<hide for all q,,none
+0.75,1000,0.5,1,inf,inf,0.0430562,-0.0319438,0.574083,down,crosses DOWN (strike favoured at low q only),0.117618,up
+0.75,1000,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+0.75,1000,1,0.35,inf,inf,-6.7268,-7.38657,,none,strike<hide for all q,,none
+0.75,1000,1,0.8,inf,inf,-4.69245,-2.19408,,none,strike<hide for all q,,none
+0.75,1000,1,0.95,inf,inf,-1.36186,-0.4472,,none,strike<hide for all q,,none
+0.75,1000,1,1,inf,inf,0.0430562,-0.0319438,0.574083,down,crosses DOWN (strike favoured at low q only),0.117618,up
+1,0,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+1,0,0,0.35,inf,inf,-0.0219438,-0.182069,,none,strike<hide for all q,,none
+1,0,0,0.8,inf,inf,0.0230562,-0.0729438,0.109821,down,crosses DOWN (strike favoured at low q only),,none
+1,0,0,0.95,inf,inf,0.0380562,-0.0545688,0.307181,down,crosses DOWN (strike favoured at low q only),,none
+1,0,0,1,inf,inf,0.0430562,-0.0569438,0.430562,down,crosses DOWN (strike favoured at low q only),,none
+1,0,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+1,0,0.1,0.35,inf,inf,-0.0446938,-0.191681,,none,strike<hide for all q,,none
+1,0,0.1,0.8,inf,inf,0.00705619,-0.0735838,0.0363497,down,crosses DOWN (strike favoured at low q only),,none
+1,0,0.1,0.95,inf,inf,0.0333062,-0.0545807,0.284399,down,crosses DOWN (strike favoured at low q only),,none
+1,0,0.1,1,inf,inf,0.0430562,-0.0569438,0.430562,down,crosses DOWN (strike favoured at low q only),,none
+1,0,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+1,0,0.5,0.35,inf,inf,-0.135694,-0.230128,,none,strike<hide for all q,,none
+1,0,0.5,0.8,inf,inf,-0.0569438,-0.0761438,,none,strike<hide for all q,,none
+1,0,0.5,0.95,inf,inf,0.0143062,-0.0546282,0.16109,down,crosses DOWN (strike favoured at low q only),,none
+1,0,0.5,1,inf,inf,0.0430562,-0.0569438,0.430562,down,crosses DOWN (strike favoured at low q only),,none
+1,0,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+1,0,1,0.35,inf,inf,-0.249444,-0.278188,,none,strike<hide for all q,,none
+1,0,1,0.8,inf,inf,-0.136944,-0.0793438,,none,strike<hide for all q,,none
+1,0,1,0.95,inf,inf,-0.00944381,-0.0546876,,none,strike<hide for all q,,none
+1,0,1,1,inf,inf,0.0430562,-0.0569438,0.430562,down,crosses DOWN (strike favoured at low q only),,none
+1,1,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+1,1,0,0.35,inf,inf,-0.0219438,-0.186279,,none,strike<hide for all q,,none
+1,1,0,0.8,inf,inf,0.0230562,-0.0738549,0.107539,down,crosses DOWN (strike favoured at low q only),,none
+1,1,0,0.95,inf,inf,0.0380562,-0.0546364,0.304524,down,crosses DOWN (strike favoured at low q only),,none
+1,1,0,1,inf,inf,0.0430562,-0.0569438,0.430562,down,crosses DOWN (strike favoured at low q only),,none
+1,1,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+1,1,0.1,0.35,inf,inf,-0.0453415,-0.196165,,none,strike<hide for all q,,none
+1,1,0.1,0.8,inf,inf,0.00660064,-0.0745131,0.0333041,down,crosses DOWN (strike favoured at low q only),,none
+1,1,0.1,0.95,inf,inf,0.0331709,-0.0546486,0.281074,down,crosses DOWN (strike favoured at low q only),,none
+1,1,0.1,1,inf,inf,0.0430562,-0.0569438,0.430562,down,crosses DOWN (strike favoured at low q only),,none
+1,1,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+1,1,0.5,0.35,inf,inf,-0.138932,-0.235707,,none,strike<hide for all q,,none
+1,1,0.5,0.8,inf,inf,-0.0592216,-0.077146,,none,strike<hide for all q,,none
+1,1,0.5,0.95,inf,inf,0.01363,-0.0546975,0.153216,down,crosses DOWN (strike favoured at low q only),,none
+1,1,0.5,1,inf,inf,0.0430562,-0.0569438,0.430562,down,crosses DOWN (strike favoured at low q only),,none
+1,1,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+1,1,1,0.35,inf,inf,-0.255921,-0.285135,,none,strike<hide for all q,,none
+1,1,1,0.8,inf,inf,-0.141499,-0.0804371,,none,strike<hide for all q,,none
+1,1,1,0.95,inf,inf,-0.0107962,-0.0547586,,none,strike<hide for all q,,none
+1,1,1,1,inf,inf,0.0430562,-0.0569438,0.430562,down,crosses DOWN (strike favoured at low q only),,none
+1,12,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+1,12,0,0.35,inf,inf,-0.0219438,-0.232592,,none,strike<hide for all q,,none
+1,12,0,0.8,inf,inf,0.0230562,-0.083877,0.0874507,down,crosses DOWN (strike favoured at low q only),,none
+1,12,0,0.95,inf,inf,0.0380562,-0.0553803,0.27741,down,crosses DOWN (strike favoured at low q only),,none
+1,12,0,1,inf,inf,0.0430562,-0.0569438,0.430562,down,crosses DOWN (strike favoured at low q only),,none
+1,12,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+1,12,0.1,0.35,inf,inf,-0.0524666,-0.245488,,none,strike<hide for all q,,none
+1,12,0.1,0.8,inf,inf,0.00158958,-0.0847357,0.00653378,down,crosses DOWN (strike favoured at low q only),,none
+1,12,0.1,0.95,inf,inf,0.0316833,-0.0553962,0.246861,down,crosses DOWN (strike favoured at low q only),,none
+1,12,0.1,1,inf,inf,0.0430562,-0.0569438,0.430562,down,crosses DOWN (strike favoured at low q only),,none
+1,12,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+1,12,0.5,0.35,inf,inf,-0.174558,-0.297072,,none,strike<hide for all q,,none
+1,12,0.5,0.8,inf,inf,-0.0842768,-0.0881703,,none,strike<hide for all q,,none
+1,12,0.5,0.95,inf,inf,0.0061917,-0.0554599,0.0678316,down,crosses DOWN (strike favoured at low q only),,none
+1,12,0.5,1,inf,inf,0.0430562,-0.0569438,0.430562,down,crosses DOWN (strike favoured at low q only),,none
+1,12,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+1,12,1,0.35,inf,inf,-0.327172,-0.361551,,none,strike<hide for all q,,none
+1,12,1,0.8,inf,inf,-0.19161,-0.0924637,,none,strike<hide for all q,,none
+1,12,1,0.95,inf,inf,-0.0256728,-0.0555396,,none,strike<hide for all q,,none
+1,12,1,1,inf,inf,0.0430562,-0.0569438,0.430562,down,crosses DOWN (strike favoured at low q only),,none
+1,50,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+1,50,0,0.35,inf,inf,-0.0219438,-0.392583,,none,strike<hide for all q,,none
+1,50,0,0.8,inf,inf,0.0230562,-0.118499,0.0529606,down,crosses DOWN (strike favoured at low q only),,none
+1,50,0,0.95,inf,inf,0.0380562,-0.0579498,0.208442,down,crosses DOWN (strike favoured at low q only),,none
+1,50,0,1,inf,inf,0.0430562,-0.0569438,0.430562,down,crosses DOWN (strike favoured at low q only),,none
+1,50,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+1,50,0.1,0.35,inf,inf,-0.0770806,-0.415878,,none,strike<hide for all q,,none
+1,50,0.1,0.8,inf,inf,-0.0157213,-0.12005,,none,strike<hide for all q,,none
+1,50,0.1,0.95,inf,inf,0.0265441,-0.0579786,0.158146,down,crosses DOWN (strike favoured at low q only),,none
+1,50,0.1,1,inf,inf,0.0430562,-0.0569438,0.430562,down,crosses DOWN (strike favoured at low q only),,none
+1,50,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+1,50,0.5,0.35,inf,inf,-0.297628,-0.509059,,none,strike<hide for all q,,none
+1,50,0.5,0.8,inf,inf,-0.170831,-0.126254,,none,strike<hide for all q,,none
+1,50,0.5,0.95,inf,inf,-0.0195042,-0.0580937,,none,strike<hide for all q,,none
+1,50,0.5,1,inf,inf,0.0430562,-0.0569438,0.430562,down,crosses DOWN (strike favoured at low q only),,none
+1,50,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+1,50,1,0.35,inf,inf,-0.573312,-0.625536,,none,strike<hide for all q,,none
+1,50,1,0.8,inf,inf,-0.364719,-0.13401,,none,strike<hide for all q,,none
+1,50,1,0.95,inf,inf,-0.0770646,-0.0582377,,none,strike<hide for all q,,none
+1,50,1,1,inf,inf,0.0430562,-0.0569438,0.430562,down,crosses DOWN (strike favoured at low q only),,none
+1,200,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+1,200,0,0.35,inf,inf,-0.0219438,-1.02413,,none,strike<hide for all q,,none
+1,200,0,0.8,inf,inf,0.0230562,-0.255164,0.0206334,down,crosses DOWN (strike favoured at low q only),,none
+1,200,0,0.95,inf,inf,0.0380562,-0.068093,0.10073,down,crosses DOWN (strike favoured at low q only),,none
+1,200,0,1,inf,inf,0.0430562,-0.0569438,0.430562,down,crosses DOWN (strike favoured at low q only),,none
+1,200,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+1,200,0.1,0.35,inf,inf,-0.174241,-1.08847,,none,strike<hide for all q,,none
+1,200,0.1,0.8,inf,inf,-0.0840539,-0.259448,,none,strike<hide for all q,,none
+1,200,0.1,0.95,inf,inf,0.00625788,-0.0681725,0.0182538,down,crosses DOWN (strike favoured at low q only),,none
+1,200,0.1,1,inf,inf,0.0430562,-0.0569438,0.430562,down,crosses DOWN (strike favoured at low q only),,none
+1,200,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+1,200,0.5,0.35,inf,inf,-0.78343,-1.34585,,none,strike<hide for all q,,none
+1,200,0.5,0.8,inf,inf,-0.512494,-0.276586,,none,strike<hide for all q,,none
+1,200,0.5,0.95,inf,inf,-0.120935,-0.0684904,,none,strike<hide for all q,,none
+1,200,0.5,1,inf,inf,0.0430562,-0.0569438,0.430562,down,crosses DOWN (strike favoured at low q only),,none
+1,200,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+1,200,1,0.35,inf,inf,-1.54492,-1.66758,,none,strike<hide for all q,,none
+1,200,1,0.8,inf,inf,-1.04804,-0.298008,,none,strike<hide for all q,,none
+1,200,1,0.95,inf,inf,-0.279927,-0.0688879,,none,strike<hide for all q,,none
+1,200,1,1,inf,inf,0.0430562,-0.0569438,0.430562,down,crosses DOWN (strike favoured at low q only),,none
+1,1000,0,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+1,1000,0,0.35,inf,inf,-0.0219438,-4.39235,,none,strike<hide for all q,,none
+1,1000,0,0.8,inf,inf,0.0230562,-0.984045,0.00484248,down,crosses DOWN (strike favoured at low q only),,none
+1,1000,0,0.95,inf,inf,0.0380562,-0.12219,0.0261484,down,crosses DOWN (strike favoured at low q only),,none
+1,1000,0,1,inf,inf,0.0430562,-0.0569438,0.430562,down,crosses DOWN (strike favoured at low q only),,none
+1,1000,0.1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+1,1000,0.1,0.35,inf,inf,-0.69243,-4.67563,,none,strike<hide for all q,,none
+1,1000,0.1,0.8,inf,inf,-0.448494,-1.00291,,none,strike<hide for all q,,none
+1,1000,0.1,0.95,inf,inf,-0.101935,-0.12254,,none,strike<hide for all q,,none
+1,1000,0.1,1,inf,inf,0.0430562,-0.0569438,0.430562,down,crosses DOWN (strike favoured at low q only),,none
+1,1000,0.5,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+1,1000,0.5,0.35,inf,inf,-3.37437,-5.80875,,none,strike<hide for all q,,none
+1,1000,0.5,0.8,inf,inf,-2.3347,-1.07835,,none,strike<hide for all q,,none
+1,1000,0.5,0.95,inf,inf,-0.661902,-0.123939,,none,strike<hide for all q,,none
+1,1000,0.5,1,inf,inf,0.0430562,-0.0569438,0.430562,down,crosses DOWN (strike favoured at low q only),,none
+1,1000,1,0,inf,inf,-0.0569438,-0.0569438,,none,strike<hide for all q,,none
+1,1000,1,0.35,inf,inf,-6.7268,-7.22515,,none,strike<hide for all q,,none
+1,1000,1,0.8,inf,inf,-4.69245,-1.17266,,none,strike<hide for all q,,none
+1,1000,1,0.95,inf,inf,-1.36186,-0.125689,,none,strike<hide for all q,,none
+1,1000,1,1,inf,inf,0.0430562,-0.0569438,0.430562,down,crosses DOWN (strike favoured at low q only),,none

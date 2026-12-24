@@ -1,0 +1,232 @@
+{
+ "seed_base": 1100000,
+ "n_per_cell": 300,
+ "p_grid": [
+  0.01,
+  0.03,
+  0.05,
+  0.08,
+  0.1,
+  0.15,
+  0.2,
+  0.25,
+  0.35,
+  0.5
+ ],
+ "k_grid": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   1
+  ],
+  [
+   2,
+   2
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   2,
+   0
+  ]
+ ],
+ "delay_grid": [
+  0,
+  2,
+  8,
+  20
+ ],
+ "seed_scheme": "phase/shipped/trace: BASE+cell_idx*1000+[0,300); typedraw: BASE+300000+idx*1000+[0,300); cell order k x delay x p",
+ "book_preset": {
+  "delay": 8,
+  "horizon": 60,
+  "seed": 0,
+  "p_hostile": 0.25,
+  "force_both_benevolent": false,
+  "malicious_fraction": null,
+  "k_a": 2,
+  "k_b": 2,
+  "tau": 0.1,
+  "discount": 0.98,
+  "signal_lik_h": 0.85,
+  "signal_lik_b": 0.85,
+  "signal_repeat_decay": 0.5,
+  "silence_lr": 1.05,
+  "silence_after_delay_only": false,
+  "signal_cost": 0.0,
+  "disarm_rounds": 0,
+  "verify_rounds": 3,
+  "verify_prob_benevolent": 0.8,
+  "unverified_peace_bonus": 0.0,
+  "elim_loss": 200.0,
+  "hide_payoff": 1.0,
+  "peace_payoff": 2.5,
+  "strike_cost": 2.0,
+  "resource_regime": "fixed_pie",
+  "resource_gain": 0.1,
+  "growth_rate": 0.02,
+  "leth_equal": 0.95,
+  "leth_adv": 0.99,
+  "leth_disadv": 0.5,
+  "retaliation_certainty": 0.1,
+  "strike_enabled": true,
+  "strike_cooldown": 1000000000,
+  "indestructible": false,
+  "p_boom": 0.02,
+  "tech_a": 1,
+  "tech_b": 1,
+  "detection_hazard": 0.06,
+  "p_detect_signal": 1.0,
+  "start_exposed": false,
+  "start_contact": false,
+  "stagger_b": 0,
+  "malicious_signal_prob": 0.0,
+  "tremble": 0.0,
+  "trace": false
+ },
+ "trace_summary": [
+  {
+   "cell": "fizzle_p03_k22_d8",
+   "p_hostile": 0.03,
+   "k": [
+    2,
+    2
+   ],
+   "delay": 8,
+   "strike_rate": 0.0,
+   "tts": {
+    "n": 0
+   }
+  },
+  {
+   "cell": "borderline_p08_k22_d8",
+   "p_hostile": 0.08,
+   "k": [
+    2,
+    2
+   ],
+   "delay": 8,
+   "strike_rate": 0.03,
+   "tts": {
+    "n": 9,
+    "min": 2,
+    "q10": 2,
+    "q25": 3,
+    "median": 3,
+    "q75": 6,
+    "q90": 7,
+    "max": 7,
+    "mean": 4.0,
+    "frac_le2": 0.2222222222222222,
+    "frac_le5": 0.6666666666666666,
+    "frac_le10": 1.0,
+    "frac_le20": 1.0
+   }
+  },
+  {
+   "cell": "ignite_p15_k22_d8",
+   "p_hostile": 0.15,
+   "k": [
+    2,
+    2
+   ],
+   "delay": 8,
+   "strike_rate": 0.5533333333333333,
+   "tts": {
+    "n": 166,
+    "min": 0,
+    "q10": 0,
+    "q25": 1,
+    "median": 3.0,
+    "q75": 6,
+    "q90": 9,
+    "max": 14,
+    "mean": 4.0120481927710845,
+    "frac_le2": 0.3674698795180723,
+    "frac_le5": 0.6867469879518072,
+    "frac_le10": 0.9819277108433735,
+    "frac_le20": 1.0
+   }
+  },
+  {
+   "cell": "ignite_p15_k22_d0",
+   "p_hostile": 0.15,
+   "k": [
+    2,
+    2
+   ],
+   "delay": 0,
+   "strike_rate": 1.0,
+   "tts": {
+    "n": 300,
+    "min": 0,
+    "q10": 0,
+    "q25": 2,
+    "median": 5.0,
+    "q75": 13,
+    "q90": 23,
+    "max": 50,
+    "mean": 9.003333333333334,
+    "frac_le2": 0.31666666666666665,
+    "frac_le5": 0.5066666666666667,
+    "frac_le10": 0.7,
+    "frac_le20": 0.8766666666666667
+   }
+  },
+  {
+   "cell": "ignite_p15_k22_d20",
+   "p_hostile": 0.15,
+   "k": [
+    2,
+    2
+   ],
+   "delay": 20,
+   "strike_rate": 0.72,
+   "tts": {
+    "n": 216,
+    "min": 0,
+    "q10": 0,
+    "q25": 2,
+    "median": 5.0,
+    "q75": 9,
+    "q90": 13,
+    "max": 32,
+    "mean": 6.337962962962963,
+    "frac_le2": 0.27314814814814814,
+    "frac_le5": 0.5185185185185185,
+    "frac_le10": 0.8287037037037037,
+    "frac_le20": 0.9675925925925926
+   }
+  },
+  {
+   "cell": "ignite_p25_k00_d8",
+   "p_hostile": 0.25,
+   "k": [
+    0,
+    0
+   ],
+   "delay": 8,
+   "strike_rate": 0.7266666666666667,
+   "tts": {
+    "n": 218,
+    "min": 0,
+    "q10": 1,
+    "q25": 2,
+    "median": 4.0,
+    "q75": 7,
+    "q90": 12,
+    "max": 19,
+    "mean": 5.215596330275229,
+    "frac_le2": 0.3302752293577982,
+    "frac_le5": 0.6467889908256881,
+    "frac_le10": 0.8669724770642202,
+    "frac_le20": 1.0
+   }
+  }
+ ]
+}

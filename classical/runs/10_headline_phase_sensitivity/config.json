@@ -1,0 +1,152 @@
+{
+  "track": "10_headline_phase_sensitivity",
+  "phase": {
+    "priors": [
+      0.03,
+      0.05,
+      0.08,
+      0.1,
+      0.12,
+      0.15,
+      0.25
+    ],
+    "k": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "delay": [
+      0,
+      2,
+      8,
+      20
+    ],
+    "n_per_cell_alpha": 500,
+    "seed0_block": 820000,
+    "seed_rule": "820000 + cell_index*1000 (prior,k,delay nested), paired across alpha"
+  },
+  "core_sha256": "b8f23e840f911dfecacc69cae2093631d5d44826a4027f282fbfb3fda0385117",
+  "benevolent_forced": true,
+  "book_preset_alpha1": {
+    "delay": 8,
+    "horizon": 60,
+    "seed": 0,
+    "p_hostile": 0.25,
+    "force_both_benevolent": false,
+    "malicious_fraction": null,
+    "k_a": 2,
+    "k_b": 2,
+    "tau": 0.1,
+    "discount": 0.98,
+    "signal_lik_h": 0.85,
+    "signal_lik_b": 0.85,
+    "signal_repeat_decay": 0.5,
+    "silence_lr": 1.05,
+    "silence_after_delay_only": false,
+    "signal_cost": 0.0,
+    "observed_signal_cost": 0.0,
+    "hostile_mimicry_cost_mult": 1.0,
+    "signal_cost_temperature": 5.0,
+    "disarm_rounds": 0,
+    "verify_rounds": 3,
+    "verify_prob_benevolent": 0.8,
+    "unverified_peace_bonus": 0.0,
+    "elim_loss": 200.0,
+    "hide_payoff": 1.0,
+    "peace_payoff": 2.5,
+    "strike_cost": 2.0,
+    "resource_regime": "fixed_pie",
+    "resource_gain": 0.1,
+    "growth_rate": 0.02,
+    "leth_equal": 0.95,
+    "leth_adv": 0.99,
+    "leth_disadv": 0.5,
+    "retaliation_certainty": 0.1,
+    "strike_enabled": true,
+    "strike_cooldown": 1000000000,
+    "indestructible": false,
+    "p_boom": 0.02,
+    "boom_anticipation": 1.0,
+    "boom_horizon": null,
+    "boom_defence_lag": true,
+    "tech_a": 1,
+    "tech_b": 1,
+    "detection_hazard": 0.06,
+    "p_detect_signal": 1.0,
+    "start_exposed": false,
+    "start_contact": false,
+    "stagger_b": 0,
+    "malicious_signal_prob": 0.0,
+    "tremble": 0.0,
+    "trace": false
+  },
+  "book_preset_alpha0_note": "identical except boom_anticipation=0 (exactly pre-revision EU)",
+  "headline": {
+    "priors": [
+      0.03,
+      0.05,
+      0.08,
+      0.1,
+      0.12,
+      0.15,
+      0.2,
+      0.25,
+      0.35,
+      0.5
+    ],
+    "n_per_cell_alpha": 1000,
+    "seed0_block": 710000,
+    "seed_rule": "710000 + prior_index*10000, same seeds alpha0/alpha1 (paired)"
+  },
+  "lhs": {
+    "design": "Track 8 exact 400 parameter sets reused from runs/08_sensitivity/lhs_sets.csv (same ranges/transforms; signal_lik_b=0.85, non-swept at book preset); boom_anticipation added as paired within-set factor 0 vs 1, interaction with p_boom from per-set paired deltas",
+    "n_per_set_alpha": 100,
+    "seed0_block": 1000000,
+    "seed_rule": "1000000 + set*1000, paired across alpha"
+  },
+  "factorial": {
+    "priors": [
+      0.1,
+      0.25
+    ],
+    "p_boom": [
+      0.0,
+      0.02,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "alpha": [
+      0.0,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "n_per_cell": 500,
+    "seed0_block": 1500000,
+    "seed_rule": "1500000 + cell*1000, paired across alpha"
+  },
+  "shipped_null": {
+    "priors": [
+      0.03,
+      0.05,
+      0.08,
+      0.1,
+      0.12,
+      0.15,
+      0.2,
+      0.25,
+      0.35,
+      0.4,
+      0.44,
+      0.48,
+      0.5
+    ],
+    "n": 1000,
+    "seed0_block": 1600000,
+    "via": "run_shipped_null() helper (aggregate only)"
+  },
+  "ci": "Wilson 95% per cell; paired-delta normal approx on discordant pairs; headline p* paired-bootstrap 95% (2000 reps)",
+  "p_star": "first crossing of strike rate 0.5, linear interpolation in prior"
+}

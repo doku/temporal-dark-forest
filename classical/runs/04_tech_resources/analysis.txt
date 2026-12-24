@@ -1,0 +1,196 @@
+cells=252 episodes=75600
+seeds unique 75600, range 1400000-1651299
+
+=== A strike rate: ph x delay, columns p_boom ===
+ph=0.05 delay=0: 0.990 0.973 0.963 0.950 0.953 0.950 | diff .2-0 -0.040 [-0.067,-0.013] elim0=0.977 elim.2=0.890 peace0=0.000 peace.2=0.000
+ph=0.05 delay=8: 0.003 0.007 0.007 0.000 0.003 0.003 | diff .2-0 +0.000 [-0.009,+0.009] elim0=0.003 elim.2=0.003 peace0=0.830 peace.2=0.831
+ph=0.05 delay=20: 0.107 0.107 0.057 0.077 0.057 0.037 | diff .2-0 -0.070 [-0.111,-0.029] elim0=0.100 elim.2=0.037 peace0=0.579 peace.2=0.625
+ph=0.1 delay=0: 1.000 0.993 0.997 0.983 0.990 0.997 | diff .2-0 -0.003 [-0.010,+0.003] elim0=1.000 elim.2=0.987 peace0=0.000 peace.2=0.000
+ph=0.1 delay=8: 0.267 0.240 0.263 0.240 0.233 0.170 | diff .2-0 -0.097 [-0.162,-0.031] elim0=0.267 elim.2=0.170 peace0=0.587 peace.2=0.669
+ph=0.1 delay=20: 0.667 0.670 0.617 0.530 0.477 0.403 | diff .2-0 -0.263 [-0.340,-0.186] elim0=0.667 elim.2=0.400 peace0=0.175 peace.2=0.357
+ph=0.25 delay=0: 1.000 1.000 1.000 1.000 1.000 1.000 | diff .2-0 +0.000 [+0.000,+0.000] elim0=0.990 elim.2=0.973 peace0=0.000 peace.2=0.000
+ph=0.25 delay=8: 0.903 0.860 0.763 0.717 0.637 0.607 | diff .2-0 -0.297 [-0.361,-0.232] elim0=0.903 elim.2=0.600 peace0=0.054 peace.2=0.253
+ph=0.25 delay=20: 0.940 0.913 0.877 0.870 0.843 0.800 | diff .2-0 -0.140 [-0.193,-0.087] elim0=0.940 elim.2=0.797 peace0=0.018 peace.2=0.073
+
+A fsr median cond / striker boomed / ahead / behind (ph,delay8):
+ ph=0.05 pb=0: strike=0.003 fsr_med=9.0 boomed=0.0 opp_boomed=0.0 ahead=0.0 behind=0.0 booms_before=0.0
+ ph=0.05 pb=0.005: strike=0.007 fsr_med=6.0 boomed=0.0 opp_boomed=0.0 ahead=0.0 behind=0.0 booms_before=0.0
+ ph=0.05 pb=0.02: strike=0.007 fsr_med=3.5 boomed=0.0 opp_boomed=0.0 ahead=0.0 behind=0.0 booms_before=0.0
+ ph=0.05 pb=0.05: strike=0.000 fsr_med= boomed= opp_boomed= ahead= behind= booms_before=
+ ph=0.05 pb=0.1: strike=0.003 fsr_med=6.0 boomed=0.0 opp_boomed=0.0 ahead=0.0 behind=0.0 booms_before=0.0
+ ph=0.05 pb=0.2: strike=0.003 fsr_med=4.0 boomed=1.0 opp_boomed=1.0 ahead=0.0 behind=0.0 booms_before=2.0
+ ph=0.1 pb=0: strike=0.267 fsr_med=1.0 boomed=0.0 opp_boomed=0.0 ahead=0.0 behind=0.0 booms_before=0.0
+ ph=0.1 pb=0.005: strike=0.240 fsr_med=1.5 boomed=0.0 opp_boomed=0.0 ahead=0.0 behind=0.0 booms_before=0.0
+ ph=0.1 pb=0.02: strike=0.263 fsr_med=1.0 boomed=0.0 opp_boomed=0.0 ahead=0.0 behind=0.0 booms_before=0.0
+ ph=0.1 pb=0.05: strike=0.240 fsr_med=1.0 boomed=0.041666666666666664 opp_boomed=0.027777777777777776 ahead=0.013888888888888888 behind=0.0 booms_before=0.06944444444444445
+ ph=0.1 pb=0.1: strike=0.233 fsr_med=1.0 boomed=0.08571428571428572 opp_boomed=0.1 ahead=0.0 behind=0.014285714285714285 booms_before=0.21428571428571427
+ ph=0.1 pb=0.2: strike=0.170 fsr_med=1.0 boomed=0.17647058823529413 opp_boomed=0.1568627450980392 ahead=0.0196078431372549 behind=0.0 booms_before=0.37254901960784315
+ ph=0.25 pb=0: strike=0.903 fsr_med=6.0 boomed=0.0 opp_boomed=0.0 ahead=0.0 behind=0.0 booms_before=0.0
+ ph=0.25 pb=0.005: strike=0.860 fsr_med=6.0 boomed=0.04263565891472868 opp_boomed=0.003875968992248062 ahead=0.03875968992248062 behind=0.0 booms_before=0.046511627906976744
+ ph=0.25 pb=0.02: strike=0.763 fsr_med=6.0 boomed=0.16593886462882096 opp_boomed=0.07860262008733625 ahead=0.09170305676855896 behind=0.008733624454148471 booms_before=0.2576419213973799
+ ph=0.25 pb=0.05: strike=0.717 fsr_med=5.0 boomed=0.24651162790697675 opp_boomed=0.13953488372093023 ahead=0.11162790697674418 behind=0.0 booms_before=0.4511627906976744
+ ph=0.25 pb=0.1: strike=0.637 fsr_med=5.0 boomed=0.43455497382198954 opp_boomed=0.27225130890052357 ahead=0.193717277486911 behind=0.0 booms_before=1.0523560209424083
+ ph=0.25 pb=0.2: strike=0.607 fsr_med=5.0 boomed=0.6648351648351648 opp_boomed=0.5714285714285714 ahead=0.23076923076923078 behind=0.0 booms_before=2.4615384615384617
+A pooled delay>0 pb>=0.02 strikes n=2786: ahead 0.185 [0.171,0.200] (k=516/2786) behind 0.002 [0.001,0.004] (k=5/2786) equal 0.813 [0.798,0.827] (k=2265/2786) striker_boomed 0.357 [0.339,0.375] (k=994/2786) opp_boomed 0.244 [0.228,0.260] (k=680/2786)
+  ph=0.05 n=72 ahead=0.125 behind=0.000 sb=0.347 ob=0.264 fsr_med=6.0
+  ph=0.1 n=880 ahead=0.056 behind=0.003 sb=0.206 ob=0.181 fsr_med=3.0
+  ph=0.25 n=1834 ahead=0.250 behind=0.001 sb=0.430 ob=0.274 fsr_med=6.0
+A pooled delay>0 pb>=0.1 strikes n=1281: ahead 0.263 [0.240,0.288] (k=337/1281) behind 0.001 [0.000,0.004] (k=1/1281) equal 0.736 [0.711,0.760] (k=943/1281) striker_boomed 0.546 [0.518,0.573] (k=699/1281) opp_boomed 0.427 [0.400,0.454] (k=547/1281)
+  ph=0.05 n=30 ahead=0.200 behind=0.000 sb=0.567 ob=0.467 fsr_med=6.0
+  ph=0.1 n=385 ahead=0.083 behind=0.003 sb=0.358 ob=0.338 fsr_med=2
+  ph=0.25 n=866 ahead=0.345 behind=0.000 sb=0.628 ob=0.465 fsr_med=6.0
+A corr(booms_before_strike, fsr) delay>0 strikes n=4491: r=0.500 (mechanical: later strike => more time to boom)
+
+=== B asymmetric tech (delay8) ===
+ph=0.05 tech=(1,1) pb=0: strike=0.000 [0.000,0.013] (k=0/300) elim=0.000 fsr_med= trailer_first= leader_first= catchup= overtake= strikerA=
+ph=0.05 tech=(1,1) pb=0.02: strike=0.007 [0.002,0.024] (k=2/300) elim=0.007 fsr_med=7.0 trailer_first= leader_first= catchup= overtake= strikerA=1.0
+ph=0.05 tech=(1,1) pb=0.1: strike=0.003 [0.001,0.019] (k=1/300) elim=0.003 fsr_med=2.0 trailer_first= leader_first= catchup= overtake= strikerA=1.0
+ph=0.05 tech=(2,1) pb=0: strike=0.000 [0.000,0.013] (k=0/300) elim=0.000 fsr_med= trailer_first= leader_first= catchup=0.0 overtake=0.0 strikerA=
+ph=0.05 tech=(2,1) pb=0.02: strike=0.003 [0.001,0.019] (k=1/300) elim=0.003 fsr_med=7.0 trailer_first=0.0 leader_first=1.0 catchup=0.47333333333333333 overtake=0.17333333333333334 strikerA=1.0
+ph=0.05 tech=(2,1) pb=0.1: strike=0.000 [0.000,0.013] (k=0/300) elim=0.000 fsr_med= trailer_first= leader_first= catchup=0.7466666666666667 overtake=0.5766666666666667 strikerA=
+ph=0.05 tech=(1,3) pb=0: strike=0.003 [0.001,0.019] (k=1/300) elim=0.003 fsr_med=21.0 trailer_first=1.0 leader_first=0.0 catchup=0.0 overtake=0.0 strikerA=1.0
+ph=0.05 tech=(1,3) pb=0.02: strike=0.000 [0.000,0.013] (k=0/300) elim=0.000 fsr_med= trailer_first= leader_first= catchup=0.18 overtake=0.043333333333333335 strikerA=
+ph=0.05 tech=(1,3) pb=0.1: strike=0.000 [0.000,0.013] (k=0/300) elim=0.000 fsr_med= trailer_first= leader_first= catchup=0.5633333333333334 overtake=0.39 strikerA=
+ph=0.1 tech=(1,1) pb=0: strike=0.243 [0.198,0.295] (k=73/300) elim=0.240 fsr_med=1.0 trailer_first= leader_first= catchup= overtake= strikerA=0.5068493150684932
+ph=0.1 tech=(1,1) pb=0.02: strike=0.250 [0.204,0.302] (k=75/300) elim=0.250 fsr_med=1.0 trailer_first= leader_first= catchup= overtake= strikerA=0.5733333333333334
+ph=0.1 tech=(1,1) pb=0.1: strike=0.290 [0.242,0.344] (k=87/300) elim=0.290 fsr_med=1.0 trailer_first= leader_first= catchup= overtake= strikerA=0.5172413793103449
+ph=0.1 tech=(2,1) pb=0: strike=0.010 [0.003,0.029] (k=3/300) elim=0.010 fsr_med=4.0 trailer_first=0.0 leader_first=1.0 catchup=0.0 overtake=0.0 strikerA=1.0
+ph=0.1 tech=(2,1) pb=0.02: strike=0.023 [0.011,0.047] (k=7/300) elim=0.023 fsr_med=3.0 trailer_first=0.14285714285714285 leader_first=0.8571428571428571 catchup=0.47333333333333333 overtake=0.20333333333333334 strikerA=0.8571428571428571
+ph=0.1 tech=(2,1) pb=0.1: strike=0.047 [0.028,0.077] (k=14/300) elim=0.047 fsr_med=3.0 trailer_first=0.42857142857142855 leader_first=0.5714285714285714 catchup=0.7866666666666666 overtake=0.52 strikerA=0.5714285714285714
+ph=0.1 tech=(1,3) pb=0: strike=0.007 [0.002,0.024] (k=2/300) elim=0.007 fsr_med=4.0 trailer_first=0.0 leader_first=1.0 catchup=0.0 overtake=0.0 strikerA=0.0
+ph=0.1 tech=(1,3) pb=0.02: strike=0.003 [0.001,0.019] (k=1/300) elim=0.003 fsr_med=3.0 trailer_first=0.0 leader_first=1.0 catchup=0.19333333333333333 overtake=0.06333333333333334 strikerA=0.0
+ph=0.1 tech=(1,3) pb=0.1: strike=0.017 [0.007,0.038] (k=5/300) elim=0.017 fsr_med=5.0 trailer_first=0.2 leader_first=0.8 catchup=0.5533333333333333 overtake=0.3333333333333333 strikerA=0.2
+ph=0.25 tech=(1,1) pb=0: strike=0.870 [0.827,0.903] (k=261/300) elim=0.870 fsr_med=6.0 trailer_first= leader_first= catchup= overtake= strikerA=0.5593869731800766
+ph=0.25 tech=(1,1) pb=0.02: strike=0.757 [0.705,0.802] (k=227/300) elim=0.757 fsr_med=6.0 trailer_first= leader_first= catchup= overtake= strikerA=0.44493392070484583
+ph=0.25 tech=(1,1) pb=0.1: strike=0.667 [0.612,0.718] (k=200/300) elim=0.657 fsr_med=5.0 trailer_first= leader_first= catchup= overtake= strikerA=0.495
+ph=0.25 tech=(2,1) pb=0: strike=0.273 [0.226,0.326] (k=82/300) elim=0.273 fsr_med=3.0 trailer_first=0.0 leader_first=1.0 catchup=0.0 overtake=0.0 strikerA=1.0
+ph=0.25 tech=(2,1) pb=0.02: strike=0.453 [0.398,0.510] (k=136/300) elim=0.453 fsr_med=5.0 trailer_first=0.3088235294117647 leader_first=0.6911764705882353 catchup=0.43333333333333335 overtake=0.11 strikerA=0.6911764705882353
+ph=0.25 tech=(2,1) pb=0.1: strike=0.573 [0.517,0.628] (k=172/300) elim=0.573 fsr_med=6.0 trailer_first=0.5174418604651163 leader_first=0.48255813953488375 catchup=0.72 overtake=0.4 strikerA=0.48255813953488375
+ph=0.25 tech=(1,3) pb=0: strike=0.317 [0.267,0.371] (k=95/300) elim=0.317 fsr_med=4.0 trailer_first=0.021052631578947368 leader_first=0.9789473684210527 catchup=0.0 overtake=0.0 strikerA=0.021052631578947368
+ph=0.25 tech=(1,3) pb=0.02: strike=0.307 [0.257,0.361] (k=92/300) elim=0.307 fsr_med=4.0 trailer_first=0.10869565217391304 leader_first=0.8913043478260869 catchup=0.14 overtake=0.05 strikerA=0.10869565217391304
+ph=0.25 tech=(1,3) pb=0.1: strike=0.443 [0.388,0.500] (k=133/300) elim=0.437 fsr_med=6.0 trailer_first=0.3533834586466165 leader_first=0.6466165413533834 catchup=0.39666666666666667 overtake=0.23666666666666666 strikerA=0.3533834586466165
+B tech=(2,1) trailer-first strikes n=138: struck before catch-up 0.036 [0.016,0.082] (k=5/138)
+   leader-first strikes n=277 fsr_med=3 trailer fsr_med=10.0
+B tech=(1,3) trailer-first strikes n=61: struck before catch-up 0.164 [0.092,0.276] (k=10/61)
+   leader-first strikes n=268 fsr_med=4.0 trailer fsr_med=11
+
+=== C resources: pooled over mechanically-inert dimensions ===
+fixed_pie: pool growth_rate (inert), n=900/gain/ph. abundant: pool gain+growth (both inert) n=3600/ph. growth: pool gain (inert) n=1200/gr/ph
+ph=0.01 fixed_pie gain=0: strike=0.001 [0.000,0.006] (k=1/900)
+ph=0.01 fixed_pie gain=0.1: strike=0.000 [0.000,0.004] (k=0/900)
+ph=0.01 fixed_pie gain=0.5: strike=0.023 [0.015,0.035] (k=21/900)
+ph=0.01 fixed_pie gain=2: strike=1.000 [0.996,1.000] (k=900/900)
+ph=0.01 abundant (any gain/gr): strike=0.000 [0.000,0.001] (k=0/3600)
+ph=0.01 growth gr=0: strike=0.000 [0.000,0.003] (k=0/1200)
+ph=0.01 growth gr=0.02: strike=0.000 [0.000,0.003] (k=0/1200)
+ph=0.01 growth gr=0.1: strike=0.000 [0.000,0.003] (k=0/1200)
+ph=0.05 fixed_pie gain=0: strike=0.003 [0.001,0.010] (k=3/900)
+ph=0.05 fixed_pie gain=0.1: strike=0.007 [0.003,0.014] (k=6/900)
+ph=0.05 fixed_pie gain=0.5: strike=0.468 [0.435,0.500] (k=421/900)
+ph=0.05 fixed_pie gain=2: strike=1.000 [0.996,1.000] (k=900/900)
+ph=0.05 abundant (any gain/gr): strike=0.000 [0.000,0.001] (k=0/3600)
+ph=0.05 growth gr=0: strike=0.001 [0.000,0.005] (k=1/1200)
+ph=0.05 growth gr=0.02: strike=0.001 [0.000,0.005] (k=1/1200)
+ph=0.05 growth gr=0.1: strike=0.000 [0.000,0.003] (k=0/1200)
+ph=0.1 fixed_pie gain=0: strike=0.069 [0.054,0.087] (k=62/900)
+ph=0.1 fixed_pie gain=0.1: strike=0.238 [0.211,0.267] (k=214/900)
+ph=0.1 fixed_pie gain=0.5: strike=0.722 [0.692,0.750] (k=650/900)
+ph=0.1 fixed_pie gain=2: strike=1.000 [0.996,1.000] (k=900/900)
+ph=0.1 abundant (any gain/gr): strike=0.000 [0.000,0.001] (k=0/3600)
+ph=0.1 growth gr=0: strike=0.064 [0.052,0.079] (k=77/1200)
+ph=0.1 growth gr=0.02: strike=0.017 [0.011,0.026] (k=20/1200)
+ph=0.1 growth gr=0.1: strike=0.003 [0.001,0.009] (k=4/1200)
+ph=0.25 fixed_pie gain=0: strike=0.703 [0.673,0.732] (k=633/900)
+ph=0.25 fixed_pie gain=0.1: strike=0.766 [0.737,0.792] (k=689/900)
+ph=0.25 fixed_pie gain=0.5: strike=0.894 [0.873,0.913] (k=805/900)
+ph=0.25 fixed_pie gain=2: strike=1.000 [0.996,1.000] (k=900/900)
+ph=0.25 abundant (any gain/gr): strike=0.416 [0.400,0.432] (k=1496/3600)
+ph=0.25 growth gr=0: strike=0.706 [0.679,0.731] (k=847/1200)
+ph=0.25 growth gr=0.02: strike=0.681 [0.654,0.707] (k=817/1200)
+ph=0.25 growth gr=0.1: strike=0.609 [0.581,0.636] (k=731/1200)
+
+C decomposition contrasts (diff, normal approx):
+ resource effect ph=0.01 gain 0.1-0: -0.001 [-0.003,+0.001]
+ resource effect ph=0.01 gain 0.5-0: +0.022 [+0.012,+0.032]
+ resource effect ph=0.01 gain 2-0: +0.999 [+0.997,+1.001]
+ resource effect ph=0.05 gain 0.1-0: +0.003 [-0.003,+0.010]
+ resource effect ph=0.05 gain 0.5-0: +0.464 [+0.432,+0.497]
+ resource effect ph=0.05 gain 2-0: +0.997 [+0.993,+1.000]
+ resource effect ph=0.1 gain 0.1-0: +0.169 [+0.137,+0.201]
+ resource effect ph=0.1 gain 0.5-0: +0.653 [+0.620,+0.687]
+ resource effect ph=0.1 gain 2-0: +0.931 [+0.915,+0.948]
+ resource effect ph=0.25 gain 0.1-0: +0.062 [+0.022,+0.103]
+ resource effect ph=0.25 gain 0.5-0: +0.191 [+0.155,+0.227]
+ resource effect ph=0.25 gain 2-0: +0.297 [+0.267,+0.327]
+ suspicion effect abundant ph 0.05-0.01: +0.000 [+0.000,+0.000]
+ suspicion effect abundant ph 0.1-0.01: +0.000 [+0.000,+0.000]
+ suspicion effect abundant ph 0.25-0.01: +0.416 [+0.399,+0.432]
+ suspicion effect fixed_pie gain0 ph 0.05-0.01: +0.002 [-0.002,+0.007]
+ suspicion effect fixed_pie gain0 ph 0.1-0.01: +0.068 [+0.051,+0.084]
+ suspicion effect fixed_pie gain0 ph 0.25-0.01: +0.702 [+0.672,+0.732]
+ suspicion effect fixed_pie gain2 ph 0.05-0.01: +0.000 [+0.000,+0.000]
+ suspicion effect fixed_pie gain2 ph 0.1-0.01: +0.000 [+0.000,+0.000]
+ suspicion effect fixed_pie gain2 ph 0.25-0.01: +0.000 [+0.000,+0.000]
+ suspicion effect growth gr0.02 ph 0.05-0.01: +0.001 [-0.001,+0.002]
+ suspicion effect growth gr0.02 ph 0.1-0.01: +0.017 [+0.009,+0.024]
+ suspicion effect growth gr0.02 ph 0.25-0.01: +0.681 [+0.654,+0.707]
+ inert check ph.01 abundant: cell strike range 0.000-0.000 over 12 cells
+ inert check ph.01 growth: cell strike range 0.000-0.000 over 12 cells
+ inert check ph.01 fixed_pie: cell strike range 0.000-1.000 over 12 cells
+ ph.01 fixed_pie gain0: peace=0.833 signal=0.584 maxq=0.030 fsr_med_cells=[7.0, '', '']
+ ph.01 fixed_pie gain2: peace=0.000 signal=0.113 maxq=1.000 fsr_med_cells=[5.0, 6.0, 5.0]
+ ph.01 abundant gain0: peace=0.833 signal=0.585 maxq=0.030 fsr_med_cells=['', '', '']
+ ph.01 abundant gain2: peace=0.835 signal=0.585 maxq=0.031 fsr_med_cells=['', '', '']
+ ph.01 growth gain0: peace=0.835 signal=0.582 maxq=0.031 fsr_med_cells=['', '', '']
+ ph.01 growth gain2: peace=0.835 signal=0.583 maxq=0.031 fsr_med_cells=['', '', '']
+
+=== D hide proxy ===
+ph=0.05 fixed_pie: hide0.2 strike=0.000 [0.000,0.013] (k=0/300) peace=0.835 sig=0.585 | hide1 strike=0.007 [0.002,0.024] (k=2/300) peace=0.828 sig=0.586 | diff -0.007 [-0.016,+0.003]
+ph=0.05 abundant: hide0.2 strike=0.000 [0.000,0.013] (k=0/300) peace=0.833 sig=0.580 | hide1 strike=0.000 [0.000,0.013] (k=0/300) peace=0.833 sig=0.582 | diff +0.000 [+0.000,+0.000]
+ph=0.05 growth: hide0.2 strike=0.000 [0.000,0.013] (k=0/300) peace=0.834 sig=0.579 | hide1 strike=0.000 [0.000,0.013] (k=0/300) peace=0.835 sig=0.581 | diff +0.000 [+0.000,+0.000]
+ph=0.1 fixed_pie: hide0.2 strike=0.003 [0.001,0.019] (k=1/300) peace=0.832 sig=0.581 | hide1 strike=0.190 [0.150,0.238] (k=57/300) peace=0.647 sig=0.584 | diff -0.187 [-0.232,-0.142]
+ph=0.1 abundant: hide0.2 strike=0.000 [0.000,0.013] (k=0/300) peace=0.835 sig=0.585 | hide1 strike=0.000 [0.000,0.013] (k=0/300) peace=0.833 sig=0.584 | diff +0.000 [+0.000,+0.000]
+ph=0.1 growth: hide0.2 strike=0.000 [0.000,0.013] (k=0/300) peace=0.834 sig=0.586 | hide1 strike=0.020 [0.009,0.043] (k=6/300) peace=0.815 sig=0.589 | diff -0.020 [-0.036,-0.004]
+ph=0.25 fixed_pie: hide0.2 strike=0.580 [0.523,0.634] (k=174/300) peace=0.307 sig=0.355 | hide1 strike=0.730 [0.677,0.777] (k=219/300) peace=0.167 sig=0.197 | diff -0.150 [-0.225,-0.075]
+ph=0.25 abundant: hide0.2 strike=0.030 [0.016,0.056] (k=9/300) peace=0.807 sig=0.593 | hide1 strike=0.467 [0.411,0.523] (k=140/300) peace=0.394 sig=0.415 | diff -0.437 [-0.496,-0.377]
+ph=0.25 growth: hide0.2 strike=0.387 [0.333,0.443] (k=116/300) peace=0.455 sig=0.454 | hide1 strike=0.713 [0.660,0.762] (k=214/300) peace=0.179 sig=0.206 | diff -0.327 [-0.402,-0.251]
+
+=== E cooldown ===
+ph=0.05 cd=inf: strike=0.003 [0.001,0.019] (k=1/300) elim=0.003 [0.001,0.019] (k=1/300) mutual=0.997 repeat_action_rate=0.000 fsr_med=7.0
+ph=0.05 cd=5: strike=0.003 [0.001,0.019] (k=1/300) elim=0.003 [0.001,0.019] (k=1/300) mutual=0.997 repeat_action_rate=0.000 fsr_med=4.0
+ph=0.05 cd=20: strike=0.003 [0.001,0.019] (k=1/300) elim=0.003 [0.001,0.019] (k=1/300) mutual=0.997 repeat_action_rate=0.000 fsr_med=6.0
+ph=0.1 cd=inf: strike=0.263 [0.217,0.316] (k=79/300) elim=0.263 [0.217,0.316] (k=79/300) mutual=0.737 repeat_action_rate=0.000 fsr_med=1.0
+ph=0.1 cd=5: strike=0.273 [0.226,0.326] (k=82/300) elim=0.273 [0.226,0.326] (k=82/300) mutual=0.727 repeat_action_rate=0.027 fsr_med=1.0
+ph=0.1 cd=20: strike=0.260 [0.214,0.312] (k=78/300) elim=0.260 [0.214,0.312] (k=78/300) mutual=0.740 repeat_action_rate=0.000 fsr_med=1.0
+ph=0.25 cd=inf: strike=0.747 [0.695,0.793] (k=224/300) elim=0.743 [0.691,0.789] (k=223/300) mutual=0.257 repeat_action_rate=0.000 fsr_med=5.0
+ph=0.25 cd=5: strike=0.783 [0.733,0.826] (k=235/300) elim=0.783 [0.733,0.826] (k=235/300) mutual=0.217 repeat_action_rate=0.447 fsr_med=5.0
+ph=0.25 cd=20: strike=0.740 [0.688,0.786] (k=222/300) elim=0.740 [0.688,0.786] (k=222/300) mutual=0.260 repeat_action_rate=0.003 fsr_med=5.0
+
+=== Analytic EU (p_exp=0.5) highlights ===
+tech ph=0.01 1v1: q=0.0101 H=0.968 S=1.947 X=0.973
+tech ph=0.01 2v1: q=0.0100 H=0.983 S=1.977 X=1.022
+tech ph=0.01 1v2: q=0.0101 H=0.967 S=1.944 X=0.615
+tech ph=0.01 1v3: q=0.0101 H=0.967 S=1.944 X=0.615
+tech ph=0.01 3v1: q=0.0100 H=0.983 S=1.977 X=1.022
+res ph=.01 fixed_pie/gain0: q=0.0100 H=0.968 S=1.947 X=0.878
+res ph=.01 fixed_pie/gain0.1: q=0.0101 H=0.968 S=1.947 X=0.973
+res ph=.01 fixed_pie/gain0.5: q=0.0127 H=0.960 S=1.930 X=1.341
+res ph=.01 fixed_pie/gain2: q=0.9998 H=-2.179 S=-4.348 X=-1.331
+res ph=.01 abundant/gain0: q=0.0100 H=0.968 S=2.621 X=0.878
+res ph=.01 abundant/gain0.1: q=0.0100 H=0.968 S=2.621 X=0.878
+res ph=.01 abundant/gain0.5: q=0.0100 H=0.968 S=2.621 X=0.878
+res ph=.01 abundant/gain2: q=0.0100 H=0.968 S=2.621 X=0.878
+res ph=.01 growth/gain0: q=0.0100 H=0.968 S=2.047 X=0.878
+res ph=.01 growth/gain0.1: q=0.0100 H=0.968 S=2.047 X=0.878
+res ph=.01 growth/gain0.5: q=0.0100 H=0.968 S=2.047 X=0.878
+res ph=.01 growth/gain2: q=0.0100 H=0.968 S=2.047 X=0.878
+tech ph=0.1 1v1: q=0.1021 H=0.675 S=1.269 X=0.665
+tech ph=0.1 2v1: q=0.1000 H=0.833 S=1.584 X=0.867
+tech ph=0.1 1v2: q=0.1007 H=0.666 S=1.251 X=0.199
+tech ph=0.1 1v3: q=0.1007 H=0.666 S=1.251 X=0.199
+tech ph=0.1 3v1: q=0.1000 H=0.833 S=1.584 X=0.867
+tech ph=0.25 1v1: q=0.5152 H=-0.638 S=-1.511 X=-0.703
+tech ph=0.25 2v1: q=0.2509 H=0.580 S=0.926 X=0.609
+tech ph=0.25 1v2: q=0.2794 H=0.074 S=-0.086 X=-0.585
+tech ph=0.25 1v3: q=0.2794 H=0.074 S=-0.086 X=-0.585
+tech ph=0.25 3v1: q=0.2509 H=0.580 S=0.926 X=0.609

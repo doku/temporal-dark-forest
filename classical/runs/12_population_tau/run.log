@@ -1,0 +1,24 @@
+240 cells, 58800 episodes
+resume: 0 checkpointed, 240 to run
+cell 1/240 tau_ablation N=5 broadcast near mal=0 prior=0.1 var=tau_0.0 elapsed=84s
+cell 2/240 variant N=5 broadcast near mal=0 prior=0.1 var=split_choice_low elapsed=100s
+cell 3/240 variant N=5 broadcast near mal=0 prior=0.1 var=split_q_low elapsed=103s
+cell 4/240 tau_ablation N=5 broadcast near mal=0 prior=0.1 var=tau_0.001 elapsed=104s
+cell 5/240 variant N=5 broadcast near mal=0 prior=0.1 var=tau_scaled_sqrtN elapsed=188s
+cell 6/240 tau_ablation N=5 broadcast near mal=0 prior=0.1 var=tau_0.03 elapsed=196s
+cell 7/240 tau_ablation N=5 broadcast near mal=0 prior=0.1 var=tau_0.3 elapsed=199s
+cell 8/240 tau_ablation N=5 broadcast near mal=0 prior=0.1 var=tau_0.01 elapsed=201s
+cell 9/240 tau_ablation N=5 broadcast far mal=0 prior=0.1 var=tau_0.0 elapsed=273s
+cell 10/240 variant N=5 broadcast far mal=0 prior=0.1 var=split_choice_low elapsed=282s
+cell 11/240 tau_ablation N=5 broadcast far mal=0 prior=0.1 var=tau_0.001 elapsed=291s
+cell 12/240 variant N=5 broadcast far mal=0 prior=0.1 var=split_q_low elapsed=309s
+cell 13/240 tau_ablation N=5 broadcast far mal=0 prior=0.1 var=tau_0.3 elapsed=346s
+cell 14/240 tau_ablation N=5 broadcast far mal=0 prior=0.1 var=tau_0.01 elapsed=370s
+cell 15/240 tau_ablation N=5 broadcast far mal=0 prior=0.1 var=tau_0.03 elapsed=383s
+cell 16/240 variant N=5 broadcast far mal=0 prior=0.1 var=tau_scaled_sqrtN elapsed=413s
+cell 17/240 variant N=10 broadcast near mal=0 prior=0.1 var=split_choice_low elapsed=471s
+cell 18/240 tau_ablation N=10 broadcast near mal=0 prior=0.1 var=tau_0.0 elapsed=476s
+cell 19/240 variant N=10 broadcast near mal=0 prior=0.1 var=split_q_low elapsed=485s
+cell 20/240 tau_ablation N=10 broadcast near mal=0 prior=0.1 var=tau_0.001 elapsed=501s
+cell 21/240 tau_ablation N=10 broadcast near mal=0 prior=0.1 var=tau_0.01 elapsed=540s
+cell 22/240 tau_ablation N=10 broadcast near mal=0 prior=0.1 var=tau_0.3 elapsed=541s

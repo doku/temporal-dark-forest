@@ -1,0 +1,489 @@
+{
+  "track": "07_edge_analytic",
+  "n_per_cell": 300,
+  "seed_base": 1700000,
+  "seed_stride": 1000,
+  "seed_blocks": {
+    "baseline_book_benevolent": [
+      1700000,
+      1700299
+    ],
+    "delay_0": [
+      1701000,
+      1701299
+    ],
+    "delay_1": [
+      1702000,
+      1702299
+    ],
+    "delay_59": [
+      1703000,
+      1703299
+    ],
+    "delay_60": [
+      1704000,
+      1704299
+    ],
+    "delay_1000": [
+      1705000,
+      1705299
+    ],
+    "p_hostile_0_natural": [
+      1706000,
+      1706299
+    ],
+    "p_hostile_1_natural": [
+      1707000,
+      1707299
+    ],
+    "p_hostile_1_forced_benevolent": [
+      1708000,
+      1708299
+    ],
+    "detection_hazard_0": [
+      1709000,
+      1709299
+    ],
+    "detection_hazard_1": [
+      1710000,
+      1710299
+    ],
+    "p_detect_signal_0": [
+      1711000,
+      1711299
+    ],
+    "p_detect_signal_1": [
+      1712000,
+      1712299
+    ],
+    "start_exposed_only": [
+      1713000,
+      1713299
+    ],
+    "start_contact_only": [
+      1714000,
+      1714299
+    ],
+    "start_exposed_and_contact": [
+      1715000,
+      1715299
+    ],
+    "stagger_b_10": [
+      1716000,
+      1716299
+    ],
+    "stagger_b_59": [
+      1717000,
+      1717299
+    ],
+    "stagger_b_100": [
+      1718000,
+      1718299
+    ],
+    "indestructible": [
+      1719000,
+      1719299
+    ],
+    "strike_enabled_false": [
+      1720000,
+      1720299
+    ],
+    "elim_loss_0": [
+      1721000,
+      1721299
+    ],
+    "lethality_0": [
+      1722000,
+      1722299
+    ],
+    "lethality_1": [
+      1723000,
+      1723299
+    ],
+    "discount_0": [
+      1724000,
+      1724299
+    ],
+    "discount_1": [
+      1725000,
+      1725299
+    ],
+    "tau_0.001": [
+      1726000,
+      1726299
+    ],
+    "tau_10": [
+      1727000,
+      1727299
+    ],
+    "horizon_1": [
+      1728000,
+      1728299
+    ],
+    "horizon_5": [
+      1729000,
+      1729299
+    ],
+    "horizon_500": [
+      1730000,
+      1730299
+    ],
+    "k_0_both": [
+      1731000,
+      1731299
+    ],
+    "silence_lr_0.95": [
+      1732000,
+      1732299
+    ],
+    "perverse_signal_mirror": [
+      1733000,
+      1733299
+    ],
+    "perverse_signal_hostile_only": [
+      1734000,
+      1734299
+    ],
+    "signal_lik_0_0": [
+      1735000,
+      1735299
+    ],
+    "detection0_pdetect0": [
+      1736000,
+      1736299
+    ],
+    "silence_prior0.05_lr0.95": [
+      1737000,
+      1737299
+    ],
+    "silence_prior0.05_lr1.0": [
+      1738000,
+      1738299
+    ],
+    "silence_prior0.05_lr1.05": [
+      1739000,
+      1739299
+    ],
+    "silence_prior0.05_lr1.25": [
+      1740000,
+      1740299
+    ],
+    "silence_prior0.05_lr1.5": [
+      1741000,
+      1741299
+    ],
+    "silence_prior0.25_lr0.95": [
+      1742000,
+      1742299
+    ],
+    "silence_prior0.25_lr1.0": [
+      1743000,
+      1743299
+    ],
+    "silence_prior0.25_lr1.05": [
+      1744000,
+      1744299
+    ],
+    "silence_prior0.25_lr1.25": [
+      1745000,
+      1745299
+    ],
+    "silence_prior0.25_lr1.5": [
+      1746000,
+      1746299
+    ]
+  },
+  "book_preset": {
+    "delay": 8,
+    "horizon": 60,
+    "seed": 0,
+    "p_hostile": 0.25,
+    "force_both_benevolent": false,
+    "malicious_fraction": null,
+    "k_a": 2,
+    "k_b": 2,
+    "tau": 0.1,
+    "discount": 0.98,
+    "signal_lik_h": 0.85,
+    "signal_lik_b": 0.85,
+    "signal_repeat_decay": 0.5,
+    "silence_lr": 1.05,
+    "silence_after_delay_only": false,
+    "signal_cost": 0.0,
+    "disarm_rounds": 0,
+    "verify_rounds": 3,
+    "verify_prob_benevolent": 0.8,
+    "unverified_peace_bonus": 0.0,
+    "elim_loss": 200.0,
+    "hide_payoff": 1.0,
+    "peace_payoff": 2.5,
+    "strike_cost": 2.0,
+    "resource_regime": "fixed_pie",
+    "resource_gain": 0.1,
+    "growth_rate": 0.02,
+    "leth_equal": 0.95,
+    "leth_adv": 0.99,
+    "leth_disadv": 0.5,
+    "retaliation_certainty": 0.1,
+    "strike_enabled": true,
+    "strike_cooldown": 1000000000,
+    "indestructible": false,
+    "p_boom": 0.02,
+    "tech_a": 1,
+    "tech_b": 1,
+    "detection_hazard": 0.06,
+    "p_detect_signal": 1.0,
+    "start_exposed": false,
+    "start_contact": false,
+    "stagger_b": 0,
+    "malicious_signal_prob": 0.0,
+    "tremble": 0.0,
+    "trace": false
+  },
+  "edge_overrides": {
+    "baseline_book_benevolent": {},
+    "delay_0": {
+      "delay": 0
+    },
+    "delay_1": {
+      "delay": 1
+    },
+    "delay_59": {
+      "delay": 59
+    },
+    "delay_60": {
+      "delay": 60
+    },
+    "delay_1000": {
+      "delay": 1000
+    },
+    "p_hostile_0_natural": {
+      "p_hostile": 0.0,
+      "force_both_benevolent": false
+    },
+    "p_hostile_1_natural": {
+      "p_hostile": 1.0,
+      "force_both_benevolent": false
+    },
+    "p_hostile_1_forced_benevolent": {
+      "p_hostile": 1.0
+    },
+    "detection_hazard_0": {
+      "detection_hazard": 0.0
+    },
+    "detection_hazard_1": {
+      "detection_hazard": 1.0
+    },
+    "p_detect_signal_0": {
+      "p_detect_signal": 0.0
+    },
+    "p_detect_signal_1": {
+      "p_detect_signal": 1.0
+    },
+    "start_exposed_only": {
+      "start_exposed": true,
+      "start_contact": false
+    },
+    "start_contact_only": {
+      "start_contact": true,
+      "start_exposed": false
+    },
+    "start_exposed_and_contact": {
+      "start_exposed": true,
+      "start_contact": true
+    },
+    "stagger_b_10": {
+      "stagger_b": 10
+    },
+    "stagger_b_59": {
+      "stagger_b": 59
+    },
+    "stagger_b_100": {
+      "stagger_b": 100
+    },
+    "indestructible": {
+      "indestructible": true
+    },
+    "strike_enabled_false": {
+      "strike_enabled": false
+    },
+    "elim_loss_0": {
+      "elim_loss": 0.0
+    },
+    "lethality_0": {
+      "leth_equal": 0.0,
+      "leth_adv": 0.0,
+      "leth_disadv": 0.0
+    },
+    "lethality_1": {
+      "leth_equal": 1.0,
+      "leth_adv": 1.0,
+      "leth_disadv": 1.0
+    },
+    "discount_0": {
+      "discount": 0.0
+    },
+    "discount_1": {
+      "discount": 1.0
+    },
+    "tau_0.001": {
+      "tau": 0.001
+    },
+    "tau_10": {
+      "tau": 10.0
+    },
+    "horizon_1": {
+      "horizon": 1
+    },
+    "horizon_5": {
+      "horizon": 5
+    },
+    "horizon_500": {
+      "horizon": 500
+    },
+    "k_0_both": {
+      "k_a": 0,
+      "k_b": 0
+    },
+    "silence_lr_0.95": {
+      "silence_lr": 0.95
+    },
+    "perverse_signal_mirror": {
+      "signal_lik_h": 0.85,
+      "signal_lik_b": 0.15
+    },
+    "perverse_signal_hostile_only": {
+      "signal_lik_h": 1.0,
+      "signal_lik_b": 0.0
+    },
+    "signal_lik_0_0": {
+      "signal_lik_h": 0.0,
+      "signal_lik_b": 0.0
+    },
+    "detection0_pdetect0": {
+      "detection_hazard": 0.0,
+      "p_detect_signal": 0.0
+    }
+  },
+  "silence_sim_overrides": {
+    "silence_prior0.05_lr0.95": {
+      "p_hostile": 0.05,
+      "silence_lr": 0.95,
+      "start_contact": true
+    },
+    "silence_prior0.05_lr1.0": {
+      "p_hostile": 0.05,
+      "silence_lr": 1.0,
+      "start_contact": true
+    },
+    "silence_prior0.05_lr1.05": {
+      "p_hostile": 0.05,
+      "silence_lr": 1.05,
+      "start_contact": true
+    },
+    "silence_prior0.05_lr1.25": {
+      "p_hostile": 0.05,
+      "silence_lr": 1.25,
+      "start_contact": true
+    },
+    "silence_prior0.05_lr1.5": {
+      "p_hostile": 0.05,
+      "silence_lr": 1.5,
+      "start_contact": true
+    },
+    "silence_prior0.25_lr0.95": {
+      "p_hostile": 0.25,
+      "silence_lr": 0.95,
+      "start_contact": true
+    },
+    "silence_prior0.25_lr1.0": {
+      "p_hostile": 0.25,
+      "silence_lr": 1.0,
+      "start_contact": true
+    },
+    "silence_prior0.25_lr1.05": {
+      "p_hostile": 0.25,
+      "silence_lr": 1.05,
+      "start_contact": true
+    },
+    "silence_prior0.25_lr1.25": {
+      "p_hostile": 0.25,
+      "silence_lr": 1.25,
+      "start_contact": true
+    },
+    "silence_prior0.25_lr1.5": {
+      "p_hostile": 0.25,
+      "silence_lr": 1.5,
+      "start_contact": true
+    }
+  },
+  "fixed_point_grid": {
+    "prior": [
+      0.0,
+      0.01,
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9,
+      0.99
+    ],
+    "tau": [
+      0.001,
+      0.01,
+      0.1,
+      0.5,
+      2.0,
+      10.0
+    ],
+    "p_exp": [
+      0.0,
+      0.1,
+      0.5,
+      1.0
+    ]
+  },
+  "threshold_grid": {
+    "p_exp": [
+      0.0,
+      0.01,
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "elim_loss": [
+      0.0,
+      1.0,
+      12.0,
+      50.0,
+      200.0,
+      1000.0
+    ],
+    "retaliation": [
+      0.0,
+      0.1,
+      0.5,
+      1.0
+    ],
+    "lethality_all_three": [
+      0.0,
+      0.35,
+      0.8,
+      0.95,
+      1.0
+    ]
+  },
+  "belief_ignition_b": {
+    "0.0": 0.082,
+    "0.1": 0.091,
+    "0.5": 0.166,
+    "1.0": 0.897
+  },
+  "phi_equivalence_max_err": 0.0,
+  "book_dark_forest_sha256": "a0796741f22448236d4d0afe0399159710ac40cbaa0c1ad0f04c5063a140768d",
+  "wall_s": 72.5
+}

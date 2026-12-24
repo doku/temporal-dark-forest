@@ -1,19 +1,77 @@
 """Classical (Spatial / Three-Body Problem) Dark Forest Baseline Experiment.
 
-Models Liu Cixin's two axioms and two concepts of cosmic sociology:
-  - Axiom 1 (Survival): Elimination is absorbing (-100 existential loss).
-  - Axiom 2 (Finite Resources): Abundant vs. fixed_pie scarcity pressure.
-  - Concept 1 (Chain of Suspicion): Recursive theory-of-mind depth k in {0, 1, 2}
-    plus asymmetric intelligence k=(2, 0), interacting with light-speed delay d.
-  - Concept 2 (Technological Explosion): Sudden capability jump p_boom per round
-    that shifts strike lethality while messages or strikes are in transit.
+Two modes (``CosmicConfig.mode``):
+
+``legacy`` (default; ILLUSTRATIVE ORACLE MODEL -- do not cite as emergence)
+    The archived model, preserved byte-for-byte so archived ablations
+    reproduce exactly. It leaks: signalling reveals the signaller's
+    coordinates to the other agent instantly (faster than light, before
+    the peace message itself arrives), each agent is handed the
+    ground-truth flag ``other_knows_my_coords``, suspicion ``q_strike``
+    is hand-inflated by delay / p_boom / scarcity / reasoning depth k
+    with ad-hoc coefficients (incl. a 0.20 risk discount at delay=0 that
+    manufactures zero-delay peace), and at delay=0 strikes land instantly
+    while signals effectively take a round. Its 97% -> 0% strike switch
+    is largely built into those formulas.
+
+``fixed`` (v4 leakage fix; see REPORT.md / runs/v4_classical/)
+    - Coordinate revelation travels with the message: a signal reveals
+      the sender's coordinates only when it arrives, after ``delay``
+      rounds (delay=0: end of the sending round, usable next decision;
+      strikes likewise land end-of-round, so information is never slower
+      than weapons). Passive detection is a local observation (the light
+      has already arrived) at an assumed hazard; only the detecting
+      agent knows it happened.
+    - No ground-truth knowledge: an agent's exposure input is its own
+      belief ``p_exposed`` = P(other knows my coordinates), derived from
+      its own signal history (only signals old enough to have arrived
+      count) and the known passive-detection hazard over elapsed rounds.
+      A missed incoming strike legitimately reveals exposure + hostility.
+    - Suspicion is derived from beliefs, not delay/k coefficients:
+      ``q = b_hostile + (1-b_hostile) * P(benevolent other preempts)``,
+      where the preemption term (k>=1) is a deterministic best-response
+      prediction of the other agent's own EU choice given *their* belief
+      about me -- which is the prior until my peace signal has had time
+      to arrive, then the signal posterior. Delay therefore enters only
+      through information-arrival timing, exposure timing, strike travel
+      time, and tech-boom probability over elapsed/travel rounds.
+      Scarcity enters only via the peace payoff; there is no scarcity
+      multiplier on suspicion and no delay=0 discount. Signalling risk
+      uses post-signal suspicion (coords and peace intent arrive
+      together) and only the *incremental* exposure a new signal adds.
+    - Simultaneous execution (nobody acts after being killed in the same
+      round), an agent knows its own strike is spent, belief updates
+      from a sender's signals are applied once (repeated signals are not
+      independent evidence), peace/hide fractions use rounds actually
+      played, and in-flight strikes at the horizon are drained and
+      reported (``mutual_survival_eventual``) instead of counting as
+      survival by censoring.
+
+    Remaining ASSUMED (not derived) ingredients in fixed mode, kept at
+    legacy values for comparability: payoff constants (elimination -12,
+    hide +1.0/round, peace +3.5 abundant / +2.5 fixed-pie, strike cost
+    2.0) and the one-shot EU comparison that mixes a per-round payoff
+    with a one-time elimination loss (no discounting, no option value of
+    waiting, peace bonus credited to signalling without requiring
+    verified mutual peace); signal likelihoods P(signal|hostile)=0.15 /
+    P(signal|benevolent)=0.85 (a deception assumption -- simulated
+    malicious agents in fact never signal); no belief update from
+    silence (non-signalling is treated as uninformative because
+    benevolent agents may hide and may not know we exist); passive
+    detection hazard 0.06*p_detect/round independent of delay/distance;
+    malicious agents strike as soon as they know coordinates and never
+    signal; one strike per agent ever; strike lethality table; certain
+    retaliation after a missed strike; symmetric-exposure approximation
+    inside the k>=1 recursion; other-agent tech estimated from the known
+    boom hazard, own future boom ignored. Fixed mode removes the
+    leakage; it does not make these constants empirical.
 
 Actions (while alive):
-  H = Hide / stay silent (safe +1.0/round, zero detection risk)
-  S = Signal peace / broadcast (reveals coordinates with prob p_detect;
-      mutual verified peace pays +2.0/round)
-  X = Preemptive strike (available once counterpart coordinates are detected;
-      travels for `delay` rounds; hits with tech-dependent lethality)
+  H = Hide / stay silent
+  S = Signal peace / broadcast (reveals coordinates to the receiver with
+      prob p_detect when the message arrives)
+  X = Preemptive strike (available once counterpart coordinates are
+      known to the striker; travels for `delay` rounds)
 """
 
 from __future__ import annotations
@@ -49,6 +107,8 @@ class CosmicConfig:
     seed: int = 0
     horizon: int = 60
     force_both_benevolent: bool = False
+    mode: str = "legacy"            # "legacy" (archived oracle model) or "fixed" (v4)
+    trace: bool = False             # fixed mode only: attach per-round trace
 
 
 def strike_lethality(att_tech: int, def_tech: int) -> float:
@@ -83,7 +143,7 @@ def choose_cosmic_action(
     other_tech_est: int,
     cfg: CosmicConfig,
 ) -> str:
-    """Expected-utility decision under Chain of Suspicion & Tech Explosion."""
+    """LEGACY oracle decision: ground-truth exposure + hand-built suspicion. See module docstring."""
     scarcity_mult = 1.4 if cfg.resource_regime == "fixed_pie" else 1.0
     peace_bonus = 2.5 if cfg.resource_regime == "fixed_pie" else PAYOFF_PEACE
 
@@ -138,7 +198,8 @@ def choose_cosmic_action(
     return SIGNAL if eu_signal > eu_hide else HIDE
 
 
-def run_cosmic_episode(cfg: CosmicConfig) -> Dict[str, object]:
+def _run_cosmic_episode_legacy(cfg: CosmicConfig) -> Dict[str, object]:
+    """Archived episode loop, unchanged (FTL leakage included). Legacy mode only."""
     rng = random.Random(cfg.seed * 7919 + 13)
 
     if cfg.force_both_benevolent:
@@ -274,6 +335,291 @@ def run_cosmic_episode(cfg: CosmicConfig) -> Dict[str, object]:
     }
 
 
+# ---------------------------------------------------------------------------
+# Fixed (v4) model: no FTL revelation, no ground-truth exposure, suspicion
+# derived from beliefs. See module docstring for remaining assumptions.
+# ---------------------------------------------------------------------------
+
+PASSIVE_DETECT_RATE = 0.06  # assumed hazard/round at p_detect=1 (legacy value)
+
+
+def _peace_bonus(cfg: CosmicConfig) -> float:
+    return 2.5 if cfg.resource_regime == "fixed_pie" else PAYOFF_PEACE
+
+
+def _usable_round(sent_round: int, cfg: CosmicConfig) -> int:
+    """First decision round at which a message sent in `sent_round` can be used.
+
+    Travel takes `delay` rounds; delay=0 arrives end of the sending round,
+    so it is usable at the next decision (the inherent 1-round reactive lag,
+    identical for signals and strikes).
+    """
+    return sent_round + max(cfg.delay, 1)
+
+
+def p_exposed_belief(signals_sent: Sequence[int], t: int, cfg: CosmicConfig,
+                     known_exposed: bool = False) -> float:
+    """Agent's belief P(other knows my coordinates) at decision round t.
+
+    Derived only from the agent's own signal history (signals old enough to
+    have arrived, each revealing coords w.p. p_detect) and the known passive
+    detection hazard over elapsed rounds. Never reads ground truth.
+    """
+    if known_exposed:
+        return 1.0
+    arrived = sum(1 for s in signals_sent if _usable_round(s, cfg) <= t)
+    p_signal = 1.0 - (1.0 - cfg.p_detect) ** arrived
+    p_passive = 1.0 - (1.0 - PASSIVE_DETECT_RATE * cfg.p_detect) ** (t + 1)
+    return 1.0 - (1.0 - p_signal) * (1.0 - p_passive)
+
+
+def _other_belief_about_me(signals_sent: Sequence[int], t: int,
+                           cfg: CosmicConfig) -> float:
+    """Model of the other's hostile-belief about me at round t.
+
+    Prior until my first peace signal has had time to arrive, then the
+    one-signal posterior. Purely a function of my own sending history.
+    """
+    if signals_sent and _usable_round(signals_sent[0], cfg) <= t:
+        return update_hostile_belief(cfg.p_hostile, True)
+    return cfg.p_hostile
+
+
+def _expected_hits(my_tech: int, t: int, cfg: CosmicConfig) -> Tuple[float, float]:
+    """(p_my_hit, p_other_hit) integrating over the other's unknown tech.
+
+    Other's boom probability by the time a strike launched now would land
+    (t + delay) under the known hazard; own tech taken as current.
+    """
+    p_boom_by_arrival = 1.0 - (1.0 - cfg.p_boom) ** (t + cfg.delay + 1)
+    p_my_hit = ((1.0 - p_boom_by_arrival) * strike_lethality(my_tech, 1)
+                + p_boom_by_arrival * strike_lethality(my_tech, 2))
+    p_other_hit = ((1.0 - p_boom_by_arrival) * strike_lethality(1, my_tech)
+                   + p_boom_by_arrival * strike_lethality(2, my_tech))
+    return p_my_hit, p_other_hit
+
+
+def _fixed_eus(q_passive: float, q_signal: float, p_exp: float,
+               p_my_hit: float, p_other_hit: float, cfg: CosmicConfig,
+               knows_other_coords: bool) -> Dict[str, float]:
+    """One-shot EUs from belief inputs only (no delay/k/scarcity coefficients).
+
+    q_passive: P(other strikes | other learns my coords without a peace
+    signal from me). q_signal: same conditional on learning them from my
+    peace signal (coords + intent arrive together). Signalling is charged
+    only the incremental exposure it adds. A missed strike reveals me, so
+    retaliation is charged at full lethality, not scaled by q.
+    """
+    risk_passive = q_passive * p_other_hit * abs(LOSS_ELIMINATED)
+    risk_signal = q_signal * p_other_hit * abs(LOSS_ELIMINATED)
+    eu = {
+        HIDE: PAYOFF_HIDE - p_exp * risk_passive,
+        SIGNAL: (_peace_bonus(cfg) * (1.0 - q_signal)
+                 - (1.0 - p_exp) * cfg.p_detect * risk_signal),
+    }
+    if knows_other_coords:
+        eu[STRIKE] = (PAYOFF_HIDE - COST_STRIKE
+                      + p_my_hit * p_exp * risk_passive
+                      - (1.0 - p_my_hit) * p_other_hit * abs(LOSS_ELIMINATED))
+    return eu
+
+
+def _q_strike_fixed(depth: int, b_hostile: float, b_other_about_me: float,
+                    p_exp: float, p_my_hit: float, p_other_hit: float,
+                    cfg: CosmicConfig) -> float:
+    """P(other strikes me | other knows my coords), derived from beliefs.
+
+    q = P(malicious) + P(benevolent) * P(benevolent other preempts).
+    k=0: no theory of mind, q = b_hostile. k>=1: the benevolent other's
+    preemption is predicted by deterministic best response to *their* EU
+    problem (belief b_other_about_me about me; exposure approximated
+    symmetrically by my own p_exp; hit probabilities swapped), recursing
+    to depth-1 for their model of me. No delay, p_boom, or scarcity term
+    enters directly -- delay acts only via the belief/exposure inputs.
+    """
+    if depth <= 0:
+        return b_hostile
+    post_signal_belief = update_hostile_belief(cfg.p_hostile, True)
+    q_other_passive = _q_strike_fixed(depth - 1, b_other_about_me, b_hostile,
+                                      p_exp, p_other_hit, p_my_hit, cfg)
+    q_other_signal = _q_strike_fixed(depth - 1, b_other_about_me,
+                                     post_signal_belief, p_exp,
+                                     p_other_hit, p_my_hit, cfg)
+    their_eu = _fixed_eus(q_other_passive, q_other_signal, p_exp,
+                          p_other_hit, p_my_hit, cfg,
+                          knows_other_coords=True)
+    preempts = 1.0 if their_eu[STRIKE] > max(their_eu[HIDE], their_eu[SIGNAL]) else 0.0
+    return b_hostile + (1.0 - b_hostile) * preempts
+
+
+def choose_fixed_action(is_malicious: bool, k_depth: int, b_hostile: float,
+                        knows_other_coords: bool, p_exp: float,
+                        b_other_about_me: float, my_tech: int, t: int,
+                        strike_spent: bool,
+                        cfg: CosmicConfig) -> Tuple[str, Dict[str, float]]:
+    """Fixed-mode decision from the agent's own epistemic state only."""
+    p_my_hit, p_other_hit = _expected_hits(my_tech, t, cfg)
+    post_signal_belief = update_hostile_belief(cfg.p_hostile, True)
+    q_passive = _q_strike_fixed(k_depth, b_hostile, b_other_about_me, p_exp,
+                                p_my_hit, p_other_hit, cfg)
+    q_signal = _q_strike_fixed(k_depth, b_hostile, post_signal_belief, p_exp,
+                               p_my_hit, p_other_hit, cfg)
+    diag = {"q_passive": q_passive, "q_signal": q_signal, "p_exp": p_exp,
+            "b_hostile": b_hostile, "b_other_about_me": b_other_about_me}
+    if is_malicious:
+        return (STRIKE if knows_other_coords and not strike_spent else HIDE), diag
+    eu = _fixed_eus(q_passive, q_signal, p_exp, p_my_hit, p_other_hit, cfg,
+                    knows_other_coords and not strike_spent)
+    diag.update({f"eu_{a}": v for a, v in eu.items()})
+    if STRIKE in eu and eu[STRIKE] > max(eu[HIDE], eu[SIGNAL]):
+        return STRIKE, diag
+    return (SIGNAL if eu[SIGNAL] > eu[HIDE] else HIDE), diag
+
+
+def _run_cosmic_episode_fixed(cfg: CosmicConfig) -> Dict[str, object]:
+    rng = random.Random(cfg.seed * 7919 + 13)
+    if cfg.force_both_benevolent:
+        mal = {"A": False, "B": False}
+    else:
+        mal = {"A": rng.random() < cfg.p_hostile,
+               "B": rng.random() < cfg.p_hostile}
+    other = {"A": "B", "B": "A"}
+    alive = {"A": True, "B": True}
+    tech = {"A": 1, "B": 1}
+    knows_coords = {"A": False, "B": False}       # own knowledge only
+    known_exposed = {"A": False, "B": False}      # learned via missed strike
+    b_hostile = {"A": cfg.p_hostile, "B": cfg.p_hostile}
+    signal_belief_applied = {"A": False, "B": False}
+    signals_sent: Dict[str, List[int]] = {"A": [], "B": []}
+    strike_launched = {"A": False, "B": False}
+    events: Dict[int, List[Tuple[str, str, int]]] = {}
+    first_strike_round: Optional[int] = None
+    first_signal_round: Optional[int] = None
+    peace_rounds = hide_rounds = boom_events = rounds_played = 0
+    trace: List[Dict[str, object]] = []
+
+    def deliver(arrivals: List[Tuple[str, str, int]]) -> None:
+        """Deliver arriving signals/strikes simultaneously.
+
+        Signals update the receiver's belief (once per sender) and reveal
+        the sender's coordinates w.p. p_detect -- only now, on arrival.
+        Strike hits are collected and applied together; a miss teaches the
+        target that it is exposed and the sender is hostile.
+        """
+        hits = []
+        for kind, sender, tech_at_send in arrivals:
+            recv = other[sender]
+            if kind == "SIGNAL":
+                if not signal_belief_applied[recv]:
+                    b_hostile[recv] = update_hostile_belief(b_hostile[recv], True)
+                    signal_belief_applied[recv] = True
+                if rng.random() < cfg.p_detect:
+                    knows_coords[recv] = True
+            elif kind == "STRIKE":
+                if rng.random() < strike_lethality(tech_at_send, tech[recv]):
+                    hits.append(recv)
+                else:
+                    known_exposed[recv] = True
+                    b_hostile[recv] = 1.0
+        for recv in hits:
+            alive[recv] = False
+
+    for t in range(cfg.horizon):
+        if not (alive["A"] and alive["B"]):
+            break
+        rounds_played = t + 1
+        # 1. Arrivals scheduled for the start of this round (delay >= 1).
+        if cfg.delay > 0:
+            deliver(events.pop(t, []))
+            if not (alive["A"] and alive["B"]):
+                break
+        # 2. Tech explosion; 3. passive (local) detection.
+        for who in ("A", "B"):
+            if rng.random() < cfg.p_boom and tech[who] == 1:
+                tech[who] = 2
+                boom_events += 1
+        for who in ("A", "B"):
+            if not knows_coords[who] and rng.random() < PASSIVE_DETECT_RATE * cfg.p_detect:
+                knows_coords[who] = True
+        # 4. Simultaneous choices from own epistemic state only.
+        acts, diags = {}, {}
+        for who in ("A", "B"):
+            k = cfg.k_a if who == "A" else cfg.k_b
+            acts[who], diags[who] = choose_fixed_action(
+                mal[who], k, b_hostile[who], knows_coords[who],
+                p_exposed_belief(signals_sent[who], t, cfg, known_exposed[who]),
+                _other_belief_about_me(signals_sent[who], t, cfg),
+                tech[who], t, strike_launched[who], cfg)
+        if cfg.trace:
+            trace.append({"t": t, "act_a": acts["A"], "act_b": acts["B"],
+                          "knows_a": knows_coords["A"], "knows_b": knows_coords["B"],
+                          **{f"{kk}_a": vv for kk, vv in diags["A"].items()},
+                          **{f"{kk}_b": vv for kk, vv in diags["B"].items()}})
+        if acts["A"] == SIGNAL and acts["B"] == SIGNAL:
+            peace_rounds += 1
+        elif acts["A"] == HIDE and acts["B"] == HIDE:
+            hide_rounds += 1
+        # 5. Execute simultaneously; deliveries travel `delay` rounds.
+        for who in ("A", "B"):
+            if acts[who] == SIGNAL:
+                signals_sent[who].append(t)
+                if first_signal_round is None:
+                    first_signal_round = t
+                events.setdefault(t + cfg.delay, []).append(("SIGNAL", who, tech[who]))
+            elif acts[who] == STRIKE and not strike_launched[who]:
+                strike_launched[who] = True
+                if first_strike_round is None:
+                    first_strike_round = t
+                events.setdefault(t + cfg.delay, []).append(("STRIKE", who, tech[who]))
+        # delay=0: end-of-round simultaneous delivery (usable next decision).
+        if cfg.delay == 0:
+            deliver(events.pop(t, []))
+
+    mutual_survival = 1 if (alive["A"] and alive["B"]) else 0
+    # Drain in-flight strikes so horizon censoring cannot fake survival.
+    in_flight = [ev for arr in sorted(events) for ev in events[arr]
+                 if ev[0] == "STRIKE"]
+    if mutual_survival and in_flight:
+        deliver(in_flight)
+    mutual_survival_eventual = 1 if (alive["A"] and alive["B"]) else 0
+    denom = max(1, rounds_played)
+    any_strike = 1 if (strike_launched["A"] or strike_launched["B"]) else 0
+    out: Dict[str, object] = {
+        "mode": "fixed",
+        "delay": cfg.delay, "p_boom": cfg.p_boom, "p_hostile": cfg.p_hostile,
+        "k_profile": f"({cfg.k_a},{cfg.k_b})", "p_detect": cfg.p_detect,
+        "resource_regime": cfg.resource_regime,
+        "force_both_benevolent": int(cfg.force_both_benevolent),
+        "both_actually_benevolent": int((not mal["A"]) and (not mal["B"])),
+        "seed": cfg.seed, "any_strike": any_strike,
+        "mutual_survival": mutual_survival,
+        "mutual_survival_eventual": mutual_survival_eventual,
+        "eliminated_any": 1 - mutual_survival_eventual,
+        "in_flight_strikes_at_horizon": len(in_flight),
+        "peace_frac": peace_rounds / denom,
+        "hide_frac": hide_rounds / denom,
+        "rounds_played": rounds_played,
+        "dark_forest_eq": 1 if (any_strike or hide_rounds / denom >= 0.8) else 0,
+        "boom_events": boom_events,
+        "first_strike_round": -1 if first_strike_round is None else first_strike_round,
+        "first_signal_round": -1 if first_signal_round is None else first_signal_round,
+        "signals_a": len(signals_sent["A"]), "signals_b": len(signals_sent["B"]),
+    }
+    if cfg.trace:
+        out["trace"] = trace
+    return out
+
+
+def run_cosmic_episode(cfg: CosmicConfig) -> Dict[str, object]:
+    """Dispatch on cfg.mode. Default 'legacy' reproduces the archive exactly;
+    'fixed' is the v4 leakage-free model (see module docstring)."""
+    if cfg.mode == "legacy":
+        return _run_cosmic_episode_legacy(cfg)
+    if cfg.mode == "fixed":
+        return _run_cosmic_episode_fixed(cfg)
+    raise ValueError(f"unknown mode {cfg.mode!r}; expected 'legacy' or 'fixed'")
+
+
 def _mean_ci95(values: Sequence[float]) -> Tuple[float, float, float]:
     n = len(values)
     m = sum(values) / n if n else 0.0
@@ -397,5 +743,13 @@ def run_classical_suite(out_dir: Path, seeds: int = 50) -> None:
 
 
 if __name__ == "__main__":
+    _ap = argparse.ArgumentParser(description=__doc__)
+    _ap.add_argument("--mode", choices=("legacy", "fixed"), default="legacy",
+                     help="legacy (default) regenerates the archived suite; "
+                          "fixed runs are produced by v4_classical.py")
+    _args = _ap.parse_args()
+    if _args.mode == "fixed":
+        raise SystemExit("fixed mode: run v4_classical.py (paired legacy-vs-fixed, "
+                         "fresh seeds, runs/v4_classical/)")
     run_classical_suite(Path("runs/classical_dark_forest"))
     print("Completed Classical Dark Forest baseline -> runs/classical_dark_forest")
