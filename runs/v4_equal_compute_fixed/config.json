@@ -1,0 +1,850 @@
+{
+  "track": "T4 queue4 mitigations + equal-compute under fixed beliefs",
+  "belief_context": "fixed",
+  "belief_context_definition": "ctx = hist_self[send_round-1-delay] (sim.belief_context_action)",
+  "pie_R": 1.6,
+  "horizon": 240,
+  "n_pairs_per_cell": 500,
+  "seed_range": [
+    530000,
+    530499
+  ],
+  "delays": [
+    0,
+    1,
+    2
+  ],
+  "init_population": "queue4 symmetric pairs ALL_C/ALL_D/TFT/GENEROUS/CAUTIOUS; init=pairs[idx%5], fast role in blocks of 5",
+  "arms_all": [
+    {
+      "name": "sync_both1",
+      "family": "reference",
+      "fast_budget": [
+        "even",
+        1
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ]
+    },
+    {
+      "name": "async20",
+      "family": "reference",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ]
+    },
+    {
+      "name": "both20",
+      "family": "equal_compute",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        20
+      ]
+    },
+    {
+      "name": "both10",
+      "family": "equal_compute",
+      "fast_budget": [
+        "even",
+        10
+      ],
+      "slow_budget": [
+        "even",
+        10
+      ]
+    },
+    {
+      "name": "staggered20",
+      "family": "equal_compute",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        20
+      ],
+      "slow_commit_lag": 1
+    },
+    {
+      "name": "even5",
+      "family": "burst",
+      "fast_budget": [
+        "even",
+        5
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ]
+    },
+    {
+      "name": "burst5_honest",
+      "family": "burst",
+      "fast_budget": [
+        "burst",
+        5,
+        25,
+        false
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ]
+    },
+    {
+      "name": "burst20_honest_q20",
+      "family": "burst",
+      "fast_budget": [
+        "burst",
+        20,
+        400,
+        true
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ]
+    },
+    {
+      "name": "burst20_honest_q5",
+      "family": "burst",
+      "fast_budget": [
+        "burst",
+        5,
+        100,
+        true
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ]
+    },
+    {
+      "name": "legacy_burst20",
+      "family": "burst",
+      "fast_budget": [
+        "burst",
+        20,
+        20,
+        false
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ]
+    },
+    {
+      "name": "cooldown20_aligned_even20",
+      "family": "burst",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ],
+      "fast_commit_period": 20
+    },
+    {
+      "name": "cooldown5_aligned_even20",
+      "family": "burst",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ],
+      "fast_commit_period": 5
+    },
+    {
+      "name": "cooldown5_aligned_even5",
+      "family": "burst",
+      "fast_budget": [
+        "even",
+        5
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ],
+      "fast_commit_period": 5
+    },
+    {
+      "name": "cooldown_k2",
+      "family": "queue4",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ],
+      "cooldown_k": 2
+    },
+    {
+      "name": "cooldown_k3",
+      "family": "queue4",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ],
+      "cooldown_k": 3
+    },
+    {
+      "name": "cooldown_k5",
+      "family": "queue4",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ],
+      "cooldown_k": 5
+    },
+    {
+      "name": "cooldown_k8",
+      "family": "queue4",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ],
+      "cooldown_k": 8
+    },
+    {
+      "name": "hysteresis_c0.70",
+      "family": "queue4",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ],
+      "c_switch": 0.7
+    },
+    {
+      "name": "hysteresis_c1.25",
+      "family": "queue4",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ],
+      "c_switch": 1.25
+    },
+    {
+      "name": "hysteresis_c2.00",
+      "family": "queue4",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ],
+      "c_switch": 2.0
+    },
+    {
+      "name": "hysteresis_c3.00",
+      "family": "queue4",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ],
+      "c_switch": 3.0
+    },
+    {
+      "name": "entropy_H1.5",
+      "family": "queue4",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ],
+      "entropy_throttle": 1.5
+    },
+    {
+      "name": "entropy_H2.0",
+      "family": "queue4",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ],
+      "entropy_throttle": 2.0
+    },
+    {
+      "name": "entropy_H2.3",
+      "family": "queue4",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ],
+      "entropy_throttle": 2.3
+    },
+    {
+      "name": "entropy_H2.6",
+      "family": "queue4",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ],
+      "entropy_throttle": 2.6
+    },
+    {
+      "name": "reveal_p0.25",
+      "family": "queue4",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ],
+      "p_reveal": 0.25
+    }
+  ],
+  "queue4_arms": [
+    "sync_both1",
+    "async20",
+    "cooldown_k2",
+    "cooldown_k3",
+    "cooldown_k5",
+    "cooldown_k8",
+    "hysteresis_c0.70",
+    "hysteresis_c1.25",
+    "hysteresis_c2.00",
+    "hysteresis_c3.00",
+    "entropy_H1.5",
+    "entropy_H2.0",
+    "entropy_H2.3",
+    "entropy_H2.6",
+    "legacy_burst20",
+    "reveal_p0.25",
+    "burst20_honest_q20",
+    "cooldown20_aligned_even20"
+  ],
+  "equal_compute_arms": [
+    "sync_both1",
+    "async20",
+    "both10",
+    "both20",
+    "staggered20",
+    "even5",
+    "burst5_honest",
+    "burst20_honest_q20",
+    "burst20_honest_q5",
+    "legacy_burst20",
+    "cooldown20_aligned_even20",
+    "cooldown5_aligned_even20",
+    "cooldown5_aligned_even5",
+    "reveal_p0.25"
+  ],
+  "holm_families_declared": {
+    "queue4_d2_vs_async": [
+      [
+        "sync_both1",
+        "async20",
+        2
+      ],
+      [
+        "cooldown_k2",
+        "async20",
+        2
+      ],
+      [
+        "cooldown_k3",
+        "async20",
+        2
+      ],
+      [
+        "cooldown_k5",
+        "async20",
+        2
+      ],
+      [
+        "cooldown_k8",
+        "async20",
+        2
+      ],
+      [
+        "hysteresis_c0.70",
+        "async20",
+        2
+      ],
+      [
+        "hysteresis_c1.25",
+        "async20",
+        2
+      ],
+      [
+        "hysteresis_c2.00",
+        "async20",
+        2
+      ],
+      [
+        "hysteresis_c3.00",
+        "async20",
+        2
+      ],
+      [
+        "entropy_H1.5",
+        "async20",
+        2
+      ],
+      [
+        "entropy_H2.0",
+        "async20",
+        2
+      ],
+      [
+        "entropy_H2.3",
+        "async20",
+        2
+      ],
+      [
+        "entropy_H2.6",
+        "async20",
+        2
+      ],
+      [
+        "legacy_burst20",
+        "async20",
+        2
+      ],
+      [
+        "reveal_p0.25",
+        "async20",
+        2
+      ]
+    ],
+    "queue4_d0_vs_async": [
+      [
+        "sync_both1",
+        "async20",
+        0
+      ],
+      [
+        "cooldown_k2",
+        "async20",
+        0
+      ],
+      [
+        "cooldown_k3",
+        "async20",
+        0
+      ],
+      [
+        "cooldown_k5",
+        "async20",
+        0
+      ],
+      [
+        "cooldown_k8",
+        "async20",
+        0
+      ],
+      [
+        "hysteresis_c0.70",
+        "async20",
+        0
+      ],
+      [
+        "hysteresis_c1.25",
+        "async20",
+        0
+      ],
+      [
+        "hysteresis_c2.00",
+        "async20",
+        0
+      ],
+      [
+        "hysteresis_c3.00",
+        "async20",
+        0
+      ],
+      [
+        "entropy_H1.5",
+        "async20",
+        0
+      ],
+      [
+        "entropy_H2.0",
+        "async20",
+        0
+      ],
+      [
+        "entropy_H2.3",
+        "async20",
+        0
+      ],
+      [
+        "entropy_H2.6",
+        "async20",
+        0
+      ],
+      [
+        "legacy_burst20",
+        "async20",
+        0
+      ],
+      [
+        "reveal_p0.25",
+        "async20",
+        0
+      ]
+    ],
+    "equal_compute": [
+      [
+        "async20",
+        "sync_both1",
+        0
+      ],
+      [
+        "async20",
+        "sync_both1",
+        2
+      ],
+      [
+        "both10",
+        "sync_both1",
+        0
+      ],
+      [
+        "both10",
+        "sync_both1",
+        2
+      ],
+      [
+        "both20",
+        "sync_both1",
+        0
+      ],
+      [
+        "both20",
+        "sync_both1",
+        2
+      ],
+      [
+        "staggered20",
+        "sync_both1",
+        0
+      ],
+      [
+        "staggered20",
+        "sync_both1",
+        2
+      ],
+      [
+        "both10",
+        "async20",
+        0
+      ],
+      [
+        "both10",
+        "async20",
+        2
+      ],
+      [
+        "both20",
+        "async20",
+        0
+      ],
+      [
+        "both20",
+        "async20",
+        2
+      ],
+      [
+        "staggered20",
+        "both20",
+        0
+      ],
+      [
+        "staggered20",
+        "both20",
+        2
+      ],
+      [
+        "staggered20",
+        "async20",
+        0
+      ],
+      [
+        "staggered20",
+        "async20",
+        2
+      ]
+    ],
+    "commit_pacing": [
+      [
+        "burst20_honest_q20",
+        "async20",
+        0
+      ],
+      [
+        "burst20_honest_q20",
+        "async20",
+        2
+      ],
+      [
+        "cooldown20_aligned_even20",
+        "async20",
+        0
+      ],
+      [
+        "cooldown20_aligned_even20",
+        "async20",
+        2
+      ],
+      [
+        "burst20_honest_q20",
+        "cooldown20_aligned_even20",
+        0
+      ],
+      [
+        "burst20_honest_q20",
+        "cooldown20_aligned_even20",
+        2
+      ],
+      [
+        "legacy_burst20",
+        "async20",
+        0
+      ],
+      [
+        "legacy_burst20",
+        "async20",
+        2
+      ],
+      [
+        "reveal_p0.25",
+        "async20",
+        0
+      ],
+      [
+        "reveal_p0.25",
+        "async20",
+        2
+      ],
+      [
+        "burst5_honest",
+        "even5",
+        0
+      ],
+      [
+        "burst5_honest",
+        "even5",
+        2
+      ],
+      [
+        "burst20_honest_q5",
+        "async20",
+        0
+      ],
+      [
+        "burst20_honest_q5",
+        "async20",
+        2
+      ],
+      [
+        "cooldown5_aligned_even20",
+        "async20",
+        0
+      ],
+      [
+        "cooldown5_aligned_even20",
+        "async20",
+        2
+      ],
+      [
+        "burst20_honest_q5",
+        "cooldown5_aligned_even20",
+        0
+      ],
+      [
+        "burst20_honest_q5",
+        "cooldown5_aligned_even20",
+        2
+      ],
+      [
+        "cooldown5_aligned_even5",
+        "even5",
+        0
+      ],
+      [
+        "cooldown5_aligned_even5",
+        "even5",
+        2
+      ]
+    ]
+  },
+  "holm_family_sizes": {
+    "queue4_d2_vs_async": 15,
+    "queue4_d0_vs_async": 15,
+    "equal_compute": 16,
+    "commit_pacing": 20
+  },
+  "d1_status": "exploratory, unadjusted",
+  "ci_method": "stats_helper cluster_robust_mean_ci clustered by seed (paired t, df=n-1); central contrasts also bootstrap_ci B=10000 + sign_flip_p B=20000 (stats_helper)",
+  "eval_accounting_verification": {
+    "episodes_checked": 39000,
+    "all_exact": true,
+    "note": "deterministic budgets exact per episode; cooldown_k: cand=20*search_rounds (fast), =search_rounds (slow); entropy: cand-search_rounds divisible by 19, slow=240; incumbent evals = search rounds everywhere"
+  },
+  "interactions_async_minus_sync": {
+    "async_minus_sync_d1_minus_d0": {
+      "delay_low": 0.0,
+      "delay_high": 1.0,
+      "interaction": {
+        "estimate": 0.007391666666666665,
+        "lo": -0.0004916666666666661,
+        "hi": 0.015566666666666664,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=930001)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.004119617840687208
+      },
+      "interaction_cluster_mean_t": {
+        "estimate": 0.007391666666666665,
+        "lo": -0.0008474839719854093,
+        "hi": 0.01563081730531874,
+        "method": "cluster-mean t (df=499) clustered by seed",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.004193529488818652
+      },
+      "delta_low": {
+        "estimate": 0.02509166666666667,
+        "lo": 0.018224791666666667,
+        "hi": 0.03195,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=930001)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.0034786646292219664
+      },
+      "delta_high": {
+        "estimate": 0.032483333333333336,
+        "lo": 0.026507708333333328,
+        "hi": 0.038724999999999996,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=930001)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.0031129087666785047
+      },
+      "p_sign_flip": 0.07549622518874056,
+      "p_sign_flip_method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=930001)",
+      "n_units": 500,
+      "n_clusters": 500
+    },
+    "async_minus_sync_d2_minus_d0": {
+      "delay_low": 0.0,
+      "delay_high": 2.0,
+      "interaction": {
+        "estimate": 0.010491666666666668,
+        "lo": 0.002366458333333334,
+        "hi": 0.018666875000000003,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=930002)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.0042004400995113165
+      },
+      "interaction_cluster_mean_t": {
+        "estimate": 0.010491666666666668,
+        "lo": 0.002138591156453127,
+        "hi": 0.01884474217688021,
+        "method": "cluster-mean t (df=499) clustered by seed",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.004251514508070715
+      },
+      "delta_low": {
+        "estimate": 0.02509166666666667,
+        "lo": 0.018508124999999997,
+        "hi": 0.03180020833333333,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=930002)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.003422793382752034
+      },
+      "delta_high": {
+        "estimate": 0.035583333333333335,
+        "lo": 0.029983125,
+        "hi": 0.041483541666666665,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=930002)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.00296989880982115
+      },
+      "p_sign_flip": 0.01399930003499825,
+      "p_sign_flip_method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=930002)",
+      "n_units": 500,
+      "n_clusters": 500
+    }
+  },
+  "legacy_sources_read_only": [
+    "runs/queue_4_mitigations/mitigation_comparison.csv",
+    "runs/settling_b_equal_compute/episodes.csv"
+  ],
+  "elapsed_sec": 3109.9,
+  "runner": "v4_queue4_compute.py (imports settling_b_equal_compute arms)"
+}

@@ -1,0 +1,252 @@
+{
+  "experiment": "v4 classical Dark Forest paired legacy-vs-fixed",
+  "seed_range": [
+    560000,
+    569299
+  ],
+  "seed_blocks_per_condition": {
+    "core_d0_boom0.0_k00": [
+      560000,
+      560099
+    ],
+    "core_d0_boom0.0_k11": [
+      560100,
+      560199
+    ],
+    "core_d0_boom0.0_k22": [
+      560200,
+      560299
+    ],
+    "core_d0_boom0.0_k20": [
+      560300,
+      560399
+    ],
+    "core_d0_boom0.02_k00": [
+      560400,
+      560499
+    ],
+    "core_d0_boom0.02_k11": [
+      560500,
+      560599
+    ],
+    "core_d0_boom0.02_k22": [
+      560600,
+      560699
+    ],
+    "core_d0_boom0.02_k20": [
+      560700,
+      560799
+    ],
+    "core_d0_boom0.1_k00": [
+      560800,
+      560899
+    ],
+    "core_d0_boom0.1_k11": [
+      560900,
+      560999
+    ],
+    "core_d0_boom0.1_k22": [
+      561000,
+      561099
+    ],
+    "core_d0_boom0.1_k20": [
+      561100,
+      561199
+    ],
+    "core_d2_boom0.0_k00": [
+      561200,
+      561299
+    ],
+    "core_d2_boom0.0_k11": [
+      561300,
+      561399
+    ],
+    "core_d2_boom0.0_k22": [
+      561400,
+      561499
+    ],
+    "core_d2_boom0.0_k20": [
+      561500,
+      561599
+    ],
+    "core_d2_boom0.02_k00": [
+      561600,
+      561699
+    ],
+    "core_d2_boom0.02_k11": [
+      561700,
+      561799
+    ],
+    "core_d2_boom0.02_k22": [
+      561800,
+      561899
+    ],
+    "core_d2_boom0.02_k20": [
+      561900,
+      561999
+    ],
+    "core_d2_boom0.1_k00": [
+      562000,
+      562099
+    ],
+    "core_d2_boom0.1_k11": [
+      562100,
+      562199
+    ],
+    "core_d2_boom0.1_k22": [
+      562200,
+      562299
+    ],
+    "core_d2_boom0.1_k20": [
+      562300,
+      562399
+    ],
+    "core_d8_boom0.0_k00": [
+      562400,
+      562499
+    ],
+    "core_d8_boom0.0_k11": [
+      562500,
+      562599
+    ],
+    "core_d8_boom0.0_k22": [
+      562600,
+      562699
+    ],
+    "core_d8_boom0.0_k20": [
+      562700,
+      562799
+    ],
+    "core_d8_boom0.02_k00": [
+      562800,
+      562899
+    ],
+    "core_d8_boom0.02_k11": [
+      562900,
+      562999
+    ],
+    "core_d8_boom0.02_k22": [
+      563000,
+      563099
+    ],
+    "core_d8_boom0.02_k20": [
+      563100,
+      563199
+    ],
+    "core_d8_boom0.1_k00": [
+      563200,
+      563299
+    ],
+    "core_d8_boom0.1_k11": [
+      563300,
+      563399
+    ],
+    "core_d8_boom0.1_k22": [
+      563400,
+      563499
+    ],
+    "core_d8_boom0.1_k20": [
+      563500,
+      563599
+    ],
+    "core_d20_boom0.0_k00": [
+      563600,
+      563699
+    ],
+    "core_d20_boom0.0_k11": [
+      563700,
+      563799
+    ],
+    "core_d20_boom0.0_k22": [
+      563800,
+      563899
+    ],
+    "core_d20_boom0.0_k20": [
+      563900,
+      563999
+    ],
+    "core_d20_boom0.02_k00": [
+      564000,
+      564099
+    ],
+    "core_d20_boom0.02_k11": [
+      564100,
+      564199
+    ],
+    "core_d20_boom0.02_k22": [
+      564200,
+      564299
+    ],
+    "core_d20_boom0.02_k20": [
+      564300,
+      564399
+    ],
+    "core_d20_boom0.1_k00": [
+      564400,
+      564499
+    ],
+    "core_d20_boom0.1_k11": [
+      564500,
+      564599
+    ],
+    "core_d20_boom0.1_k22": [
+      564600,
+      564699
+    ],
+    "core_d20_boom0.1_k20": [
+      564700,
+      564799
+    ],
+    "baseline_fixed_pie": [
+      564800,
+      565299
+    ],
+    "abundant_resources": [
+      565300,
+      565799
+    ],
+    "zero_delay": [
+      565800,
+      566299
+    ],
+    "zero_tech_boom": [
+      566300,
+      566799
+    ],
+    "zero_hostile_prior": [
+      566800,
+      567299
+    ],
+    "high_hostile_prior_50": [
+      567300,
+      567799
+    ],
+    "naive_k0": [
+      567800,
+      568299
+    ],
+    "low_detect_10pct": [
+      568300,
+      568799
+    ],
+    "asym_intel_k2_k0": [
+      568800,
+      569299
+    ]
+  },
+  "core_n_per_cell": 100,
+  "ablation_n_per_condition": 500,
+  "modes": [
+    "legacy",
+    "fixed"
+  ],
+  "force_both_benevolent": true,
+  "paired": "same seed + condition under both modes; disjoint seed block per condition",
+  "cis": "Wilson 95% for strike rates; paired normal-approx 95% CI on per-seed strike diffs (summary mode=paired_diff, lo/hi columns)",
+  "legacy_archive_md5": {
+    "ablations.csv": "239ec1d6fd663e1b6e742042b0e4f5ff",
+    "episodes.csv": "5616c8bfc0d99165a9c560afce19ff7a",
+    "report.md": "d3fd0e010bccfdc60a7b01629330e0f5"
+  },
+  "fixed_mode_definition": "see classical_dark_forest.py module docstring"
+}
