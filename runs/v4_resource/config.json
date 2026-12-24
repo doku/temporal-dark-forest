@@ -1,0 +1,31 @@
+{
+  "archive_format_version": 1,
+  "script": "run_v4_t5.py (resource_game_experiment.py)",
+  "version": "3.0",
+  "timestamp_utc": "2026-12-23T15:42:31+00:00",
+  "python_version": "3.12.3",
+  "params": {
+    "belief_contexts": [
+      "fixed",
+      "legacy"
+    ],
+    "headline_cells": "ratio=20, regimes x d{0,2,8}, 25 seeds x 2 roles = 50 pairs/cell (pilot original was 2 seeds = 4 pairs/cell)",
+    "holm_families": {
+      "mc_m9": "3 regimes x 3 delays",
+      "payoff_m9": "3 regimes x 3 delays"
+    }
+  },
+  "seed_ranges": {
+    "resource": [
+      548000,
+      548024
+    ]
+  },
+  "outputs": [
+    "episodes.csv",
+    "contrasts.csv",
+    "pair_deltas.csv",
+    "summary.json",
+    "config.json"
+  ]
+}

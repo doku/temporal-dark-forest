@@ -5,7 +5,20 @@ Runs five targeted checks:
   2. Fresh-seed out-of-sample holdout on balanced_pie (R=1.6, rho=20, d in {0,2}, n=500 pairs/delay).
   3. Mechanism diagnostic (belief accuracy, entropy, switch rate, fast vs. slow asymmetry).
   4. Finer policy-grid check (7x7 = 49 policies vs. 5x5 = 25 policies) at R=1.6, rho=20.
-  5. Jittered-planning check (agents plan with noisy perceived costs, sigma=0.15) at R=1.6, rho=20.
+  5. Jittered-planning check (agents plan with noisy perceived costs, sigma_plan=0.15) at R=1.6, rho=20.
+
+Belief context (v4): ``belief_context="fixed"`` (default) conditions each
+Bayesian update in the diagnostic clone on ``hist_self[send_round-1-delay]``
+with the canonical likelihood (``Policy.coop_prob``, so a None context uses
+``p_init`` and tremble mixes toward 1/2, matching execution). ``"legacy"``
+reproduces the archived clone exactly: ``hist_self[send_round-1]`` context
+plus its original likelihood (None context treated as p_c, tremble flipping
+the action). Job 2 (holdout) already runs through the patched
+``fixed_pie_stag_hunt.run_pie_episode``; it now passes the flag explicitly.
+
+Naming: Job 5's jitter is *planning*-cost noise, ``sigma_plan`` -- a
+different manipulation from the robustness suite's *execution*-cost noise,
+``sigma_exec``. The two sigmas must not be conflated.
 """
 
 from __future__ import annotations
@@ -19,10 +32,13 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
+import archive_utils
 import exp1_simulator as sim
 import fixed_pie_stag_hunt as fp
 
-OUT_DIR = Path("runs/solidification_suite")
+# v4 default output (fixed beliefs, fresh seeds). Legacy archive:
+# runs/solidification_suite/.
+OUT_DIR = Path("runs/v4_solidification")
 INIT_PAIRS = [
     ("ALL_C", "ALL_C"),
     ("ALL_D", "ALL_D"),
@@ -146,15 +162,23 @@ def run_classical_wilson() -> List[Dict[str, object]]:
 def run_holdout(n_pairs: int = 500, pie_regime: str = "balanced_pie", ratio: int = 20) -> List[Dict[str, object]]:
     results = []
     p_raws = []
+    pair_rows = []  # archived to pair_deltas.csv (see REPRODUCING.md)
     for delay in (0, 2):
         diffs, role_a, role_b = [], [], []
         for idx in range(n_pairs):
-            seed = 10000 + idx
+            seed = 544000 + idx
             fast_role = "A" if idx % 2 == 0 else "B"
             init_a, init_b = INIT_PAIRS[idx % len(INIT_PAIRS)]
-            ep_s = fp.run_pie_episode(pie_regime, "sync", ratio, delay, fast_role, init_a, init_b, seed)
-            ep_a = fp.run_pie_episode(pie_regime, "async", ratio, delay, fast_role, init_a, init_b, seed)
+            ep_s = fp.run_pie_episode(pie_regime, "sync", ratio, delay, fast_role, init_a, init_b, seed, belief_context="fixed")
+            ep_a = fp.run_pie_episode(pie_regime, "async", ratio, delay, fast_role, init_a, init_b, seed, belief_context="fixed")
             d = float(ep_a["mutual_coop_rate"]) - float(ep_s["mutual_coop_rate"])
+            pair_rows.append({
+                "pie_regime": pie_regime, "ratio": ratio, "delay": delay,
+                "pair_idx": idx, "seed": seed, "fast_role": fast_role,
+                "init_a": init_a, "init_b": init_b,
+                "mc_sync": float(ep_s["mutual_coop_rate"]),
+                "mc_async": float(ep_a["mutual_coop_rate"]), "delta": d,
+            })
             diffs.append(d)
             if fast_role == "A":
                 role_a.append(d)
@@ -181,6 +205,7 @@ def run_holdout(n_pairs: int = 500, pie_regime: str = "balanced_pie", ratio: int
         w.writeheader()
         for r in results:
             w.writerow({k: (f"{r[k]:.6f}" if isinstance(r[k], float) else r[k]) for k in fields})
+    archive_utils.write_pair_deltas(OUT_DIR, pair_rows)
     return results
 
 
@@ -200,8 +225,17 @@ def run_pie_episode_diag(
     policies: Sequence[sim.Policy] = sim.POLICIES,
     c_c: float = 0.5,
     c_d: float = 1.0,
-    plan_cost_sigma: float = 0.0,
+    plan_cost_sigma: float = 0.0,  # sigma_plan: planning-cost noise (not sigma_exec)
+    belief_context: str = "fixed",  # "fixed" (default) or "legacy"
+    likelihood: str = None,  # None -> canonical if fixed else legacy_clone;
+    # "legacy_clone" with fixed context reproduces runs/v4_queue3_4 exactly
+    # (that rerun predates likelihood canonicalization; see audit report).
 ) -> Dict[str, float]:
+    sim.belief_context_action([], 0, delay, belief_context)  # validate flag early
+    if likelihood is None:
+        likelihood = "canonical" if belief_context == "fixed" else "legacy_clone"
+    if likelihood not in ("canonical", "legacy_clone"):
+        raise ValueError(f"likelihood must be canonical|legacy_clone, got {likelihood!r}")
     n_pol = len(policies)
     act_rng_a = random.Random(seed * 1009 + 11)
     act_rng_b = random.Random(seed * 1009 + 23)
@@ -308,8 +342,15 @@ def run_pie_episode_diag(
     def bayesian_update_generic(post: List[float], obs_action: int, prev_ctx: Optional[int], tremble: float = 0.02) -> List[float]:
         out = [0.0] * n_pol
         for i, p in enumerate(policies):
-            pc = p.p_c if (prev_ctx is None or prev_ctx == sim.COOP) else p.p_d
-            pc_eff = (1.0 - tremble) * pc + tremble * (1.0 - pc)
+            if likelihood == "canonical":
+                # Canonical likelihood: None context -> p_init; tremble
+                # mixes toward 1/2, as in Policy.choose_action.
+                pc_eff = p.coop_prob(prev_ctx, tremble)
+            else:
+                # Legacy clone likelihood, kept verbatim for reproduction:
+                # None context treated as p_c; tremble flips the action.
+                pc = p.p_c if (prev_ctx is None or prev_ctx == sim.COOP) else p.p_d
+                pc_eff = (1.0 - tremble) * pc + tremble * (1.0 - pc)
             lk = pc_eff if obs_action == sim.COOP else (1.0 - pc_eff)
             out[i] = post[i] * lk
         s = sum(out)
@@ -330,12 +371,12 @@ def run_pie_episode_diag(
         post_b = sim.apply_hazard(post_b, 0.08)
         for msg in del_a:
             obs_b = hist_b[msg.send_round]
-            ctx_a = hist_a[msg.send_round - 1] if msg.send_round > 0 else None
+            ctx_a = sim.belief_context_action(hist_a, msg.send_round, delay, belief_context)
             post_a = bayesian_update_generic(post_a, obs_b, ctx_a, 0.02)
             last_obs_b_for_a = obs_b
         for msg in del_b:
             obs_a = hist_a[msg.send_round]
-            ctx_b = hist_b[msg.send_round - 1] if msg.send_round > 0 else None
+            ctx_b = sim.belief_context_action(hist_b, msg.send_round, delay, belief_context)
             post_b = bayesian_update_generic(post_b, obs_a, ctx_b, 0.02)
             last_obs_a_for_b = obs_a
 
@@ -434,10 +475,10 @@ def run_mechanism_diagnostic(n_pairs: int = 100) -> List[Dict[str, object]]:
                 ]
             }
             for idx in range(n_pairs):
-                seed = 20000 + idx
+                seed = 545000 + idx
                 fast_role = "A" if idx % 2 == 0 else "B"
                 init_a, init_b = INIT_PAIRS[idx % len(INIT_PAIRS)]
-                res = run_pie_episode_diag(1.6, mode, 20, delay, fast_role, init_a, init_b, seed)
+                res = run_pie_episode_diag(1.6, mode, 20, delay, fast_role, init_a, init_b, seed, belief_context="fixed")
                 for k in metrics:
                     metrics[k].append(res[k])
             row = {"delay": delay, "mode": mode, "n": n_pairs}
@@ -467,15 +508,22 @@ def build_grid_policies(levels: Sequence[float]) -> Tuple[sim.Policy, ...]:
 def run_grid_check(n_pairs: int = 80) -> List[Dict[str, object]]:
     grid49 = build_grid_policies([k / 6.0 for k in range(7)])
     rows = []
+    pair_rows = []
     for delay in (0, 2):
         diffs, role_a, role_b = [], [], []
         for idx in range(n_pairs):
-            seed = 30000 + idx
+            seed = 546000 + idx
             fast_role = "A" if idx % 2 == 0 else "B"
             init_a, init_b = INIT_PAIRS[idx % len(INIT_PAIRS)]
-            es = run_pie_episode_diag(1.6, "sync", 20, delay, fast_role, init_a, init_b, seed, policies=grid49)
-            ea = run_pie_episode_diag(1.6, "async", 20, delay, fast_role, init_a, init_b, seed, policies=grid49)
+            es = run_pie_episode_diag(1.6, "sync", 20, delay, fast_role, init_a, init_b, seed, policies=grid49, belief_context="fixed")
+            ea = run_pie_episode_diag(1.6, "async", 20, delay, fast_role, init_a, init_b, seed, policies=grid49, belief_context="fixed")
             d = ea["mutual_coop_rate"] - es["mutual_coop_rate"]
+            pair_rows.append({
+                "check": "grid_resolution_7x7", "delay": delay, "pair_idx": idx,
+                "seed": seed, "fast_role": fast_role, "init_a": init_a, "init_b": init_b,
+                "mc_sync": es["mutual_coop_rate"], "mc_async": ea["mutual_coop_rate"],
+                "delta": d,
+            })
             diffs.append(d)
             (role_a if fast_role == "A" else role_b).append(d)
         stat = summarize_diffs(diffs, role_a, role_b)
@@ -495,6 +543,7 @@ def run_grid_check(n_pairs: int = 80) -> List[Dict[str, object]]:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()
         w.writerows(rows)
+    archive_utils.write_pair_deltas(OUT_DIR, pair_rows, filename="pair_deltas_grid.csv")
     return rows
 
 
@@ -503,15 +552,23 @@ def run_grid_check(n_pairs: int = 80) -> List[Dict[str, object]]:
 # ---------------------------------------------------------------------------
 def run_jittered_planning_check(n_pairs: int = 80, sigma: float = 0.15) -> List[Dict[str, object]]:
     rows = []
+    pair_rows = []
     for delay in (0, 2):
         diffs, role_a, role_b = [], [], []
         for idx in range(n_pairs):
-            seed = 40000 + idx
+            seed = 547000 + idx
             fast_role = "A" if idx % 2 == 0 else "B"
             init_a, init_b = INIT_PAIRS[idx % len(INIT_PAIRS)]
-            es = run_pie_episode_diag(1.6, "sync", 20, delay, fast_role, init_a, init_b, seed, plan_cost_sigma=sigma)
-            ea = run_pie_episode_diag(1.6, "async", 20, delay, fast_role, init_a, init_b, seed, plan_cost_sigma=sigma)
+            es = run_pie_episode_diag(1.6, "sync", 20, delay, fast_role, init_a, init_b, seed, plan_cost_sigma=sigma, belief_context="fixed")
+            ea = run_pie_episode_diag(1.6, "async", 20, delay, fast_role, init_a, init_b, seed, plan_cost_sigma=sigma, belief_context="fixed")
             d = ea["mutual_coop_rate"] - es["mutual_coop_rate"]
+            pair_rows.append({
+                "check": "jittered_planning", "plan_cost_sigma": sigma, "delay": delay,
+                "pair_idx": idx, "seed": seed, "fast_role": fast_role,
+                "init_a": init_a, "init_b": init_b,
+                "mc_sync": es["mutual_coop_rate"], "mc_async": ea["mutual_coop_rate"],
+                "delta": d,
+            })
             diffs.append(d)
             (role_a if fast_role == "A" else role_b).append(d)
         stat = summarize_diffs(diffs, role_a, role_b)
@@ -531,6 +588,7 @@ def run_jittered_planning_check(n_pairs: int = 80, sigma: float = 0.15) -> List[
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()
         w.writerows(rows)
+    archive_utils.write_pair_deltas(OUT_DIR, pair_rows, filename="pair_deltas_jittered.csv")
     return rows
 
 
@@ -572,7 +630,34 @@ def main() -> None:
         "grid_resolution_check": grid_rows,
         "jittered_planning_check": jit_rows,
     }
+    # summary.json is part of the archived output (it was missing from
+    # the v3 archive although this code always wrote it -- audit slice 1).
     (OUT_DIR / "summary.json").write_text(json.dumps(summary, indent=2))
+    archive_utils.write_config(
+        OUT_DIR,
+        script="solidification_suite.py",
+        params={
+            "holdout": {"pie_regime": "balanced_pie", "ratio": 20, "delays": [0, 2], "n_pairs": 500},
+            "mechanism_diagnostic": {"pie": 1.6, "ratio": 20, "delays": [0, 2], "n_pairs": 100},
+            "grid_resolution_check": {"grid": "7x7", "delays": [0, 2], "n_pairs": 80},
+            "jittered_planning_check": {"plan_cost_sigma": 0.15, "delays": [0, 2], "n_pairs": 80},
+            "bootstrap_seed": 2026,
+        },
+        seed_ranges={
+            "holdout": [544000, 544499],
+            "mechanism_diagnostic": [545000, 545099],
+            "grid_resolution_check": [546000, 546079],
+            "jittered_planning_check": [547000, 547079],
+        },
+        inputs=["runs/classical_dark_forest/ablations.csv"],
+        outputs=[
+            "classical_wilson_cis.csv", "holdout_balanced_pie.csv",
+            "mechanism_diagnostic.csv", "grid_resolution_check.csv",
+            "jittered_planning_check.csv", "pair_deltas.csv",
+            "pair_deltas_grid.csv", "pair_deltas_jittered.csv",
+            "summary.json", "config.json",
+        ],
+    )
     print(f"DONE in {elapsed:.1f}s -> {OUT_DIR}")
 
 

@@ -1,0 +1,5 @@
+check,belief_context,delay,n_pairs,mean_delta,boot_lo,boot_hi,p_raw,mc_sync,mc_async,p_holm_m2
+holdout,fixed,0,500,0.023892,0.017108,0.030667,0.0,0.904392,0.928283,0.0
+holdout,fixed,2,500,0.034175,0.028783,0.03995,0.0,0.896467,0.930642,0.0
+holdout,legacy,0,500,0.023892,0.017108,0.030667,0.0,0.904392,0.928283,
+holdout,legacy,2,500,-0.072,-0.103925,-0.041417,7e-06,0.579933,0.507933,

@@ -1,0 +1,45 @@
+{
+  "archive_format_version": 1,
+  "script": "run_v4_t5.py (robustness_pipeline.py)",
+  "version": "3.0",
+  "timestamp_utc": "2026-12-23T14:54:36+00:00",
+  "python_version": "3.12.3",
+  "params": {
+    "belief_contexts": [
+      "fixed",
+      "legacy"
+    ],
+    "job1": "fresh episodes R{1.4,1.6} x d{0,2,8}, 200 pairs/cell",
+    "job2_distinct_configs": 11,
+    "job2_note": "legacy 15 rows duplicated the base config 5x; sign-flip count is over 11 distinct configs",
+    "job3_sigma_exec": 0.15,
+    "job3_note": "execution-cost jitter; NOT sigma_plan. 7 R values = 3 distinct payoff regimes",
+    "holm_families": {
+      "job1_m6": "R x d",
+      "sensitivity_m22": "11 cfg x d",
+      "smooth_m6": "3 regimes x d"
+    }
+  },
+  "seed_ranges": {
+    "job1": [
+      541000,
+      541024
+    ],
+    "job2": [
+      542000,
+      542007
+    ],
+    "job3": [
+      543000,
+      543009
+    ]
+  },
+  "outputs": [
+    "stat_audit.csv",
+    "sensitivity_sweep.csv",
+    "smooth_cost_check.csv",
+    "pair_deltas.csv",
+    "summary.json",
+    "config.json"
+  ]
+}

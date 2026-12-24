@@ -1,0 +1,5 @@
+check,belief_context,delay,n_pairs,mean_delta,boot_lo,boot_hi,p_raw,mc_sync,mc_async,sigma_plan,p_holm_m4
+jitter_plan,fixed,0,80,0.029896,0.015208,0.046042,0.000231,0.899167,0.929063,0.15,0.000693
+jitter_plan,fixed,2,80,0.023073,0.013177,0.034063,3e-05,0.905,0.928073,0.15,0.00012
+jitter_plan,legacy,0,80,0.025885,0.013802,0.039167,7e-05,0.912604,0.93849,0.15,
+jitter_plan,legacy,2,80,-0.037396,-0.09026,0.014063,0.153921,0.753958,0.716562,0.15,

@@ -1,0 +1,49 @@
+{
+  "archive_format_version": 1,
+  "script": "run_v4_t5.py (queue5_1_multiagent_ring.py)",
+  "version": "3.0",
+  "timestamp_utc": "2026-12-23T14:22:29+00:00",
+  "python_version": "3.12.3",
+  "params": {
+    "belief_contexts": [
+      "fixed",
+      "legacy"
+    ],
+    "topologies": [
+      "triangle_3",
+      "ring_5",
+      "complete_5"
+    ],
+    "arms": [
+      "all_sync",
+      "one_fast",
+      "one_fast_burst"
+    ],
+    "delays": [
+      0,
+      1,
+      2
+    ],
+    "ratio": 20,
+    "n_seeds_per_cell": 120,
+    "cascade_criterion": "indirect delta(one_fast-all_sync) < -0.05 and bootstrap 95% CI excludes 0, d in {1,2}, with d=0 indirect delta >= 0 (Q5 plan)",
+    "holm_families": {
+      "primary_m6": "one_fast indirect d1/d2 x 3 topo",
+      "secondary_m18": "network delta 3 topo x 3 d x 2 arms"
+    }
+  },
+  "seed_ranges": {
+    "queue5": [
+      540000,
+      540119
+    ]
+  },
+  "outputs": [
+    "episodes.csv",
+    "multiagent_cascade_results.csv",
+    "aggregate_deltas.csv",
+    "pair_deltas.csv",
+    "summary.json",
+    "config.json"
+  ]
+}
