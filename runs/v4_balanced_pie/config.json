@@ -1,0 +1,77 @@
+{
+  "archive_format_version": 1,
+  "script": "balanced_pie_phase_sweep.py",
+  "version": "3.0",
+  "timestamp_utc": "2026-12-23T15:17:28+00:00",
+  "python_version": "3.12.3",
+  "params": {
+    "belief_context": "fixed",
+    "pie_grid_reported": [
+      1.4,
+      1.5,
+      1.6,
+      1.7,
+      1.8
+    ],
+    "distinct_R": [
+      1.4,
+      1.6
+    ],
+    "representative": {
+      "1.4": 1.4,
+      "1.5": 1.6,
+      "1.6": 1.6,
+      "1.7": 1.6,
+      "1.8": 1.6
+    },
+    "delays": [
+      0,
+      2,
+      8
+    ],
+    "ratio": 20,
+    "horizon": 240,
+    "init_pairs": [
+      [
+        "TFT",
+        "TFT"
+      ],
+      [
+        "ALL_C",
+        "TFT"
+      ],
+      [
+        "GENEROUS",
+        "TFT"
+      ],
+      [
+        "CAUTIOUS",
+        "CAUTIOUS"
+      ]
+    ],
+    "n_seed_clusters": 64,
+    "n_pairs_per_distinct_cell": 512,
+    "holm_family_declared": "m=7: 6 distinct-condition cell deltas (R=1.4 and R=1.6 representing [1.5,2.0), d in {0,2,8}) + interaction Delta(d=2)-Delta(d=0) at R=1.6 rho=20; two-sided seed-cluster sign-flip p; duplicate R rows are not additional tests",
+    "bootstrap": "seed-clustered percentile B=4000",
+    "p_value": "seed-cluster sign-flip, Monte Carlo B=5000",
+    "inference_rng_seeds": "507000+cell_index (+250 defect, +500 payoff); interaction 507999"
+  },
+  "seed_ranges": {
+    "cells": [
+      503000,
+      503063
+    ],
+    "reveal": [
+      504000,
+      504004
+    ]
+  },
+  "outputs": [
+    "contrasts.csv",
+    "episodes.csv",
+    "pair_deltas.csv",
+    "report.md",
+    "summary.json",
+    "config.json"
+  ]
+}
