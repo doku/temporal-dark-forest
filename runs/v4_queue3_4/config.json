@@ -1,0 +1,44 @@
+{
+  "archive_format_version": 1,
+  "script": "queue3_4_noisy_planning_sweep.py",
+  "version": "3.0",
+  "timestamp_utc": "2026-12-23T15:00:17+00:00",
+  "python_version": "3.12.3",
+  "params": {
+    "belief_context": "fixed",
+    "sigma_plan_values": [
+      0.0,
+      0.02,
+      0.05,
+      0.1,
+      0.15,
+      0.25
+    ],
+    "delays": [
+      0,
+      1,
+      2
+    ],
+    "n_pairs_per_cell": 120,
+    "ratio": 20,
+    "pie_R": 1.6,
+    "sigma_plan_definition": "SD of Gaussian noise in perceived planning costs (plan_cost_sigma); actual costs unchanged",
+    "sigma_exec_note": "distinct quantity: robustness_pipeline cost_jitter (noise in actual executed costs), robustness track owns it; do not merge conclusions",
+    "holm_family": "all 18 sigma_plan x delay cells",
+    "workers": 4,
+    "ci": "percentile bootstrap B=10000 (iid pairs; disjoint seeds per cell)",
+    "note": "diag simulator: perceived-cost payoff table is a step function of costs, so sigma_plan acts via threshold crossings (audit 03)"
+  },
+  "seed_ranges": {
+    "cells_disjoint": [
+      516880,
+      519039
+    ]
+  },
+  "outputs": [
+    "noisy_planning_results.csv",
+    "pair_deltas.csv",
+    "summary.json",
+    "config.json"
+  ]
+}
