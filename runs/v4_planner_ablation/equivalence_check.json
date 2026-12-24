@@ -1,0 +1,29 @@
+{
+  "eval_level": {
+    "n_comparisons": 9000,
+    "max_abs_diff": 0.0,
+    "scope": "delay-aware: all realizable tails x opp_last x 25 candidates (1 posterior) + posterior subset; zero-delay: all last-action pairs x 25 x 4 posteriors"
+  },
+  "episode_level": {
+    "n_episodes_each": 27,
+    "exact_dict_equality": true,
+    "scope": "d{0,1,2} x mode{sync,async} x belief{fixed,legacy} x planner{aware,zero} + 3 extra delay-aware async cases"
+  },
+  "d0_delayaware_vs_zerodelay_max_mc_diff": 0.0,
+  "table": {
+    "d=0": {
+      "tails": 3,
+      "entries": 5625
+    },
+    "d=1": {
+      "tails": 15,
+      "entries": 28125
+    },
+    "d=2": {
+      "tails": 63,
+      "entries": 118125
+    }
+  },
+  "table_build_seconds": 4.33936882019043,
+  "verify_seconds": 11.271856784820557
+}

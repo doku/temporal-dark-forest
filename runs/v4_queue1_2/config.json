@@ -1,0 +1,96 @@
+{
+  "archive_format_version": 1,
+  "script": "queue1_2_matched_coverage.py",
+  "version": "3.0",
+  "timestamp_utc": "2026-12-23T15:06:07+00:00",
+  "python_version": "3.12.3",
+  "params": {
+    "belief_context": "fixed",
+    "pie_R": 1.6,
+    "screen_configs": [
+      [
+        5,
+        20
+      ],
+      [
+        7,
+        20
+      ],
+      [
+        9,
+        20
+      ],
+      [
+        7,
+        39
+      ],
+      [
+        9,
+        65
+      ]
+    ],
+    "holdout_configs": [
+      [
+        5,
+        20
+      ],
+      [
+        7,
+        39
+      ],
+      [
+        9,
+        65
+      ]
+    ],
+    "delays": [
+      0,
+      2
+    ],
+    "screen_n_pairs": 200,
+    "holdout_n_pairs": 500,
+    "init_pairs": [
+      [
+        "ALL_C",
+        "ALL_C"
+      ],
+      [
+        "ALL_D",
+        "ALL_D"
+      ],
+      [
+        "TFT",
+        "TFT"
+      ],
+      [
+        "GENEROUS",
+        "GENEROUS"
+      ],
+      [
+        "CAUTIOUS",
+        "CAUTIOUS"
+      ]
+    ],
+    "holm_family_declared": "m=17: all 16 cell deltas (10 screen + 6 holdout) + interaction Delta(d=2)-Delta(d=0) at holdout 5x5 rho=20; two-sided seed-cluster sign-flip p",
+    "bootstrap": "seed-clustered percentile B=4000",
+    "p_value": "seed-cluster sign-flip, Monte Carlo B=5000",
+    "sync_cached_across_rho": true,
+    "inference_rng_seeds": "506000+cell_index; interaction 506999"
+  },
+  "seed_ranges": {
+    "screen": [
+      501000,
+      501199
+    ],
+    "holdout": [
+      502000,
+      502499
+    ]
+  },
+  "outputs": [
+    "matched_coverage_results.csv",
+    "pair_deltas.csv",
+    "summary.json",
+    "config.json"
+  ]
+}

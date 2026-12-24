@@ -1,0 +1,73 @@
+{
+  "archive_format_version": 1,
+  "script": "queue1_3_delay_speed_heatmap.py",
+  "version": "3.0",
+  "timestamp_utc": "2026-12-23T14:39:55+00:00",
+  "python_version": "3.12.3",
+  "params": {
+    "belief_context": "fixed",
+    "delays": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      12
+    ],
+    "ratios": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      20,
+      25
+    ],
+    "n_pairs": 500,
+    "pie_R": 1.6,
+    "grid": "5x5 sim.POLICIES",
+    "init_pairs": [
+      [
+        "ALL_C",
+        "ALL_C"
+      ],
+      [
+        "ALL_D",
+        "ALL_D"
+      ],
+      [
+        "TFT",
+        "TFT"
+      ],
+      [
+        "GENEROUS",
+        "GENEROUS"
+      ],
+      [
+        "CAUTIOUS",
+        "CAUTIOUS"
+      ]
+    ],
+    "holm_family_declared": "m=49: 48 cell deltas (8 delays x rho in {2,4,8,16,20,25}; rho=1 structurally delta=0, reported untested) + interaction Delta(d=2)-Delta(d=0) at rho=20; two-sided seed-cluster sign-flip p",
+    "bootstrap": "seed-clustered percentile B=4000",
+    "p_value": "seed-cluster sign-flip, Monte Carlo B=5000",
+    "sync_cached_across_rho": true,
+    "inference_rng_seeds": "505000+cell_index; interaction 505999"
+  },
+  "seed_ranges": {
+    "cells": [
+      500000,
+      500499
+    ]
+  },
+  "outputs": [
+    "heatmap_results.csv",
+    "pair_deltas.csv",
+    "summary.json",
+    "fig_d_by_rho_heatmap.pdf",
+    "fig_d_by_rho_heatmap.png",
+    "config.json"
+  ]
+}

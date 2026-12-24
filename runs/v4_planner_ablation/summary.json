@@ -1,0 +1,1250 @@
+{
+  "config": {
+    "game": "balanced_pie Stag Hunt (fixed_pie_stag_hunt.run_pie_episode)",
+    "pie_R": 1.6,
+    "action_costs": {
+      "C": 0.5,
+      "D": 1.0
+    },
+    "base_payoffs": {
+      "CC": [
+        4,
+        4
+      ],
+      "CD": [
+        0,
+        3
+      ],
+      "DC": [
+        3,
+        0
+      ],
+      "DD": [
+        2,
+        2
+      ]
+    },
+    "rho": 20,
+    "budgets": "sync: 1 candidate eval/agent/round; async: fast agent 20, slow agent 1 (scheduled_budget, capped at policy-space size)",
+    "policy_grid": "5x5, (p_C, p_D) in {0,0.25,0.5,0.75,1}^2, 25 policies",
+    "p_init": 0.5,
+    "prior": "uniform over 25 policies",
+    "hazard_h": 0.08,
+    "tremble_epsilon": 0.02,
+    "switching_cost_c_switch": 0.35,
+    "horizon_T": 240,
+    "planner_lookahead": 12,
+    "planner_discount": 0.95,
+    "delivery": "action at round t delivered at start of round t+1+d",
+    "belief_context": "fixed: likelihood context hist_self[send_round-1-d]",
+    "planner_canonical": "delayaware: lagged-reaction rollout (sim.delayed_markov_expected_payoff)",
+    "planner_ablation": "zerodelay: original zero-delay Markov rollout",
+    "populations": {
+      "cooperative": [
+        [
+          "TFT",
+          "TFT"
+        ],
+        [
+          "ALL_C",
+          "TFT"
+        ],
+        [
+          "GENEROUS",
+          "TFT"
+        ],
+        [
+          "CAUTIOUS",
+          "CAUTIOUS"
+        ]
+      ],
+      "symmetric": [
+        [
+          "ALL_C",
+          "ALL_C"
+        ],
+        [
+          "ALL_D",
+          "ALL_D"
+        ],
+        [
+          "TFT",
+          "TFT"
+        ],
+        [
+          "GENEROUS",
+          "GENEROUS"
+        ],
+        [
+          "CAUTIOUS",
+          "CAUTIOUS"
+        ]
+      ]
+    },
+    "pairing": "pair i: seed=550000+i, init=inits[i%len], fast role alternates in blocks of len(inits); same i in every cell; async and sync share seed/init/role",
+    "n_pairs_per_cell": 500,
+    "seed_range": [
+      550000,
+      550499
+    ]
+  },
+  "canonical_headline": {
+    "population": "cooperative",
+    "belief_context": "fixed",
+    "planner": "delayaware"
+  },
+  "declared_holm_family_m": 3,
+  "equivalence_check": {
+    "eval_level": {
+      "n_comparisons": 9000,
+      "max_abs_diff": 0.0,
+      "scope": "delay-aware: all realizable tails x opp_last x 25 candidates (1 posterior) + posterior subset; zero-delay: all last-action pairs x 25 x 4 posteriors"
+    },
+    "episode_level": {
+      "n_episodes_each": 27,
+      "exact_dict_equality": true,
+      "scope": "d{0,1,2} x mode{sync,async} x belief{fixed,legacy} x planner{aware,zero} + 3 extra delay-aware async cases"
+    },
+    "d0_delayaware_vs_zerodelay_max_mc_diff": 0.0,
+    "table": {
+      "d=0": {
+        "tails": 3,
+        "entries": 5625
+      },
+      "d=1": {
+        "tails": 15,
+        "entries": 28125
+      },
+      "d=2": {
+        "tails": 63,
+        "entries": 118125
+      }
+    },
+    "table_build_seconds": 20.878597497940063,
+    "verify_seconds": 199.90140748023987
+  },
+  "elapsed_seconds": {
+    "table_build": 20.878597497940063,
+    "run": 1226.502116203308,
+    "total": 1869.7965252399445
+  },
+  "cells": {
+    "cooperative|d=0|fixed|delayaware": {
+      "n_pairs": 500,
+      "n_seeds": 500,
+      "mean_diff": 0.024650000000000002,
+      "median_diff": 0.008333333333333304,
+      "sd_diff": 0.0776978210943242,
+      "mean_mc_async": 0.9359833333333334,
+      "mean_mc_sync": 0.9113333333333333,
+      "normal_iid": {
+        "estimate": 0.024650000000000002,
+        "lo": 0.017839610845713828,
+        "hi": 0.03146038915428617,
+        "method": "normal (iid)",
+        "n": 500,
+        "n_clusters": null,
+        "alpha": 0.05,
+        "se": 0.00347475219341052
+      },
+      "bootstrap_clustered_by_seed": {
+        "estimate": 0.024650000000000002,
+        "lo": 0.017900000000000003,
+        "hi": 0.031491874999999996,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.003479982786646345
+      },
+      "wilcoxon": {
+        "statistic": 68779.0,
+        "p": 1.1020577576227178e-18,
+        "n_nonzero": 429,
+        "method": "normal approx. (tie + continuity corrected)"
+      },
+      "sign_flip_clustered": {
+        "p": 4.999750012499375e-05,
+        "method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=20261223)"
+      }
+    },
+    "cooperative|d=1|fixed|zerodelay": {
+      "n_pairs": 500,
+      "n_seeds": 500,
+      "mean_diff": 0.022775,
+      "median_diff": 0.012499999999999956,
+      "sd_diff": 0.06239342449735935,
+      "mean_mc_async": 0.9363916666666666,
+      "mean_mc_sync": 0.9136166666666666,
+      "normal_iid": {
+        "estimate": 0.022775,
+        "lo": 0.017306075704430147,
+        "hi": 0.028243924295569853,
+        "method": "normal (iid)",
+        "n": 500,
+        "n_clusters": null,
+        "alpha": 0.05,
+        "se": 0.002790318770501923
+      },
+      "bootstrap_clustered_by_seed": {
+        "estimate": 0.022775,
+        "lo": 0.01751666666666667,
+        "hi": 0.02830895833333332,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.0027636263338109463
+      },
+      "wilcoxon": {
+        "statistic": 77858.5,
+        "p": 1.3581127914986136e-27,
+        "n_nonzero": 441,
+        "method": "normal approx. (tie + continuity corrected)"
+      },
+      "sign_flip_clustered": {
+        "p": 4.999750012499375e-05,
+        "method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=20261223)"
+      }
+    },
+    "cooperative|d=0|fixed|zerodelay": {
+      "n_pairs": 500,
+      "n_seeds": 500,
+      "mean_diff": 0.024650000000000002,
+      "median_diff": 0.008333333333333304,
+      "sd_diff": 0.0776978210943242,
+      "mean_mc_async": 0.9359833333333334,
+      "mean_mc_sync": 0.9113333333333333,
+      "normal_iid": {
+        "estimate": 0.024650000000000002,
+        "lo": 0.017839610845713828,
+        "hi": 0.03146038915428617,
+        "method": "normal (iid)",
+        "n": 500,
+        "n_clusters": null,
+        "alpha": 0.05,
+        "se": 0.00347475219341052
+      },
+      "bootstrap_clustered_by_seed": {
+        "estimate": 0.024650000000000002,
+        "lo": 0.017900000000000003,
+        "hi": 0.031491874999999996,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.003479982786646345
+      },
+      "wilcoxon": {
+        "statistic": 68779.0,
+        "p": 1.1020577576227178e-18,
+        "n_nonzero": 429,
+        "method": "normal approx. (tie + continuity corrected)"
+      },
+      "sign_flip_clustered": {
+        "p": 4.999750012499375e-05,
+        "method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=20261223)"
+      }
+    },
+    "cooperative|d=2|fixed|zerodelay": {
+      "n_pairs": 500,
+      "n_seeds": 500,
+      "mean_diff": 0.03206666666666667,
+      "median_diff": 0.012500000000000067,
+      "sd_diff": 0.06788553439761515,
+      "mean_mc_async": 0.9316583333333333,
+      "mean_mc_sync": 0.8995916666666667,
+      "normal_iid": {
+        "estimate": 0.03206666666666667,
+        "lo": 0.026116346558807013,
+        "hi": 0.03801698677452632,
+        "method": "normal (iid)",
+        "n": 500,
+        "n_clusters": null,
+        "alpha": 0.05,
+        "se": 0.003035933392039354
+      },
+      "bootstrap_clustered_by_seed": {
+        "estimate": 0.03206666666666667,
+        "lo": 0.026158333333333336,
+        "hi": 0.03804166666666667,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.0030370053822236726
+      },
+      "wilcoxon": {
+        "statistic": 87340.5,
+        "p": 4.932539040975755e-38,
+        "n_nonzero": 453,
+        "method": "normal approx. (tie + continuity corrected)"
+      },
+      "sign_flip_clustered": {
+        "p": 4.999750012499375e-05,
+        "method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=20261223)"
+      }
+    },
+    "cooperative|d=2|fixed|delayaware": {
+      "n_pairs": 500,
+      "n_seeds": 500,
+      "mean_diff": 0.02135,
+      "median_diff": 0.008333333333333304,
+      "sd_diff": 0.05241413385050871,
+      "mean_mc_async": 0.9290083333333333,
+      "mean_mc_sync": 0.9076583333333333,
+      "normal_iid": {
+        "estimate": 0.02135,
+        "lo": 0.016755783023523114,
+        "hi": 0.025944216976476888,
+        "method": "normal (iid)",
+        "n": 500,
+        "n_clusters": null,
+        "alpha": 0.05,
+        "se": 0.0023440313254302052
+      },
+      "bootstrap_clustered_by_seed": {
+        "estimate": 0.02135,
+        "lo": 0.016908125,
+        "hi": 0.026050416666666663,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.0023469757977730914
+      },
+      "wilcoxon": {
+        "statistic": 76250.0,
+        "p": 1.0157289344338419e-28,
+        "n_nonzero": 434,
+        "method": "normal approx. (tie + continuity corrected)"
+      },
+      "sign_flip_clustered": {
+        "p": 4.999750012499375e-05,
+        "method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=20261223)"
+      }
+    },
+    "cooperative|d=1|fixed|delayaware": {
+      "n_pairs": 500,
+      "n_seeds": 500,
+      "mean_diff": 0.02134166666666667,
+      "median_diff": 0.008333333333333304,
+      "sd_diff": 0.058220366687220276,
+      "mean_mc_async": 0.9366416666666667,
+      "mean_mc_sync": 0.9153,
+      "normal_iid": {
+        "estimate": 0.02134166666666667,
+        "lo": 0.01623852029446842,
+        "hi": 0.026444813038864916,
+        "method": "normal (iid)",
+        "n": 500,
+        "n_clusters": null,
+        "alpha": 0.05,
+        "se": 0.0026036939517517753
+      },
+      "bootstrap_clustered_by_seed": {
+        "estimate": 0.02134166666666667,
+        "lo": 0.016408333333333334,
+        "hi": 0.026484166666666656,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.0025816137569567477
+      },
+      "wilcoxon": {
+        "statistic": 74170.0,
+        "p": 6.474958767848167e-23,
+        "n_nonzero": 438,
+        "method": "normal approx. (tie + continuity corrected)"
+      },
+      "sign_flip_clustered": {
+        "p": 4.999750012499375e-05,
+        "method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=20261223)"
+      }
+    },
+    "cooperative|d=2|legacy|delayaware": {
+      "n_pairs": 500,
+      "n_seeds": 500,
+      "mean_diff": -0.14364166666666667,
+      "median_diff": -0.09583333333333333,
+      "sd_diff": 0.3812639580801026,
+      "mean_mc_async": 0.391,
+      "mean_mc_sync": 0.5346416666666667,
+      "normal_iid": {
+        "estimate": -0.14364166666666667,
+        "lo": -0.17706031198333214,
+        "hi": -0.1102230213500012,
+        "method": "normal (iid)",
+        "n": 500,
+        "n_clusters": null,
+        "alpha": 0.05,
+        "se": 0.01705064255275479
+      },
+      "bootstrap_clustered_by_seed": {
+        "estimate": -0.14364166666666667,
+        "lo": -0.17755083333333335,
+        "hi": -0.110308125,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.017315744303671218
+      },
+      "wilcoxon": {
+        "statistic": 34413.0,
+        "p": 3.85891053994101e-17,
+        "n_nonzero": 494,
+        "method": "normal approx. (tie + continuity corrected)"
+      },
+      "sign_flip_clustered": {
+        "p": 4.999750012499375e-05,
+        "method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=20261223)"
+      }
+    },
+    "cooperative|d=2|legacy|zerodelay": {
+      "n_pairs": 500,
+      "n_seeds": 500,
+      "mean_diff": -0.07883333333333332,
+      "median_diff": -0.050000000000000024,
+      "sd_diff": 0.3438837794578498,
+      "mean_mc_async": 0.4980583333333333,
+      "mean_mc_sync": 0.5768916666666667,
+      "normal_iid": {
+        "estimate": -0.07883333333333332,
+        "lo": -0.10897552173668046,
+        "hi": -0.04869114492998619,
+        "method": "normal (iid)",
+        "n": 500,
+        "n_clusters": null,
+        "alpha": 0.05,
+        "se": 0.01537895014454596
+      },
+      "bootstrap_clustered_by_seed": {
+        "estimate": -0.07883333333333332,
+        "lo": -0.10872541666666667,
+        "hi": -0.048549791666666675,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.015304358577002368
+      },
+      "wilcoxon": {
+        "statistic": 45249.0,
+        "p": 2.0961727553488816e-07,
+        "n_nonzero": 497,
+        "method": "normal approx. (tie + continuity corrected)"
+      },
+      "sign_flip_clustered": {
+        "p": 4.999750012499375e-05,
+        "method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=20261223)"
+      }
+    },
+    "symmetric|d=0|fixed|zerodelay": {
+      "n_pairs": 500,
+      "n_seeds": 500,
+      "mean_diff": 0.029533333333333335,
+      "median_diff": 0.008333333333333304,
+      "sd_diff": 0.07738051318630088,
+      "mean_mc_async": 0.93015,
+      "mean_mc_sync": 0.9006166666666666,
+      "normal_iid": {
+        "estimate": 0.029533333333333335,
+        "lo": 0.022750756932415725,
+        "hi": 0.036315909734250945,
+        "method": "normal (iid)",
+        "n": 500,
+        "n_clusters": null,
+        "alpha": 0.05,
+        "se": 0.003460561752367752
+      },
+      "bootstrap_clustered_by_seed": {
+        "estimate": 0.029533333333333335,
+        "lo": 0.022883124999999997,
+        "hi": 0.03635833333333333,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.003423417668621905
+      },
+      "wilcoxon": {
+        "statistic": 72735.0,
+        "p": 3.004792964683039e-19,
+        "n_nonzero": 441,
+        "method": "normal approx. (tie + continuity corrected)"
+      },
+      "sign_flip_clustered": {
+        "p": 4.999750012499375e-05,
+        "method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=20261223)"
+      }
+    },
+    "symmetric|d=0|fixed|delayaware": {
+      "n_pairs": 500,
+      "n_seeds": 500,
+      "mean_diff": 0.029533333333333335,
+      "median_diff": 0.008333333333333304,
+      "sd_diff": 0.07738051318630088,
+      "mean_mc_async": 0.93015,
+      "mean_mc_sync": 0.9006166666666666,
+      "normal_iid": {
+        "estimate": 0.029533333333333335,
+        "lo": 0.022750756932415725,
+        "hi": 0.036315909734250945,
+        "method": "normal (iid)",
+        "n": 500,
+        "n_clusters": null,
+        "alpha": 0.05,
+        "se": 0.003460561752367752
+      },
+      "bootstrap_clustered_by_seed": {
+        "estimate": 0.029533333333333335,
+        "lo": 0.022883124999999997,
+        "hi": 0.03635833333333333,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.003423417668621905
+      },
+      "wilcoxon": {
+        "statistic": 72735.0,
+        "p": 3.004792964683039e-19,
+        "n_nonzero": 441,
+        "method": "normal approx. (tie + continuity corrected)"
+      },
+      "sign_flip_clustered": {
+        "p": 4.999750012499375e-05,
+        "method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=20261223)"
+      }
+    },
+    "symmetric|d=1|fixed|zerodelay": {
+      "n_pairs": 500,
+      "n_seeds": 500,
+      "mean_diff": 0.027950000000000003,
+      "median_diff": 0.012499999999999956,
+      "sd_diff": 0.06820039980463068,
+      "mean_mc_async": 0.9328416666666667,
+      "mean_mc_sync": 0.9048916666666666,
+      "normal_iid": {
+        "estimate": 0.027950000000000003,
+        "lo": 0.021972081229490657,
+        "hi": 0.03392791877050935,
+        "method": "normal (iid)",
+        "n": 500,
+        "n_clusters": null,
+        "alpha": 0.05,
+        "se": 0.0030500146011163513
+      },
+      "bootstrap_clustered_by_seed": {
+        "estimate": 0.027950000000000003,
+        "lo": 0.02209145833333333,
+        "hi": 0.034141874999999995,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.0030794977809537882
+      },
+      "wilcoxon": {
+        "statistic": 79110.0,
+        "p": 2.0046856210179713e-26,
+        "n_nonzero": 447,
+        "method": "normal approx. (tie + continuity corrected)"
+      },
+      "sign_flip_clustered": {
+        "p": 4.999750012499375e-05,
+        "method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=20261223)"
+      }
+    },
+    "symmetric|d=2|fixed|zerodelay": {
+      "n_pairs": 500,
+      "n_seeds": 500,
+      "mean_diff": 0.03796666666666667,
+      "median_diff": 0.014583333333333337,
+      "sd_diff": 0.07100325604634487,
+      "mean_mc_async": 0.9319500000000001,
+      "mean_mc_sync": 0.8939833333333334,
+      "normal_iid": {
+        "estimate": 0.03796666666666667,
+        "lo": 0.0317430712287715,
+        "hi": 0.04419026210456184,
+        "method": "normal (iid)",
+        "n": 500,
+        "n_clusters": null,
+        "alpha": 0.05,
+        "se": 0.003175362142869002
+      },
+      "bootstrap_clustered_by_seed": {
+        "estimate": 0.03796666666666667,
+        "lo": 0.03175833333333334,
+        "hi": 0.044241875,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.003168730130000818
+      },
+      "wilcoxon": {
+        "statistic": 88444.5,
+        "p": 2.6980075343966444e-40,
+        "n_nonzero": 453,
+        "method": "normal approx. (tie + continuity corrected)"
+      },
+      "sign_flip_clustered": {
+        "p": 4.999750012499375e-05,
+        "method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=20261223)"
+      }
+    },
+    "symmetric|d=1|fixed|delayaware": {
+      "n_pairs": 500,
+      "n_seeds": 500,
+      "mean_diff": 0.022316666666666665,
+      "median_diff": 0.008333333333333415,
+      "sd_diff": 0.07474922633794069,
+      "mean_mc_async": 0.929375,
+      "mean_mc_sync": 0.9070583333333333,
+      "normal_iid": {
+        "estimate": 0.022316666666666665,
+        "lo": 0.015764728489080098,
+        "hi": 0.028868604844253232,
+        "method": "normal (iid)",
+        "n": 500,
+        "n_clusters": null,
+        "alpha": 0.05,
+        "se": 0.003342887027143061
+      },
+      "bootstrap_clustered_by_seed": {
+        "estimate": 0.022316666666666665,
+        "lo": 0.015899791666666663,
+        "hi": 0.028833541666666664,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.003284969659636651
+      },
+      "wilcoxon": {
+        "statistic": 74768.5,
+        "p": 6.9890974909601505e-22,
+        "n_nonzero": 442,
+        "method": "normal approx. (tie + continuity corrected)"
+      },
+      "sign_flip_clustered": {
+        "p": 4.999750012499375e-05,
+        "method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=20261223)"
+      }
+    },
+    "symmetric|d=2|legacy|delayaware": {
+      "n_pairs": 500,
+      "n_seeds": 500,
+      "mean_diff": -0.131775,
+      "median_diff": -0.07708333333333334,
+      "sd_diff": 0.3879149478654358,
+      "mean_mc_async": 0.4025,
+      "mean_mc_sync": 0.5342749999999999,
+      "normal_iid": {
+        "estimate": -0.131775,
+        "lo": -0.1657766195630644,
+        "hi": -0.09777338043693562,
+        "method": "normal (iid)",
+        "n": 500,
+        "n_clusters": null,
+        "alpha": 0.05,
+        "se": 0.017348083858308026
+      },
+      "bootstrap_clustered_by_seed": {
+        "estimate": -0.131775,
+        "lo": -0.165491875,
+        "hi": -0.09767458333333334,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.01719148519998232
+      },
+      "wilcoxon": {
+        "statistic": 37042.0,
+        "p": 2.110844028314628e-14,
+        "n_nonzero": 495,
+        "method": "normal approx. (tie + continuity corrected)"
+      },
+      "sign_flip_clustered": {
+        "p": 4.999750012499375e-05,
+        "method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=20261223)"
+      }
+    },
+    "symmetric|d=2|fixed|delayaware": {
+      "n_pairs": 500,
+      "n_seeds": 500,
+      "mean_diff": 0.029083333333333336,
+      "median_diff": 0.008333333333333415,
+      "sd_diff": 0.07066879392381811,
+      "mean_mc_async": 0.9240333333333333,
+      "mean_mc_sync": 0.89495,
+      "normal_iid": {
+        "estimate": 0.029083333333333336,
+        "lo": 0.022889054254374545,
+        "hi": 0.03527761241229213,
+        "method": "normal (iid)",
+        "n": 500,
+        "n_clusters": null,
+        "alpha": 0.05,
+        "se": 0.003160404542031628
+      },
+      "bootstrap_clustered_by_seed": {
+        "estimate": 0.029083333333333336,
+        "lo": 0.023124791666666665,
+        "hi": 0.035333333333333335,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.0031493979422171576
+      },
+      "wilcoxon": {
+        "statistic": 81971.5,
+        "p": 7.195880987666378e-27,
+        "n_nonzero": 455,
+        "method": "normal approx. (tie + continuity corrected)"
+      },
+      "sign_flip_clustered": {
+        "p": 4.999750012499375e-05,
+        "method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=20261223)"
+      }
+    },
+    "symmetric|d=2|legacy|zerodelay": {
+      "n_pairs": 500,
+      "n_seeds": 500,
+      "mean_diff": -0.06916666666666667,
+      "median_diff": -0.04375000000000001,
+      "sd_diff": 0.3417846668840398,
+      "mean_mc_async": 0.49288333333333334,
+      "mean_mc_sync": 0.5620499999999999,
+      "normal_iid": {
+        "estimate": -0.06916666666666667,
+        "lo": -0.09912486312139858,
+        "hi": -0.03920847021193476,
+        "method": "normal (iid)",
+        "n": 500,
+        "n_clusters": null,
+        "alpha": 0.05,
+        "se": 0.015285074976396683
+      },
+      "bootstrap_clustered_by_seed": {
+        "estimate": -0.06916666666666667,
+        "lo": -0.09808354166666666,
+        "hi": -0.03896666666666667,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.015191070535043838
+      },
+      "wilcoxon": {
+        "statistic": 47745.5,
+        "p": 1.3816041830104636e-05,
+        "n_nonzero": 496,
+        "method": "normal approx. (tie + continuity corrected)"
+      },
+      "sign_flip_clustered": {
+        "p": 4.999750012499375e-05,
+        "method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=20261223)"
+      }
+    }
+  },
+  "paired_contrasts": {
+    "planner_aware_minus_zero|cooperative|d=0|fixed": {
+      "label": "Delta(delayaware) - Delta(zerodelay), fixed beliefs",
+      "n": 500,
+      "clustered_bootstrap": {
+        "estimate": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.0
+      },
+      "sign_flip_clustered": {
+        "p": 1.0,
+        "method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=20261223)"
+      },
+      "sd_contrast": 0.0,
+      "frac_pairs_identical": 1.0
+    },
+    "planner_aware_minus_zero|cooperative|d=2|legacy": {
+      "label": "Delta(delayaware) - Delta(zerodelay), legacy beliefs, d=2",
+      "n": 500,
+      "clustered_bootstrap": {
+        "estimate": -0.06480833333333334,
+        "lo": -0.10555020833333333,
+        "hi": -0.022408333333333336,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.021314747078326476
+      },
+      "sign_flip_clustered": {
+        "p": 0.003249837508124594,
+        "method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=20261223)"
+      },
+      "sd_contrast": 0.47675172511582264,
+      "frac_pairs_identical": 0.016
+    },
+    "planner_aware_minus_zero|cooperative|d=1|fixed": {
+      "label": "Delta(delayaware) - Delta(zerodelay), fixed beliefs",
+      "n": 500,
+      "clustered_bootstrap": {
+        "estimate": -0.001433333333333331,
+        "lo": -0.007091666666666664,
+        "hi": 0.004133333333333337,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.0028802847976232217
+      },
+      "sign_flip_clustered": {
+        "p": 0.6284185790710465,
+        "method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=20261223)"
+      },
+      "sd_contrast": 0.06471574279758208,
+      "frac_pairs_identical": 0.156
+    },
+    "planner_aware_minus_zero|cooperative|d=2|fixed": {
+      "label": "Delta(delayaware) - Delta(zerodelay), fixed beliefs",
+      "n": 500,
+      "clustered_bootstrap": {
+        "estimate": -0.010716666666666668,
+        "lo": -0.016675625000000006,
+        "hi": -0.004583125000000004,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.0030944184698411025
+      },
+      "sign_flip_clustered": {
+        "p": 0.0005499725013749313,
+        "method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=20261223)"
+      },
+      "sd_contrast": 0.06917269452450153,
+      "frac_pairs_identical": 0.09
+    },
+    "planner_aware_minus_zero|symmetric|d=0|fixed": {
+      "label": "Delta(delayaware) - Delta(zerodelay), fixed beliefs",
+      "n": 500,
+      "clustered_bootstrap": {
+        "estimate": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.0
+      },
+      "sign_flip_clustered": {
+        "p": 1.0,
+        "method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=20261223)"
+      },
+      "sd_contrast": 0.0,
+      "frac_pairs_identical": 1.0
+    },
+    "belief_fixed_minus_legacy|cooperative|d=2|delayaware": {
+      "label": "Delta(fixed) - Delta(legacy) beliefs, d=2",
+      "n": 500,
+      "clustered_bootstrap": {
+        "estimate": 0.16499166666666668,
+        "lo": 0.131733125,
+        "hi": 0.19870833333333335,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.017258665828672994
+      },
+      "sign_flip_clustered": {
+        "p": 4.999750012499375e-05,
+        "method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=20261223)"
+      },
+      "sd_contrast": 0.3809671551012979,
+      "frac_pairs_identical": 0.004
+    },
+    "belief_fixed_minus_legacy|cooperative|d=2|zerodelay": {
+      "label": "Delta(fixed) - Delta(legacy) beliefs, d=2",
+      "n": 500,
+      "clustered_bootstrap": {
+        "estimate": 0.11090000000000001,
+        "lo": 0.08030770833333334,
+        "hi": 0.14159166666666667,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.01561643527827954
+      },
+      "sign_flip_clustered": {
+        "p": 4.999750012499375e-05,
+        "method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=20261223)"
+      },
+      "sd_contrast": 0.3514306115397921,
+      "frac_pairs_identical": 0.004
+    },
+    "planner_x_belief_interaction|cooperative|d=2": {
+      "label": "(aware-zero|fixed) - (aware-zero|legacy), d=2",
+      "n": 500,
+      "clustered_bootstrap": {
+        "estimate": 0.05409166666666666,
+        "lo": 0.01182375,
+        "hi": 0.09540916666666666,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.02143777040470076
+      },
+      "sign_flip_clustered": {
+        "p": 0.0119994000299985,
+        "method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=20261223)"
+      },
+      "sd_contrast": 0.4805990555794843,
+      "frac_pairs_identical": 0.012
+    },
+    "planner_aware_minus_zero|symmetric|d=1|fixed": {
+      "label": "Delta(delayaware) - Delta(zerodelay), fixed beliefs",
+      "n": 500,
+      "clustered_bootstrap": {
+        "estimate": -0.005633333333333336,
+        "lo": -0.011800000000000001,
+        "hi": 0.0006170833333333257,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.003138484187756775
+      },
+      "sign_flip_clustered": {
+        "p": 0.07574621268936553,
+        "method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=20261223)"
+      },
+      "sd_contrast": 0.07048695418522145,
+      "frac_pairs_identical": 0.156
+    },
+    "belief_fixed_minus_legacy|symmetric|d=2|zerodelay": {
+      "label": "Delta(fixed) - Delta(legacy) beliefs, d=2",
+      "n": 500,
+      "clustered_bootstrap": {
+        "estimate": 0.10713333333333334,
+        "lo": 0.07687458333333333,
+        "hi": 0.13621687500000002,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.015259721656895915
+      },
+      "sign_flip_clustered": {
+        "p": 4.999750012499375e-05,
+        "method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=20261223)"
+      },
+      "sd_contrast": 0.34344105051234153,
+      "frac_pairs_identical": 0.0
+    },
+    "planner_aware_minus_zero|symmetric|d=2|legacy": {
+      "label": "Delta(delayaware) - Delta(zerodelay), legacy beliefs, d=2",
+      "n": 500,
+      "clustered_bootstrap": {
+        "estimate": -0.06260833333333334,
+        "lo": -0.104591875,
+        "hi": -0.020874791666666673,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.021325220536796967
+      },
+      "sign_flip_clustered": {
+        "p": 0.003949802509874506,
+        "method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=20261223)"
+      },
+      "sd_contrast": 0.484831019472991,
+      "frac_pairs_identical": 0.02
+    },
+    "planner_aware_minus_zero|symmetric|d=2|fixed": {
+      "label": "Delta(delayaware) - Delta(zerodelay), fixed beliefs",
+      "n": 500,
+      "clustered_bootstrap": {
+        "estimate": -0.008883333333333339,
+        "lo": -0.015575208333333337,
+        "hi": -0.0019083333333333376,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.003545985560774638
+      },
+      "sign_flip_clustered": {
+        "p": 0.011449427528623568,
+        "method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=20261223)"
+      },
+      "sd_contrast": 0.07905062338571972,
+      "frac_pairs_identical": 0.106
+    },
+    "belief_fixed_minus_legacy|symmetric|d=2|delayaware": {
+      "label": "Delta(fixed) - Delta(legacy) beliefs, d=2",
+      "n": 500,
+      "clustered_bootstrap": {
+        "estimate": 0.16085833333333335,
+        "lo": 0.12723145833333332,
+        "hi": 0.19491666666666668,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.01720803935547754
+      },
+      "sign_flip_clustered": {
+        "p": 4.999750012499375e-05,
+        "method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=20261223)"
+      },
+      "sd_contrast": 0.3871836641830023,
+      "frac_pairs_identical": 0.0
+    },
+    "planner_x_belief_interaction|symmetric|d=2": {
+      "label": "(aware-zero|fixed) - (aware-zero|legacy), d=2",
+      "n": 500,
+      "clustered_bootstrap": {
+        "estimate": 0.053725,
+        "lo": 0.011124166666666668,
+        "hi": 0.09605187499999997,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.0214895062972017
+      },
+      "sign_flip_clustered": {
+        "p": 0.015099245037748113,
+        "method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=20261223)"
+      },
+      "sd_contrast": 0.4888186772961392,
+      "frac_pairs_identical": 0.006
+    }
+  },
+  "interactions_fixed_beliefs": {
+    "symmetric|fixed|delayaware": {
+      "delay_low": 0.0,
+      "delay_high": 2.0,
+      "interaction": {
+        "estimate": -0.0004499999999999996,
+        "lo": -0.008958749999999998,
+        "hi": 0.008074999999999997,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.004324270039715679
+      },
+      "interaction_cluster_mean_t": {
+        "estimate": -0.0004499999999999996,
+        "lo": -0.008944417781099275,
+        "hi": 0.008044417781099277,
+        "method": "cluster-mean t (df=499) clustered by seed",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.004323454324074964
+      },
+      "delta_low": {
+        "estimate": 0.029533333333333335,
+        "lo": 0.022883124999999997,
+        "hi": 0.03635833333333333,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.003423417668621905
+      },
+      "delta_high": {
+        "estimate": 0.029083333333333336,
+        "lo": 0.023124791666666665,
+        "hi": 0.035333333333333335,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.0031493979422171576
+      },
+      "p_sign_flip": 0.9189040547972601,
+      "p_sign_flip_method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=20261223)",
+      "n_units": 500,
+      "n_clusters": 500
+    },
+    "symmetric|fixed|zerodelay": {
+      "delay_low": 0.0,
+      "delay_high": 2.0,
+      "interaction": {
+        "estimate": 0.00843333333333334,
+        "lo": 0.00026666666666666836,
+        "hi": 0.016608333333333333,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.004212414025069813
+      },
+      "interaction_cluster_mean_t": {
+        "estimate": 0.00843333333333334,
+        "lo": 0.00014645866941862505,
+        "hi": 0.016720207997248056,
+        "method": "cluster-mean t (df=499) clustered by seed",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.004217819869713636
+      },
+      "delta_low": {
+        "estimate": 0.029533333333333335,
+        "lo": 0.022883124999999997,
+        "hi": 0.03635833333333333,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.003423417668621905
+      },
+      "delta_high": {
+        "estimate": 0.03796666666666667,
+        "lo": 0.03175833333333334,
+        "hi": 0.044241875,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.003168730130000818
+      },
+      "p_sign_flip": 0.04469776511174441,
+      "p_sign_flip_method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=20261223)",
+      "n_units": 500,
+      "n_clusters": 500
+    },
+    "cooperative|fixed|zerodelay": {
+      "delay_low": 0.0,
+      "delay_high": 2.0,
+      "interaction": {
+        "estimate": 0.007416666666666668,
+        "lo": -0.0008002083333333341,
+        "hi": 0.015600208333333334,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.0041607812621382075
+      },
+      "interaction_cluster_mean_t": {
+        "estimate": 0.007416666666666668,
+        "lo": -0.0008054215271514663,
+        "hi": 0.015638754860484803,
+        "method": "cluster-mean t (df=499) clustered by seed",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.004184845114821798
+      },
+      "delta_low": {
+        "estimate": 0.024650000000000002,
+        "lo": 0.017900000000000003,
+        "hi": 0.031491874999999996,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.003479982786646345
+      },
+      "delta_high": {
+        "estimate": 0.03206666666666667,
+        "lo": 0.026158333333333336,
+        "hi": 0.03804166666666667,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.0030370053822236726
+      },
+      "p_sign_flip": 0.0752462376881156,
+      "p_sign_flip_method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=20261223)",
+      "n_units": 500,
+      "n_clusters": 500
+    },
+    "cooperative|fixed|delayaware": {
+      "delay_low": 0.0,
+      "delay_high": 2.0,
+      "interaction": {
+        "estimate": -0.0033,
+        "lo": -0.011199999999999996,
+        "hi": 0.004708333333333329,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.0040662320186793735
+      },
+      "interaction_cluster_mean_t": {
+        "estimate": -0.0033,
+        "lo": -0.011278876260705957,
+        "hi": 0.004678876260705956,
+        "method": "cluster-mean t (df=499) clustered by seed",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.0040610560911384826
+      },
+      "delta_low": {
+        "estimate": 0.024650000000000002,
+        "lo": 0.017900000000000003,
+        "hi": 0.031491874999999996,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.003479982786646345
+      },
+      "delta_high": {
+        "estimate": 0.02135,
+        "lo": 0.016908125,
+        "hi": 0.026050416666666663,
+        "method": "percentile bootstrap clustered by seed (B=10000, seed=20261223)",
+        "n": 500,
+        "n_clusters": 500,
+        "alpha": 0.05,
+        "se": 0.0023469757977730914
+      },
+      "p_sign_flip": 0.41377931103444826,
+      "p_sign_flip_method": "Monte Carlo sign-flip over 500 flip units (B=20000, seed=20261223)",
+      "n_units": 500,
+      "n_clusters": 500
+    }
+  },
+  "headline_holm": {
+    "Delta(0)": {
+      "p_raw": 4.999750012499375e-05,
+      "p_holm": 0.00014999250037498125,
+      "reject": true
+    },
+    "Delta(2)": {
+      "p_raw": 4.999750012499375e-05,
+      "p_holm": 0.00014999250037498125,
+      "reject": true
+    },
+    "interaction_Delta(2)-Delta(0)": {
+      "p_raw": 0.41377931103444826,
+      "p_holm": 0.41377931103444826,
+      "reject": false
+    }
+  }
+}
