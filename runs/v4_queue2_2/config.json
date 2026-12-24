@@ -1,0 +1,61 @@
+{
+  "archive_format_version": 1,
+  "script": "queue2_2_memory1_strategies.py",
+  "version": "3.0",
+  "timestamp_utc": "2026-12-23T13:49:11+00:00",
+  "python_version": "3.12.3",
+  "params": {
+    "belief_context": "fixed",
+    "pie_R": 1.6,
+    "delays": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "tremble": 0.02,
+    "lookahead": 12,
+    "discount": 0.95,
+    "horizon": 240,
+    "hazard": 0.08,
+    "c_switch": 0.35,
+    "self_play": {
+      "n_seeds": 60,
+      "strategies": [
+        "ALL_C",
+        "ALL_D",
+        "TFT",
+        "GTFT",
+        "GRIM",
+        "WSLS",
+        "STFT",
+        "FORGIVING_TFT",
+        "SOFT_GRIM"
+      ],
+      "note": "fixed strategies, no beliefs; descriptive only"
+    },
+    "adaptive": {
+      "n_pairs": 160,
+      "ratio": 7
+    },
+    "holm_family": "4 adaptive delay cells (Part A descriptive, untested)",
+    "ci": "percentile bootstrap B=10000 (iid pairs; disjoint seeds per cell)"
+  },
+  "seed_ranges": {
+    "self_play": [
+      511200,
+      513359
+    ],
+    "adaptive": [
+      513360,
+      513999
+    ]
+  },
+  "outputs": [
+    "self_play_results.csv",
+    "adaptive_mem1_results.csv",
+    "pair_deltas.csv",
+    "summary.json",
+    "config.json"
+  ]
+}

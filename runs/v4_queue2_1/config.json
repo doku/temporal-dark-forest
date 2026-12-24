@@ -1,0 +1,52 @@
+{
+  "archive_format_version": 1,
+  "script": "queue2_1_continuous_policies.py",
+  "version": "3.0",
+  "timestamp_utc": "2026-12-23T15:20:17+00:00",
+  "python_version": "3.12.3",
+  "params": {
+    "belief_context": "fixed",
+    "etas": [
+      0.05,
+      0.15,
+      0.3,
+      0.5,
+      1.0
+    ],
+    "delays": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "n_pairs_per_cell": 60,
+    "ratio": 20,
+    "horizon": 180,
+    "hazard": 0.08,
+    "tremble": 0.02,
+    "c_switch_flat": 0.35,
+    "init_pairs": [
+      "((1.0, 1.0), (1.0, 1.0))",
+      "((0.0, 0.0), (0.0, 0.0))",
+      "((1.0, 0.0), (1.0, 0.0))",
+      "((1.0, 0.25), (1.0, 0.25))",
+      "((0.75, 0.0), (0.75, 0.0))"
+    ],
+    "holm_family": "all 20 eta x delay cells",
+    "workers": 4,
+    "ci": "percentile bootstrap B=10000 (iid pairs; disjoint seeds per cell)",
+    "confounds_noted": "flat c_switch vs eta (small steps rarely clear it); beliefs on 5x5 reference grid while own policy continuous (off-support); act p_init=1.0 vs Bayes/planner p_init=0.5 (flip-tremble); INIT (0.75,0) labelled CAUTIOUS vs canonical (0.75,0.25); horizon 180 vs 240 elsewhere"
+  },
+  "seed_ranges": {
+    "cells_disjoint": [
+      510000,
+      511199
+    ]
+  },
+  "outputs": [
+    "continuous_policy_results.csv",
+    "pair_deltas.csv",
+    "summary.json",
+    "config.json"
+  ]
+}

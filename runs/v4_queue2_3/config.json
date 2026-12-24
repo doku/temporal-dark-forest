@@ -1,0 +1,50 @@
+{
+  "archive_format_version": 1,
+  "script": "queue2_3_belief_stress_test.py",
+  "version": "3.0",
+  "timestamp_utc": "2026-12-23T14:12:21+00:00",
+  "python_version": "3.12.3",
+  "params": {
+    "belief_context": "fixed",
+    "hazards": [
+      0.0,
+      0.01,
+      0.04,
+      0.08,
+      0.2,
+      0.4
+    ],
+    "delays": [
+      0,
+      1,
+      2
+    ],
+    "n_pairs_per_cell": 120,
+    "ratio": 20,
+    "horizon": 240,
+    "pie_R": 1.6,
+    "holm_families": {
+      "A_symmetric": "18 hazard x delay cells",
+      "B_asymmetric": "6 config x delay cells"
+    },
+    "ci": "percentile bootstrap B=10000 (iid pairs; disjoint seeds per cell)",
+    "note": "Part A via fast_markov_engine (patched in settling checks); Part B clone patched here. Fast-engine p_init=1.0 grid."
+  },
+  "seed_ranges": {
+    "symmetric": [
+      514000,
+      516159
+    ],
+    "asymmetric": [
+      516160,
+      516879
+    ]
+  },
+  "outputs": [
+    "hazard_sweep_results.csv",
+    "asymmetric_hazard_results.csv",
+    "pair_deltas.csv",
+    "summary.json",
+    "config.json"
+  ]
+}

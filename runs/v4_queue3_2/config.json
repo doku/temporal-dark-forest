@@ -1,0 +1,37 @@
+{
+  "archive_format_version": 1,
+  "script": "v4_queue3_rerun.py",
+  "version": "3.0",
+  "timestamp_utc": "2026-12-23T15:03:33+00:00",
+  "python_version": "3.12.3",
+  "params": {
+    "experiment": "3_2",
+    "n_pairs_per_cell": 500,
+    "game": "balanced_pie pie R=1.6, rho=20, 5x5 grid, horizon 240, c_switch=0.35, hazard=0.08, tremble=0.02",
+    "belief_arms": [
+      "fixed",
+      "legacy"
+    ],
+    "engine": "fast_mc exact MC-only replica of fast_markov_engine/queue3_3 clone (validated exact on 480 eps; see test_queue3_belief_context.TestFastReplica)",
+    "holm_families_declared": {
+      "F32a": "24 cell Deltas (fixed)",
+      "F32b": "36 noise contrasts (fixed)",
+      "F32c": "24 Delta_fixed-Delta_legacy"
+    },
+    "labels": {
+      "belief_misspecification": "updates assume clean observations; flip/drop channel not modelled by agents"
+    }
+  },
+  "seed_ranges": {
+    "queue3_2": [
+      521000,
+      521499
+    ]
+  },
+  "outputs": [
+    "pair_deltas.csv",
+    "config.json",
+    "summary.json",
+    "results.csv"
+  ]
+}

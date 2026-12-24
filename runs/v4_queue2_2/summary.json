@@ -1,0 +1,276 @@
+{
+  "elapsed_sec": 140.9,
+  "belief_context": "fixed",
+  "self_play": [
+    {
+      "strategy": "ALL_C",
+      "delay": 0,
+      "n_seeds": 60,
+      "self_play_mc": 0.9617
+    },
+    {
+      "strategy": "ALL_C",
+      "delay": 1,
+      "n_seeds": 60,
+      "self_play_mc": 0.9592
+    },
+    {
+      "strategy": "ALL_C",
+      "delay": 2,
+      "n_seeds": 60,
+      "self_play_mc": 0.9626
+    },
+    {
+      "strategy": "ALL_C",
+      "delay": 4,
+      "n_seeds": 60,
+      "self_play_mc": 0.9628
+    },
+    {
+      "strategy": "ALL_D",
+      "delay": 0,
+      "n_seeds": 60,
+      "self_play_mc": 0.0004
+    },
+    {
+      "strategy": "ALL_D",
+      "delay": 1,
+      "n_seeds": 60,
+      "self_play_mc": 0.0004
+    },
+    {
+      "strategy": "ALL_D",
+      "delay": 2,
+      "n_seeds": 60,
+      "self_play_mc": 0.0002
+    },
+    {
+      "strategy": "ALL_D",
+      "delay": 4,
+      "n_seeds": 60,
+      "self_play_mc": 0.0005
+    },
+    {
+      "strategy": "TFT",
+      "delay": 0,
+      "n_seeds": 60,
+      "self_play_mc": 0.3094
+    },
+    {
+      "strategy": "TFT",
+      "delay": 1,
+      "n_seeds": 60,
+      "self_play_mc": 0.3449
+    },
+    {
+      "strategy": "TFT",
+      "delay": 2,
+      "n_seeds": 60,
+      "self_play_mc": 0.4276
+    },
+    {
+      "strategy": "TFT",
+      "delay": 4,
+      "n_seeds": 60,
+      "self_play_mc": 0.5277
+    },
+    {
+      "strategy": "GTFT",
+      "delay": 0,
+      "n_seeds": 60,
+      "self_play_mc": 0.8877
+    },
+    {
+      "strategy": "GTFT",
+      "delay": 1,
+      "n_seeds": 60,
+      "self_play_mc": 0.8789
+    },
+    {
+      "strategy": "GTFT",
+      "delay": 2,
+      "n_seeds": 60,
+      "self_play_mc": 0.8777
+    },
+    {
+      "strategy": "GTFT",
+      "delay": 4,
+      "n_seeds": 60,
+      "self_play_mc": 0.8849
+    },
+    {
+      "strategy": "GRIM",
+      "delay": 0,
+      "n_seeds": 60,
+      "self_play_mc": 0.0957
+    },
+    {
+      "strategy": "GRIM",
+      "delay": 1,
+      "n_seeds": 60,
+      "self_play_mc": 0.0998
+    },
+    {
+      "strategy": "GRIM",
+      "delay": 2,
+      "n_seeds": 60,
+      "self_play_mc": 0.1097
+    },
+    {
+      "strategy": "GRIM",
+      "delay": 4,
+      "n_seeds": 60,
+      "self_play_mc": 0.1136
+    },
+    {
+      "strategy": "WSLS",
+      "delay": 0,
+      "n_seeds": 60,
+      "self_play_mc": 0.9288
+    },
+    {
+      "strategy": "WSLS",
+      "delay": 1,
+      "n_seeds": 60,
+      "self_play_mc": 0.311
+    },
+    {
+      "strategy": "WSLS",
+      "delay": 2,
+      "n_seeds": 60,
+      "self_play_mc": 0.3309
+    },
+    {
+      "strategy": "WSLS",
+      "delay": 4,
+      "n_seeds": 60,
+      "self_play_mc": 0.3458
+    },
+    {
+      "strategy": "STFT",
+      "delay": 0,
+      "n_seeds": 60,
+      "self_play_mc": 0.2161
+    },
+    {
+      "strategy": "STFT",
+      "delay": 1,
+      "n_seeds": 60,
+      "self_play_mc": 0.1489
+    },
+    {
+      "strategy": "STFT",
+      "delay": 2,
+      "n_seeds": 60,
+      "self_play_mc": 0.1361
+    },
+    {
+      "strategy": "STFT",
+      "delay": 4,
+      "n_seeds": 60,
+      "self_play_mc": 0.097
+    },
+    {
+      "strategy": "FORGIVING_TFT",
+      "delay": 0,
+      "n_seeds": 60,
+      "self_play_mc": 0.8981
+    },
+    {
+      "strategy": "FORGIVING_TFT",
+      "delay": 1,
+      "n_seeds": 60,
+      "self_play_mc": 0.9231
+    },
+    {
+      "strategy": "FORGIVING_TFT",
+      "delay": 2,
+      "n_seeds": 60,
+      "self_play_mc": 0.9238
+    },
+    {
+      "strategy": "FORGIVING_TFT",
+      "delay": 4,
+      "n_seeds": 60,
+      "self_play_mc": 0.9201
+    },
+    {
+      "strategy": "SOFT_GRIM",
+      "delay": 0,
+      "n_seeds": 60,
+      "self_play_mc": 0.5826
+    },
+    {
+      "strategy": "SOFT_GRIM",
+      "delay": 1,
+      "n_seeds": 60,
+      "self_play_mc": 0.1558
+    },
+    {
+      "strategy": "SOFT_GRIM",
+      "delay": 2,
+      "n_seeds": 60,
+      "self_play_mc": 0.1208
+    },
+    {
+      "strategy": "SOFT_GRIM",
+      "delay": 4,
+      "n_seeds": 60,
+      "self_play_mc": 0.1333
+    }
+  ],
+  "adaptive": [
+    {
+      "delay": 0,
+      "n_pairs": 160,
+      "mc_sync": 0.9416,
+      "mc_async": 0.9407,
+      "mean_delta": -0.0009,
+      "ci_lo": -0.0027,
+      "ci_hi": 0.001,
+      "sw_fast_sync": 0.0145,
+      "sw_fast_async": 0.0395,
+      "p_raw": 0.338594,
+      "p_holm": 0.677188
+    },
+    {
+      "delay": 1,
+      "n_pairs": 160,
+      "mc_sync": 0.9436,
+      "mc_async": 0.9426,
+      "mean_delta": -0.001,
+      "ci_lo": -0.0031,
+      "ci_hi": 0.0018,
+      "sw_fast_sync": 0.0139,
+      "sw_fast_async": 0.0382,
+      "p_raw": 0.446975,
+      "p_holm": 0.677188
+    },
+    {
+      "delay": 2,
+      "n_pairs": 160,
+      "mc_sync": 0.9447,
+      "mc_async": 0.9415,
+      "mean_delta": -0.0032,
+      "ci_lo": -0.005,
+      "ci_hi": -0.0012,
+      "sw_fast_sync": 0.0159,
+      "sw_fast_async": 0.0402,
+      "p_raw": 0.001104,
+      "p_holm": 0.004416
+    },
+    {
+      "delay": 4,
+      "n_pairs": 160,
+      "mc_sync": 0.9477,
+      "mc_async": 0.9423,
+      "mean_delta": -0.0054,
+      "ci_lo": -0.0093,
+      "ci_hi": -0.0018,
+      "sw_fast_sync": 0.0142,
+      "sw_fast_async": 0.0392,
+      "p_raw": 0.004972,
+      "p_holm": 0.014917
+    }
+  ]
+}
