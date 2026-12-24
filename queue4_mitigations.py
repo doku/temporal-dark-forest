@@ -7,6 +7,14 @@ at d=2 (collapse regime) and d=0 (overhead check), n=200 paired episodes/arm:
   - 4.2 Hysteresis / switching threshold (c_switch in 0.70, 1.25, 2.00, 3.00)
   - 4.3 Entropy-triggered adaptive pacing (H_max in 1.5, 2.0, 2.3, 2.6)
   - Reference: burst_compute & p_reveal=0.25
+
+BELIEF CONTEXT (patched 2026-12-23, Track T4): this file has no simulator
+clone -- it calls fast_markov_engine.run_fast_episode, whose belief_context
+already defaults to "fixed". The flag is now passed explicitly (default
+"fixed": ctx = hist_self[send_round - 1 - delay]). The archived queue4 run
+(n=200, seeds 150000+) was legacy-belief; reproduce it with
+--belief-context legacy. Writing fixed-belief results into the legacy
+output dir is refused.
 """
 
 from __future__ import annotations
@@ -45,20 +53,23 @@ def quantile(vals: List[float], q: float) -> float:
     return s[lo] + (pos - lo) * (s[hi] - s[lo])
 
 
-def eval_arm(table: fme.FastMarkovTable, label: str, family: str, kw: Dict[str, object], n_pairs: int = 200) -> Dict[str, object]:
+def eval_arm(table: fme.FastMarkovTable, label: str, family: str, kw: Dict[str, object], n_pairs: int = 200,
+             seed0: int = 150000, belief_context: str = "fixed") -> Dict[str, object]:
     mc_d2, jp_d2, sw_d2 = [], [], []
     mc_d0 = []
     for idx in range(n_pairs):
-        seed = 150000 + idx
+        seed = seed0 + idx
         fr = "A" if idx % 2 == 0 else "B"
         ia, ib = INIT_PAIRS[idx % len(INIT_PAIRS)]
         e2 = fme.run_fast_episode(
             table,
-            fme.FastEpisodeParams(delay_a=2, delay_b=2, fast_role=fr, init_a=ia, init_b=ib, seed=seed, **kw),
+            fme.FastEpisodeParams(delay_a=2, delay_b=2, fast_role=fr, init_a=ia, init_b=ib, seed=seed,
+                                  belief_context=belief_context, **kw),
         )
         e0 = fme.run_fast_episode(
             table,
-            fme.FastEpisodeParams(delay_a=0, delay_b=0, fast_role=fr, init_a=ia, init_b=ib, seed=seed, **kw),
+            fme.FastEpisodeParams(delay_a=0, delay_b=0, fast_role=fr, init_a=ia, init_b=ib, seed=seed,
+                                  belief_context=belief_context, **kw),
         )
         mc_d2.append(e2["mutual_coop_rate"])
         jp_d2.append(e2["joint_payoff_mean"])
@@ -78,8 +89,20 @@ def eval_arm(table: fme.FastMarkovTable, label: str, family: str, kw: Dict[str, 
 
 
 def main() -> None:
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--belief-context", choices=("fixed", "legacy"), default="fixed")
+    parser.add_argument("--seed0", type=int, default=150000)
+    parser.add_argument("--n-pairs", type=int, default=200)
+    parser.add_argument("--out-dir", default=str(OUT_DIR))
+    args = parser.parse_args()
+    out_dir = Path(args.out_dir)
+    if out_dir == OUT_DIR and args.belief_context != "legacy":
+        parser.error("refusing to overwrite legacy queue4 dir with fixed-belief "
+                     "results; pass --out-dir (e.g. runs/v4_queue4_mitigations) "
+                     "or --belief-context legacy to reproduce the archive")
     t0 = time.time()
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
     table = fme.FastMarkovTable(sim.POLICIES, pie=1.6)
 
     arms = [
@@ -103,9 +126,11 @@ def main() -> None:
 
     rows = []
     base_async = None
-    print("Running Queue 4 mitigation comparison (n=200 paired eps/arm)...")
+    print(f"Running Queue 4 mitigation comparison (n={args.n_pairs} paired eps/arm, "
+          f"belief_context={args.belief_context}, seeds {args.seed0}+)...")
     for label, fam, kw in arms:
-        row = eval_arm(table, label, fam, kw, n_pairs=200)
+        row = eval_arm(table, label, fam, kw, n_pairs=args.n_pairs,
+                       seed0=args.seed0, belief_context=args.belief_context)
         if label == "Baseline async (no fix)":
             base_async = float(row["d2_mc_mean"])
         rows.append(row)
@@ -117,7 +142,7 @@ def main() -> None:
     for r in rows:
         r["d2_gain_vs_async"] = round(float(r["d2_mc_mean"]) - float(base_async), 4)
 
-    with (OUT_DIR / "mitigation_comparison.csv").open("w", newline="") as f:
+    with (out_dir / "mitigation_comparison.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()
         w.writerows(rows)
@@ -145,13 +170,15 @@ def main() -> None:
         ax.text(v + 0.012, b.get_y() + b.get_height() / 2, f"{v:.3f}", va="center", fontsize=8.0)
     ax.legend(fontsize=8.5, loc="lower right")
     fig.tight_layout()
-    fig.savefig(OUT_DIR / "fig_mitigation_comparison.pdf")
-    fig.savefig(OUT_DIR / "fig_mitigation_comparison.png", dpi=300)
+    fig.savefig(out_dir / "fig_mitigation_comparison.pdf")
+    fig.savefig(out_dir / "fig_mitigation_comparison.png", dpi=300)
     plt.close(fig)
 
     elapsed = time.time() - t0
-    (OUT_DIR / "summary.json").write_text(json.dumps({"elapsed_sec": round(elapsed, 2), "rows": rows}, indent=2))
-    print(f"\nDONE in {elapsed:.1f}s -> {OUT_DIR}")
+    (out_dir / "summary.json").write_text(json.dumps(
+        {"elapsed_sec": round(elapsed, 2), "belief_context": args.belief_context,
+         "seed0": args.seed0, "n_pairs": args.n_pairs, "rows": rows}, indent=2))
+    print(f"\nDONE in {elapsed:.1f}s -> {out_dir}")
 
 
 if __name__ == "__main__":

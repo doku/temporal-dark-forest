@@ -1,0 +1,354 @@
+{
+  "pie_R": 1.6,
+  "horizon": 240,
+  "n_pairs_per_cell": 500,
+  "seed_range": [
+    300000,
+    300499
+  ],
+  "init_population": "queue4 symmetric pairs ALL_C/ALL_D/TFT/GENEROUS/CAUTIOUS",
+  "delays": [
+    0,
+    2
+  ],
+  "elapsed_sec": 1038.3,
+  "arms": [
+    {
+      "name": "sync_both1",
+      "family": "reference",
+      "fast_budget": [
+        "even",
+        1
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ]
+    },
+    {
+      "name": "async20",
+      "family": "reference",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ]
+    },
+    {
+      "name": "both20",
+      "family": "equal_compute",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        20
+      ]
+    },
+    {
+      "name": "both10",
+      "family": "equal_compute",
+      "fast_budget": [
+        "even",
+        10
+      ],
+      "slow_budget": [
+        "even",
+        10
+      ]
+    },
+    {
+      "name": "staggered20",
+      "family": "equal_compute",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        20
+      ],
+      "slow_commit_lag": 1
+    },
+    {
+      "name": "even5",
+      "family": "burst",
+      "fast_budget": [
+        "even",
+        5
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ]
+    },
+    {
+      "name": "burst5_honest",
+      "family": "burst",
+      "fast_budget": [
+        "burst",
+        5,
+        25,
+        false
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ]
+    },
+    {
+      "name": "burst20_honest_q20",
+      "family": "burst",
+      "fast_budget": [
+        "burst",
+        20,
+        400,
+        true
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ]
+    },
+    {
+      "name": "burst20_honest_q5",
+      "family": "burst",
+      "fast_budget": [
+        "burst",
+        5,
+        100,
+        true
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ]
+    },
+    {
+      "name": "legacy_burst20",
+      "family": "burst",
+      "fast_budget": [
+        "burst",
+        20,
+        20,
+        false
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ]
+    },
+    {
+      "name": "cooldown20_aligned_even20",
+      "family": "burst",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ],
+      "fast_commit_period": 20
+    },
+    {
+      "name": "cooldown5_aligned_even20",
+      "family": "burst",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ],
+      "fast_commit_period": 5
+    },
+    {
+      "name": "cooldown5_aligned_even5",
+      "family": "burst",
+      "fast_budget": [
+        "even",
+        5
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ],
+      "fast_commit_period": 5
+    },
+    {
+      "name": "cooldown_k2",
+      "family": "queue4",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ],
+      "cooldown_k": 2
+    },
+    {
+      "name": "cooldown_k3",
+      "family": "queue4",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ],
+      "cooldown_k": 3
+    },
+    {
+      "name": "cooldown_k5",
+      "family": "queue4",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ],
+      "cooldown_k": 5
+    },
+    {
+      "name": "cooldown_k8",
+      "family": "queue4",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ],
+      "cooldown_k": 8
+    },
+    {
+      "name": "hysteresis_c0.70",
+      "family": "queue4",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ],
+      "c_switch": 0.7
+    },
+    {
+      "name": "hysteresis_c1.25",
+      "family": "queue4",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ],
+      "c_switch": 1.25
+    },
+    {
+      "name": "hysteresis_c2.00",
+      "family": "queue4",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ],
+      "c_switch": 2.0
+    },
+    {
+      "name": "hysteresis_c3.00",
+      "family": "queue4",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ],
+      "c_switch": 3.0
+    },
+    {
+      "name": "entropy_H1.5",
+      "family": "queue4",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ],
+      "entropy_throttle": 1.5
+    },
+    {
+      "name": "entropy_H2.0",
+      "family": "queue4",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ],
+      "entropy_throttle": 2.0
+    },
+    {
+      "name": "entropy_H2.3",
+      "family": "queue4",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ],
+      "entropy_throttle": 2.3
+    },
+    {
+      "name": "entropy_H2.6",
+      "family": "queue4",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ],
+      "entropy_throttle": 2.6
+    },
+    {
+      "name": "reveal_p0.25",
+      "family": "queue4",
+      "fast_budget": [
+        "even",
+        20
+      ],
+      "slow_budget": [
+        "even",
+        1
+      ],
+      "p_reveal": 0.25
+    }
+  ]
+}

@@ -1,3 +1,16 @@
-# All simulation scripts use pure Python 3.10+ stdlib.
-# matplotlib is only required to regenerate figures in robustness_pipeline.py.
-matplotlib>=3.7
+# All simulation scripts use pure Python 3.10+ stdlib only -- no
+# third-party packages are needed to reproduce any number in runs/.
+# matplotlib is required ONLY to regenerate figures
+# (robustness_pipeline.py, queue1_3, queue3_1, queue4).
+#
+# Pin rationale: figure files are not byte-stable across matplotlib
+# versions (the 2026-12-23 audit regenerated all 7 figures under
+# matplotlib 3.6.3; none was byte-identical to the archive, sizes
+# within ~0.1-3%, plus PDF/PNG metadata embeds timestamps). The range
+# below brackets the two version lines known to run this code --
+# 3.6.3 (audit VM, verified end-to-end) and 3.7 (the author's
+# original >=3.7 requirement, under which the archived figures were
+# produced) -- while excluding untested newer minors that could
+# silently change figure rendering. Widen only after regenerating and visually
+# checking the figures. Numbers do not depend on matplotlib at all.
+matplotlib>=3.6,<3.8

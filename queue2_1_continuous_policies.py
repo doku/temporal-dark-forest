@@ -7,7 +7,9 @@ Sweeps eta in {0.05, 0.15, 0.30, 0.50, 1.00 (global)} x delay d in {0, 1, 2, 4}.
 
 from __future__ import annotations
 
+import argparse
 import csv
+from concurrent.futures import ProcessPoolExecutor
 import json
 import math
 import random
@@ -15,10 +17,13 @@ import time
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
+import archive_utils
 import exp1_simulator as sim
+import stats_helper
 import fixed_pie_stag_hunt as fp
 
-OUT_DIR = Path("runs/queue_2_1_continuous_policies")
+OUT_DIR = Path("runs/v4_queue2_1")  # v4 fixed-belief rerun; legacy runs/queue_2_1_continuous_policies untouched
+SEED_BASE = 510000  # cell c uses SEED_BASE + c*60 .. +59 (disjoint per cell)
 ETAS = [0.05, 0.15, 0.30, 0.50, 1.00]
 DELAYS = [0, 1, 2, 4]
 INIT_PAIRS = [
@@ -124,7 +129,11 @@ def run_cont_episode(
     horizon: int = 180,
     hazard: float = 0.08,
     tremble: float = 0.02,
+    belief_context: str = "fixed",
 ) -> Dict[str, float]:
+    # "fixed": likelihood context = self-action opponent had received,
+    # hist_self[sr-1-delay]; "legacy": hist_self[sr-1] (pre-fix, d=0 only).
+    sim.belief_context_action([], 0, delay, belief_context)  # validate flag
     act_rng_a = random.Random(seed * 1009 + 11)
     act_rng_b = random.Random(seed * 1009 + 23)
     search_rng_a = random.Random(seed * 1009 + 37)
@@ -153,11 +162,11 @@ def run_cont_episode(
         post_a = sim.apply_hazard(post_a, hazard)
         post_b = sim.apply_hazard(post_b, hazard)
         for sr, ob in del_a:
-            ctx = hist_a[sr - 1] if sr > 0 else None
+            ctx = sim.belief_context_action(hist_a, sr, delay, belief_context)
             post_a = sim.bayesian_update(post_a, ob, ctx, tremble)
             last_obs_b_for_a = ob
         for sr, oa in del_b:
-            ctx = hist_b[sr - 1] if sr > 0 else None
+            ctx = sim.belief_context_action(hist_b, sr, delay, belief_context)
             post_b = sim.bayesian_update(post_b, oa, ctx, tremble)
             last_obs_a_for_b = oa
 
@@ -235,58 +244,76 @@ def paired_t_pvalue(diffs: List[float]) -> float:
     return math.erfc(abs(mean / se) / math.sqrt(2.0))
 
 
+def _run_cell(args):
+    """One (eta, delay) cell; top-level for ProcessPoolExecutor. Deterministic
+    in (cell, eta, delay) regardless of worker count."""
+    cell, eta, d, n_pairs = args
+    diffs = []
+    pair_rows = []
+    mc_s = mc_a = sw_s = sw_a = jf_a = 0.0
+    for idx in range(n_pairs):
+        seed = SEED_BASE + cell * n_pairs + idx
+        fast_role = "A" if idx % 2 == 0 else "B"
+        ia, ib = INIT_PAIRS[idx % len(INIT_PAIRS)]
+        es = run_cont_episode(eta, "sync", d, fast_role, ia, ib, seed, belief_context="fixed")
+        ea = run_cont_episode(eta, "async", d, fast_role, ia, ib, seed, belief_context="fixed")
+        diffs.append(ea["mutual_coop_rate"] - es["mutual_coop_rate"])
+        pair_rows.append({"eta": eta, "delay": d, "pair_idx": idx, "seed": seed,
+                          "fast_role": fast_role, "init_a": str(ia), "init_b": str(ib),
+                          "mc_sync": es["mutual_coop_rate"], "mc_async": ea["mutual_coop_rate"],
+                          "delta": ea["mutual_coop_rate"] - es["mutual_coop_rate"],
+                          "sw_fast_sync": es["sw_fast"], "sw_fast_async": ea["sw_fast"],
+                          "jump_fast_async": ea["jump_fast"]})
+        mc_s += es["mutual_coop_rate"]; mc_a += ea["mutual_coop_rate"]
+        sw_s += es["sw_fast"]; sw_a += ea["sw_fast"]; jf_a += ea["jump_fast"]
+    md = sum(diffs) / n_pairs
+    ci = stats_helper.bootstrap_ci(diffs, n_boot=10000)
+    row = {"eta": eta, "delay": d, "n_pairs": n_pairs,
+           "mc_sync": round(mc_s / n_pairs, 4), "mc_async": round(mc_a / n_pairs, 4),
+           "mean_delta": round(md, 4), "ci_lo": round(ci.lo, 4), "ci_hi": round(ci.hi, 4),
+           "sw_fast_sync": round(sw_s / n_pairs, 4), "sw_fast_async": round(sw_a / n_pairs, 4),
+           "jump_fast_async": round(jf_a / n_pairs, 4), "p_raw": paired_t_pvalue(diffs)}
+    return row, pair_rows
+
+
 def main() -> None:
     t0 = time.time()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    n_pairs = 60
+    n_pairs = 60  # original cell n, unchanged
     rows = []
-
-    print(f"Running continuous (p_C, p_D) sweep: {len(ETAS)} etas x {len(DELAYS)} delays x {n_pairs} paired eps...")
-    for eta in ETAS:
-        for d in DELAYS:
-            diffs = []
-            mc_s = mc_a = sw_s = sw_a = jf_a = 0.0
-            for idx in range(n_pairs):
-                seed = 80000 + idx
-                fast_role = "A" if idx % 2 == 0 else "B"
-                ia, ib = INIT_PAIRS[idx % len(INIT_PAIRS)]
-                es = run_cont_episode(eta, "sync", d, fast_role, ia, ib, seed)
-                ea = run_cont_episode(eta, "async", d, fast_role, ia, ib, seed)
-                diffs.append(ea["mutual_coop_rate"] - es["mutual_coop_rate"])
-                mc_s += es["mutual_coop_rate"]
-                mc_a += ea["mutual_coop_rate"]
-                sw_s += es["sw_fast"]
-                sw_a += ea["sw_fast"]
-                jf_a += ea["jump_fast"]
-            md = sum(diffs) / n_pairs
-            pv = paired_t_pvalue(diffs)
-            row = {
-                "eta": eta,
-                "delay": d,
-                "n_pairs": n_pairs,
-                "mc_sync": round(mc_s / n_pairs, 4),
-                "mc_async": round(mc_a / n_pairs, 4),
-                "mean_delta": round(md, 4),
-                "sw_fast_sync": round(sw_s / n_pairs, 4),
-                "sw_fast_async": round(sw_a / n_pairs, 4),
-                "jump_fast_async": round(jf_a / n_pairs, 4),
-                "p_raw": round(pv, 6),
-            }
-            rows.append(row)
-            star = "*" if pv < 0.05 else " "
-            print(
-                f"  eta={eta:.2f} d={d}: delta={md:+.4f}{star} "
-                f"(sync={row['mc_sync']:.3f}, async={row['mc_async']:.3f}) "
-                f"sw={row['sw_fast_sync']:.3f}->{row['sw_fast_async']:.3f} p={pv:.5f}"
-            )
-
+    pair_rows = []
+    ap = argparse.ArgumentParser(); ap.add_argument("--workers", type=int, default=4)
+    workers = ap.parse_args().workers
+    print(f"Running continuous (p_C, p_D) sweep [fixed beliefs]: {len(ETAS)} etas x {len(DELAYS)} delays x {n_pairs} paired eps, workers={workers}...", flush=True)
+    cells = [(c, eta, d, n_pairs) for c, (eta, d) in enumerate((e, d) for e in ETAS for d in DELAYS)]
+    if workers > 1:
+        with ProcessPoolExecutor(max_workers=workers) as ex:
+            results = list(ex.map(_run_cell, cells))
+    else:
+        results = [_run_cell(c) for c in cells]
+    for row, prs in results:
+        rows.append(row); pair_rows.extend(prs)
+        print(f"  eta={row['eta']:.2f} d={row['delay']}: delta={row['mean_delta']:+.4f} "
+              f"[{row['ci_lo']:+.4f},{row['ci_hi']:+.4f}] (sync={row['mc_sync']:.3f}, async={row['mc_async']:.3f}) "
+              f"sw={row['sw_fast_sync']:.3f}->{row['sw_fast_async']:.3f} p={row['p_raw']:.5f}", flush=True)
+    # Declared Holm family: all 20 eta x delay cells of this experiment.
+    for row, p_holm in zip(rows, stats_helper.holm_adjust([r["p_raw"] for r in rows])):
+        row["p_holm"] = p_holm
+        row["p_raw"] = round(row["p_raw"], 6); row["p_holm"] = round(p_holm, 6)
     with (OUT_DIR / "continuous_policy_results.csv").open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
-        w.writeheader()
-        w.writerows(rows)
-
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
+    archive_utils.write_pair_deltas(OUT_DIR, pair_rows)
+    archive_utils.write_config(
+        OUT_DIR, script="queue2_1_continuous_policies.py",
+        params={"belief_context": "fixed", "etas": ETAS, "delays": DELAYS, "n_pairs_per_cell": n_pairs,
+                "ratio": 20, "horizon": 180, "hazard": 0.08, "tremble": 0.02, "c_switch_flat": 0.35,
+                "init_pairs": [str(x) for x in INIT_PAIRS],
+                "holm_family": "all 20 eta x delay cells", "workers": workers, "ci": "percentile bootstrap B=10000 (iid pairs; disjoint seeds per cell)",
+                "confounds_noted": "flat c_switch vs eta (small steps rarely clear it); beliefs on 5x5 reference grid while own policy continuous (off-support); act p_init=1.0 vs Bayes/planner p_init=0.5 (flip-tremble); INIT (0.75,0) labelled CAUTIOUS vs canonical (0.75,0.25); horizon 180 vs 240 elsewhere"},
+        seed_ranges={"cells_disjoint": [SEED_BASE, SEED_BASE + len(ETAS) * len(DELAYS) * n_pairs - 1]},
+        outputs=["continuous_policy_results.csv", "pair_deltas.csv", "summary.json", "config.json"])
     elapsed = time.time() - t0
-    (OUT_DIR / "summary.json").write_text(json.dumps({"elapsed_sec": round(elapsed, 2), "rows": rows}, indent=2))
+    (OUT_DIR / "summary.json").write_text(json.dumps({"elapsed_sec": round(elapsed, 2), "belief_context": "fixed", "rows": rows}, indent=2))
     print(f"\nDONE in {elapsed:.1f}s -> {OUT_DIR}")
 
 

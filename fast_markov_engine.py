@@ -181,6 +181,11 @@ class FastEpisodeParams:
     cooldown_k: int = 0
     entropy_throttle: Optional[float] = None
     schedule: str = "even"
+    # "fixed" (default): belief update conditions on the self-action the
+    # opponent had received (sr-1-delay_other_direction); "legacy": sr-1.
+    # NOTE: the precomputed table is a zero-delay planner rollout; there is
+    # no planner_delay_aware option in this engine (use fixed_pie_stag_hunt).
+    belief_context: str = "fixed"
 
 
 def _bayesian_update_fast(
@@ -212,6 +217,7 @@ def _bayesian_update_fast(
 
 def run_fast_episode(table: FastMarkovTable, params: FastEpisodeParams) -> Dict[str, float]:
     """Run one paired episode using a precomputed FastMarkovTable."""
+    sim.belief_context_action([], 0, params.delay_a, params.belief_context)  # validate flag
     policies = table.policies
     n_pol = table.n
     eff_c = [
@@ -260,12 +266,12 @@ def run_fast_episode(table: FastMarkovTable, params: FastEpisodeParams) -> Dict[
             post_b = sim.apply_hazard(post_b, params.hazard)
 
         for send_round, obs_b in del_a:
-            ctx_a = hist_a[send_round - 1] if send_round > 0 else None
+            ctx_a = sim.belief_context_action(hist_a, send_round, params.delay_b, params.belief_context)
             if params.p_reveal < 1.0:
                 post_a = _bayesian_update_fast(post_a, obs_b, ctx_a, policies, params.tremble)
             last_obs_b_for_a = obs_b
         for send_round, obs_a in del_b:
-            ctx_b = hist_b[send_round - 1] if send_round > 0 else None
+            ctx_b = sim.belief_context_action(hist_b, send_round, params.delay_a, params.belief_context)
             if params.p_reveal < 1.0:
                 post_b = _bayesian_update_fast(post_b, obs_a, ctx_b, policies, params.tremble)
             last_obs_a_for_b = obs_a

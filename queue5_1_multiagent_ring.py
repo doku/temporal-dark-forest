@@ -4,6 +4,13 @@ Each node maintains a single active reactive policy shared across all its
 neighbors (enabling cross-edge spillover cascades) and an independent Bayesian
 posterior per neighbor. Tests all_sync vs. one_fast (rho=20) vs. one_fast_burst
 across N=3 triangle, N=5 ring, and N=5 complete graph at d in {0, 1, 2}.
+
+Belief context (v4): ``belief_context="fixed"`` (default) conditions each
+per-neighbor Bayesian update on the self-action the neighbor had actually
+received when it chose the observed action, ``sent_hist[sr-1-delay]`` (see
+``exp1_simulator.belief_context_action``). ``"legacy"`` reproduces the
+original ``sent_hist[sr-1]`` context, which is correct only at d=0 and
+produced the archived ``runs/queue_5_1_multiagent_cascades/`` results.
 """
 
 from __future__ import annotations
@@ -20,7 +27,9 @@ import exp1_simulator as sim
 import fast_markov_engine as fme
 import fixed_pie_stag_hunt as fp
 
-OUT_DIR = Path("runs/queue_5_1_multiagent_cascades")
+# v4 default: fixed beliefs, fresh seeds; legacy archive is
+# runs/queue_5_1_multiagent_cascades/ (seeds 160000+, belief_context="legacy").
+OUT_DIR = Path("runs/v4_queue5_1")
 DELAYS = [0, 1, 2]
 INIT_NAMES = ["ALL_C", "ALL_D", "TFT", "GENEROUS", "CAUTIOUS"]
 
@@ -56,7 +65,9 @@ def run_network_episode(
     hazard: float = 0.08,
     tremble: float = 0.02,
     c_switch: float = 0.35,
+    belief_context: str = "fixed",  # "fixed" (default) or "legacy"
 ) -> Dict[str, float]:
+    sim.belief_context_action([], 0, delay, belief_context)  # validate flag early
     n_nodes, edges = make_edges(topology)
     pols = table.policies
     n_pol = table.n
@@ -94,7 +105,7 @@ def run_network_episode(
             for v in neighbors[u]:
                 posts[u][v] = sim.apply_hazard(posts[u][v], hazard)
             for v, sr, act_v in inboxes[u].pop(t, ()):
-                ctx_u = sent_hist[u][v][sr - 1] if sr > 0 else None
+                ctx_u = sim.belief_context_action(sent_hist[u][v], sr, delay, belief_context)
                 posts[u][v] = fme._bayesian_update_fast(posts[u][v], act_v, ctx_u, pols, tremble)
                 last_obs[u][v] = act_v
 
@@ -180,7 +191,7 @@ def main() -> None:
             arm_res: Dict[str, List[Dict[str, float]]] = {}
             for arm in ("all_sync", "one_fast", "one_fast_burst"):
                 arm_res[arm] = [
-                    run_network_episode(table, topo, arm, d, 160000 + s)
+                    run_network_episode(table, topo, arm, d, 540000 + s, belief_context="fixed")
                     for s in range(n_seeds)
                 ]
             sync_net = [r["network_mc"] for r in arm_res["all_sync"]]

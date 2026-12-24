@@ -3,6 +3,27 @@
 
 *By Jason Wang*
 
+> **HISTORICAL / SUPERSEDED — v4 correction (2026-12-23).** This v2
+> post is retained for provenance only; do not cite its findings as
+> current. Its headline — faster thinking breaks trust under short
+> lag, calmer pacing / burst compute brings it back, 25% disclosure
+> fixes it, and the classical 97%→0% strike switch — is **retracted**.
+> The lag harm was an artefact of a belief-update bug: delayed
+> observations were conditioned on the wrong own-action history, so
+> agents misattributed stale moves. Under corrected beliefs faster
+> search helps at every delay tested in the canonical design
+> (Δ = +0.0247/+0.0213/+0.0214 at d = 0/1/2, interaction −0.0033 ns;
+> cooperative initialisations, fixed beliefs, delay-aware planner,
+> n = 500 pairs/cell, seeds 550000–550499;
+> `runs/v4_headline/headline_table.md`), commit pacing slightly
+> *hurts* at d = 2, and oracle disclosure lowers absolute
+> cooperation. Current post:
+> [`TEMPORAL_DARK_FOREST_BLOG_POST_V4.md`](TEMPORAL_DARK_FOREST_BLOG_POST_V4.md);
+> current paper: `temporal_dark_forest_paper_v4.tex`. The v2 title's
+> agency framing ("When AI Chooses to Cooperate") is also retired:
+> these are 25-policy Bayesian agents in one game family, no LLM
+> agents were run.
+
 In Liu Cixin’s sci-fi classic *The Dark Forest*, two alien civilizations meet across the void of space. Neither wants war. Both might even be genuinely peaceful. Yet they still end up shooting first.
 
 The culprit isn’t malice—it’s **waiting in the dark**. Because light travels slowly across galaxies, a message asking “Are you friendly?” can take years or centuries to arrive. In that silence, a **chain of distrust** takes over: *I know I’m peaceful, but I can’t prove it to you. Even if you seem calm today, you might doubt me—or worry that I’ll doubt you—so you might attack first just to stay safe. Knowing that, my safest move is to strike first.*

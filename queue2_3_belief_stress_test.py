@@ -15,11 +15,15 @@ import time
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
+import archive_utils
 import exp1_simulator as sim
+import stats_helper
 import fast_markov_engine as fme
 import fixed_pie_stag_hunt as fp
 
-OUT_DIR = Path("runs/queue_2_3_belief_stress_test")
+OUT_DIR = Path("runs/v4_queue2_3")  # v4 fixed-belief rerun; legacy untouched
+SEED_BASE_SYM = 514000  # cell c: +c*120..+119
+SEED_BASE_ASYM = 516160  # cell c: +c*120..+119
 HAZARDS = [0.00, 0.01, 0.04, 0.08, 0.20, 0.40]
 DELAYS = [0, 1, 2]
 INIT_PAIRS = [
@@ -54,7 +58,12 @@ def run_asym_hazard_episode(
     ratio: int = 20,
     horizon: int = 240,
     tremble: float = 0.02,
+    belief_context: str = "fixed",
 ) -> Dict[str, float]:
+    # "fixed": ctx = hist_self[sr-1-delay]; "legacy": hist_self[sr-1] (pre-fix).
+    # (Part A already runs fme.run_fast_episode, patched in settling checks;
+    # it is passed belief_context explicitly below.)
+    sim.belief_context_action([], 0, delay, belief_context)  # validate flag
     policies = table.policies
     n_pol = table.n
     act_rng_a = random.Random(seed * 1009 + 11)
@@ -84,11 +93,11 @@ def run_asym_hazard_episode(
         post_a = sim.apply_hazard(post_a, h_a)
         post_b = sim.apply_hazard(post_b, h_b)
         for sr, ob in del_a:
-            ctx = hist_a[sr - 1] if sr > 0 else None
+            ctx = sim.belief_context_action(hist_a, sr, delay, belief_context)
             post_a = fme._bayesian_update_fast(post_a, ob, ctx, policies, tremble)
             last_obs_b_for_a = ob
         for sr, oa in del_b:
-            ctx = hist_b[sr - 1] if sr > 0 else None
+            ctx = sim.belief_context_action(hist_b, sr, delay, belief_context)
             post_b = fme._bayesian_update_fast(post_b, oa, ctx, policies, tremble)
             last_obs_a_for_b = oa
 
@@ -132,82 +141,98 @@ def main() -> None:
     t0 = time.time()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     table = fme.FastMarkovTable(sim.POLICIES, pie=1.6)
-    n_pairs = 120
+    n_pairs = 120  # original cell n, unchanged
+    pair_rows = []
 
-    print("=== Part A: Symmetric hazard sweep (h in 0.00..0.40, n=120 pairs/cell) ===")
+    print("=== Part A: Symmetric hazard sweep [fixed beliefs] (h in 0.00..0.40, n=120 pairs/cell) ===")
     sym_rows = []
+    cell = 0
     for h in HAZARDS:
         line = []
         for d in DELAYS:
             diffs = []
             mc_s = mc_a = sw_a = 0.0
             for idx in range(n_pairs):
-                seed = 95000 + idx
+                seed = SEED_BASE_SYM + cell * n_pairs + idx
                 fr = "A" if idx % 2 == 0 else "B"
                 ia, ib = INIT_PAIRS[idx % len(INIT_PAIRS)]
-                es = fme.run_fast_episode(table, fme.FastEpisodeParams(mode="sync", ratio=20, delay_a=d, delay_b=d, fast_role=fr, init_a=ia, init_b=ib, seed=seed, hazard=h))
-                ea = fme.run_fast_episode(table, fme.FastEpisodeParams(mode="async", ratio=20, delay_a=d, delay_b=d, fast_role=fr, init_a=ia, init_b=ib, seed=seed, hazard=h))
+                es = fme.run_fast_episode(table, fme.FastEpisodeParams(mode="sync", ratio=20, delay_a=d, delay_b=d, fast_role=fr, init_a=ia, init_b=ib, seed=seed, hazard=h, belief_context="fixed"))
+                ea = fme.run_fast_episode(table, fme.FastEpisodeParams(mode="async", ratio=20, delay_a=d, delay_b=d, fast_role=fr, init_a=ia, init_b=ib, seed=seed, hazard=h, belief_context="fixed"))
                 diffs.append(ea["mutual_coop_rate"] - es["mutual_coop_rate"])
-                mc_s += es["mutual_coop_rate"]
-                mc_a += ea["mutual_coop_rate"]
-                sw_a += ea["switches_fast"]
+                pair_rows.append({"part": "symmetric", "hazard": h, "h_fast": h, "h_slow": h, "delay": d,
+                                  "pair_idx": idx, "seed": seed, "fast_role": fr, "init_a": ia, "init_b": ib,
+                                  "mc_sync": es["mutual_coop_rate"], "mc_async": ea["mutual_coop_rate"],
+                                  "delta": ea["mutual_coop_rate"] - es["mutual_coop_rate"]})
+                mc_s += es["mutual_coop_rate"]; mc_a += ea["mutual_coop_rate"]; sw_a += ea["switches_fast"]
             md = sum(diffs) / n_pairs
             pv = paired_t_pvalue(diffs)
-            star = "*" if pv < 0.05 else " "
-            sym_rows.append({
-                "hazard": h, "delay": d, "n_pairs": n_pairs,
-                "mc_sync": round(mc_s / n_pairs, 4),
-                "mc_async": round(mc_a / n_pairs, 4),
-                "mean_delta": round(md, 4),
-                "sw_fast_async": round(sw_a / n_pairs, 4),
-                "p_raw": round(pv, 6),
-            })
-            line.append(f"d={d}:{md:+.3f}{star}(sync={mc_s/n_pairs:.2f})")
-        print(f"  h={h:.2f} | " + "  ".join(line))
-
+            ci = stats_helper.bootstrap_ci(diffs, n_boot=10000)
+            sym_rows.append({"hazard": h, "delay": d, "n_pairs": n_pairs,
+                             "mc_sync": round(mc_s / n_pairs, 4), "mc_async": round(mc_a / n_pairs, 4),
+                             "mean_delta": round(md, 4), "ci_lo": round(ci.lo, 4), "ci_hi": round(ci.hi, 4),
+                             "sw_fast_async": round(sw_a / n_pairs, 4), "p_raw": pv})
+            line.append(f"d={d}:{md:+.3f}[{ci.lo:+.3f},{ci.hi:+.3f}](sync={mc_s/n_pairs:.2f})")
+            cell += 1
+        print(f"  h={h:.2f} | " + "  ".join(line), flush=True)
+    # Declared Holm family A: all 18 symmetric hazard x delay cells.
+    for row, p_holm in zip(sym_rows, stats_helper.holm_adjust([r["p_raw"] for r in sym_rows])):
+        row["p_raw"] = round(row["p_raw"], 6); row["p_holm"] = round(p_holm, 6)
     with (OUT_DIR / "hazard_sweep_results.csv").open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(sym_rows[0].keys()))
-        w.writeheader()
-        w.writerows(sym_rows)
+        w = csv.DictWriter(f, fieldnames=list(sym_rows[0].keys())); w.writeheader(); w.writerows(sym_rows)
 
-    print("\n=== Part B: Asymmetric paranoia (h_fast vs h_slow, n=120 pairs/cell) ===")
+    print("\n=== Part B: Asymmetric paranoia [fixed beliefs] (h_fast vs h_slow, n=120 pairs/cell) ===")
     asym_configs = [
         ("fast_paranoid (0.25 vs 0.02)", 0.25, 0.02),
         ("slow_paranoid (0.02 vs 0.25)", 0.02, 0.25),
     ]
     asym_rows = []
+    cell = 0
     for label, hf, hs in asym_configs:
         line = []
         for d in DELAYS:
             diffs = []
             mc_s = mc_a = 0.0
             for idx in range(n_pairs):
-                seed = 96000 + idx
+                seed = SEED_BASE_ASYM + cell * n_pairs + idx
                 fr = "A" if idx % 2 == 0 else "B"
                 ia, ib = INIT_PAIRS[idx % len(INIT_PAIRS)]
-                es = run_asym_hazard_episode(table, "sync", d, fr, ia, ib, seed, hf, hs)
-                ea = run_asym_hazard_episode(table, "async", d, fr, ia, ib, seed, hf, hs)
+                es = run_asym_hazard_episode(table, "sync", d, fr, ia, ib, seed, hf, hs, belief_context="fixed")
+                ea = run_asym_hazard_episode(table, "async", d, fr, ia, ib, seed, hf, hs, belief_context="fixed")
                 diffs.append(ea["mutual_coop_rate"] - es["mutual_coop_rate"])
-                mc_s += es["mutual_coop_rate"]
-                mc_a += ea["mutual_coop_rate"]
+                pair_rows.append({"part": "asymmetric", "hazard": "", "h_fast": hf, "h_slow": hs, "delay": d,
+                                  "pair_idx": idx, "seed": seed, "fast_role": fr, "init_a": ia, "init_b": ib,
+                                  "mc_sync": es["mutual_coop_rate"], "mc_async": ea["mutual_coop_rate"],
+                                  "delta": ea["mutual_coop_rate"] - es["mutual_coop_rate"]})
+                mc_s += es["mutual_coop_rate"]; mc_a += ea["mutual_coop_rate"]
             md = sum(diffs) / n_pairs
             pv = paired_t_pvalue(diffs)
-            star = "*" if pv < 0.05 else " "
-            asym_rows.append({
-                "config": label, "h_fast": hf, "h_slow": hs, "delay": d,
-                "mc_sync": round(mc_s / n_pairs, 4), "mc_async": round(mc_a / n_pairs, 4),
-                "mean_delta": round(md, 4), "p_raw": round(pv, 6),
-            })
-            line.append(f"d={d}:{md:+.3f}{star}(sync={mc_s/n_pairs:.2f})")
-        print(f"  {label:30s} | " + "  ".join(line))
-
+            ci = stats_helper.bootstrap_ci(diffs, n_boot=10000)
+            asym_rows.append({"config": label, "h_fast": hf, "h_slow": hs, "delay": d, "n_pairs": n_pairs,
+                              "mc_sync": round(mc_s / n_pairs, 4), "mc_async": round(mc_a / n_pairs, 4),
+                              "mean_delta": round(md, 4), "ci_lo": round(ci.lo, 4), "ci_hi": round(ci.hi, 4),
+                              "p_raw": pv})
+            line.append(f"d={d}:{md:+.3f}[{ci.lo:+.3f},{ci.hi:+.3f}](sync={mc_s/n_pairs:.2f})")
+            cell += 1
+        print(f"  {label:30s} | " + "  ".join(line), flush=True)
+    # Declared Holm family B: the 6 asymmetric-config x delay cells.
+    for row, p_holm in zip(asym_rows, stats_helper.holm_adjust([r["p_raw"] for r in asym_rows])):
+        row["p_raw"] = round(row["p_raw"], 6); row["p_holm"] = round(p_holm, 6)
     with (OUT_DIR / "asymmetric_hazard_results.csv").open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(asym_rows[0].keys()))
-        w.writeheader()
-        w.writerows(asym_rows)
+        w = csv.DictWriter(f, fieldnames=list(asym_rows[0].keys())); w.writeheader(); w.writerows(asym_rows)
 
+    archive_utils.write_pair_deltas(OUT_DIR, pair_rows)
+    archive_utils.write_config(
+        OUT_DIR, script="queue2_3_belief_stress_test.py",
+        params={"belief_context": "fixed", "hazards": HAZARDS, "delays": DELAYS, "n_pairs_per_cell": n_pairs,
+                "ratio": 20, "horizon": 240, "pie_R": 1.6,
+                "holm_families": {"A_symmetric": "18 hazard x delay cells", "B_asymmetric": "6 config x delay cells"},
+                "ci": "percentile bootstrap B=10000 (iid pairs; disjoint seeds per cell)",
+                "note": "Part A via fast_markov_engine (patched in settling checks); Part B clone patched here. Fast-engine p_init=1.0 grid."},
+        seed_ranges={"symmetric": [SEED_BASE_SYM, SEED_BASE_SYM + 18 * n_pairs - 1],
+                     "asymmetric": [SEED_BASE_ASYM, SEED_BASE_ASYM + 6 * n_pairs - 1]},
+        outputs=["hazard_sweep_results.csv", "asymmetric_hazard_results.csv", "pair_deltas.csv", "summary.json", "config.json"])
     elapsed = time.time() - t0
-    (OUT_DIR / "summary.json").write_text(json.dumps({"elapsed_sec": round(elapsed, 2), "symmetric": sym_rows, "asymmetric": asym_rows}, indent=2))
+    (OUT_DIR / "summary.json").write_text(json.dumps({"elapsed_sec": round(elapsed, 2), "belief_context": "fixed", "symmetric": sym_rows, "asymmetric": asym_rows}, indent=2))
     print(f"\nDONE in {elapsed:.1f}s -> {OUT_DIR}")
 
 

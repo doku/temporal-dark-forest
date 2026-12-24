@@ -1,0 +1,1587 @@
+% Temporal Dark Forest -- paper v4 (Phase 2A finalization, 2026-12-23)
+% =====================================================================
+% All results below are Phase 1 fixed-belief reruns (tracks T1--T7)
+% plus the settling checks cited as such. No v2/v3 queue number is
+% quoted as a finding; legacy numbers appear only in the correction
+% note and in explicitly labelled legacy-vs-fixed contrasts.
+% Canonical headline: Track T6 (cooperative inits, fixed beliefs,
+% delay-aware planner). Other tracks used the zero-delay planner and
+% say so where their numbers appear.
+%
+% BUILD: no TeX toolchain on the authoring VM (pdflatex/xelatex/
+% lualatex/tectonic/latexmk/bibtex all absent, checked 2026-12-23).
+% This file is LaTeX source only and has NOT been compiled. It uses
+% a standard article class and common packages only, and contains no
+% figures. Classical section expanded 2026-12-24 (book-faithful
+% variant, classical/ tree); still source-only and uncompiled.
+% First task on a TeX-capable machine: compile, fix, and
+% record the toolchain here.
+% =====================================================================
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\graphicspath{{./}{../runs/}}
+
+\title{Temporal Dark Forest, Corrected:\\
+  Faster Search Helps Coordination Under Delayed Feedback\\
+  When Beliefs Are Conditioned on the Right History}
+\author{Jason Wang (Independent Researcher)}
+\date{Version 4 --- \today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study two stylised Bayesian agents coordinating in a repeated
+balanced-pie Stag Hunt when feedback about the opponent's actions
+arrives with a delay of $d$ rounds and one agent can search its
+policy space faster than the other (speed ratio $\rho$). Earlier
+versions of this paper (v2, v3) reported that faster thinking helps
+cooperation at zero delay but harms it under short lag --- a sign
+flip. \textbf{That result is retracted.} It was an artefact of a
+belief-update bug: agents conditioned the likelihood of a delayed
+observation on their own most recent action history rather than on
+the history the opponent was actually responding to. With beliefs
+conditioned on the correct history and a delay-aware planner, the
+canonical experiment (balanced-pie Stag Hunt, $R=1.6$, $\rho=20$,
+cooperative initialisations, $n=500$ paired episodes per cell,
+seeds 550000--550499) finds that faster search raises mutual
+cooperation at every delay tested:
+$\Delta(0)=+0.0247$ $[+0.0179,+0.0315]$,
+$\Delta(1)=+0.0213$ $[+0.0164,+0.0265]$, and
+$\Delta(2)=+0.0214$ $[+0.0169,+0.0261]$, where
+$\Delta(d)$ is the paired async-minus-sync mutual-cooperation
+difference and intervals are seed-clustered 95\% bootstrap CIs
+(pair-level data: \texttt{runs/v4\_headline/pair\_deltas.csv}).
+The interaction $\Delta(2)-\Delta(0)=-0.0033$ $[-0.0112,+0.0047]$
+is not significant: the benefit is flat across delay. Exact
+planning on wrong-context beliefs is the worst configuration
+tested ($\Delta=-0.144$ at $d=2$ under legacy beliefs with the
+delay-aware planner, same design), so the hazard this work
+documents is misattribution under delay, not thinking speed.
+Equal-compute controls show the benefit is search intensity plus
+symmetry, not asymmetry: speeding up the slow agent helps more,
+and staggered commit is the best arm tested. There is nothing
+left to mitigate at $d=2$; commit pacing helps at $d=0$ and hurts
+slightly at $d=2$. A small number of harms survive honestly
+(abundant-pie, resource pool-burn, extreme perceived stakes and
+channel noise at $d=0$, and a small memory-1 adaptive harm at
+$d\ge2$), and the classical spatial baseline's $97\%\to0\%$ switch
+does not survive fixing its information leakage. We also verify
+that the shipped classical model contains no chain of suspicion
+at all --- its recursive suspicion is a binary switch
+($q\in\{\text{prior},1.0\}$, threshold $\approx0.478$, silence
+uninformative, reasoning depth $k\ge1$ identical) --- and study a
+new, labelled book-faithful variant in which recursive doubt can
+compound. In that model (assumed payoffs throughout; model
+results, not validation of the fiction) benevolent pairs ignite
+at a hostile prior $p^{*}\approx0.127$ versus $\approx0.472$ for
+the shipped null, striking at $0.254$ at prior $0.10$ and $0.815$
+at $0.25$ ($n=1000$/cell); but what moves the strike rate is
+mostly payoff geometry and choice noise, not the book's
+signature mechanisms (silence, cheap talk, delay, and depth are
+marginal), anticipated technological explosion does not flip
+boom-defusing at book constants, and broadcast signalling
+cascades eliminate $\approx62\%$ of a population with zero
+malicious agents. Scope: 25-policy
+Bayesian agents in one coordination-game family, horizon
+$T=240$; no large-language-model agents were run, and nothing
+here directly measures deployed AI systems.
+\end{abstract}
+
+\section{Introduction}
+
+Liu's \emph{Dark Forest} \cite{liu2008} imagines a chain of
+suspicion under long communication lag: because intentions cannot
+be verified in time, hiding or pre-empting can appear rational
+even between parties that would prefer peace. That is fiction,
+used here only as a framing device and analogy, not as evidence.
+Section~\ref{sec:classical} now also treats that framing as a
+modelling question in its own right: whether the shipped
+classical model contains a chain of suspicion at all (it does
+not), and what happens in a labelled book-faithful variant
+built so that recursive doubt can compound. Those are model
+results about assumed payoff structures, not evidence about
+civilisations, and no temporal claim rests on them. The fiction
+also motivates a narrower, testable question: in a repeated
+coordination game with delayed feedback, what does a
+thinking-speed (policy-search) advantage do to mutual
+cooperation, and what does \emph{mis-conditioned belief updating}
+--- explaining a counterpart's stale behaviour as a response to
+one's current behaviour --- do?
+
+Versions 2 and 3 of this paper answered the first half with a
+sign flip: faster search helped at zero delay and harmed under a
+delay of two rounds, with a ``critical delay,'' a danger zone at
+short lags, and a ranked set of mitigations headed by ``burst
+compute.'' \textbf{That answer is retracted.} The harm was
+produced by a bug in the agents' belief update, described in
+full in Section~\ref{sec:correction}, which every reader should
+read before quoting any number from v2 or v3. This version
+rebuilds the evidence base under corrected beliefs: every queue
+experiment was rerun (tracks T1--T5), the planner was ablated
+and a canonical headline declared in advance (T6), and the
+classical spatial baseline was rerun with its information
+leakage fixed (T7).
+
+The corrected thesis is: \emph{faster search helps coordination
+at every delay tested when beliefs are conditioned on the
+history the opponent was responding to; apparent harm arose from
+stale-context belief updating, and exact planning on such beliefs
+amplifies it.} The risk is misattribution under delay, not
+thinking speed. Contributions, each tied to archived pair-level
+data, are: (i) the correction itself, with the bug isolated at
+matched seeds (Section~\ref{sec:correction}); (ii) a canonical
+headline with a declared Holm family, clustered inference, and
+an interaction test, showing a delay-flat benefit
+(Section~\ref{sec:headline}); (iii) a mechanism account ---
+wrong-context updating collapses cooperation for everyone, and
+a delay-aware planner makes legacy beliefs worse, not better
+(Section~\ref{sec:mechanism}); (iv) an active-ingredient
+decomposition showing search intensity and symmetry, not
+asymmetry, drive the benefit, and that the former mitigations
+have nothing to mitigate at $d=2$
+(Section~\ref{sec:ingredient}); (v) a boundary map under
+corrected beliefs, including the harms that survive
+(Section~\ref{sec:boundary}); (vi) network results with pre-specified criteria, reported
+where they fail (Section~\ref{sec:networks}), and a classical
+section that verifies the shipped model has no chain of
+suspicion and maps a book-faithful variant's ignition,
+drivers, and fragilities (Section~\ref{sec:classical}); and
+(vii) a reproducibility apparatus --- per-experiment accounting,
+pair-level deltas for every v4 run, and a claim-to-source table
+(Section~\ref{sec:repro}).
+
+Section~\ref{sec:related} positions the work;
+Section~\ref{sec:classical} covers the spatial models --- the
+shipped baseline, its missing chain, and the book-faithful
+variant --- as analogy and model study only; Section~\ref{sec:methods} pins the agents, the
+delay convention, and the canonical conditions that travel with
+every headline number; Section~\ref{sec:results} reports the
+reruns; Sections~\ref{sec:discussion}--\ref{sec:limitations}
+discuss and bound the claims.
+
+\section{Correction and Retraction Note for v2 and v3}
+\label{sec:correction}
+
+Versions 2 and 3 reported a sign flip: at canonical conditions
+(balanced-pie Stag Hunt, $R=1.6$, $\rho=20$), a faster agent
+raised mutual cooperation at zero feedback delay and lowered it
+under a delay of two rounds, with a ``critical delay'' $d^{*}=1$,
+a danger zone at short lags, and a ranked set of mitigations
+headed by ``burst compute.'' \textbf{The sign flip, the $d=2$
+harm, the critical delay, the danger zone, and the mitigation
+ranking as stated are retracted.} They were produced by a bug in
+the agents' belief update, described below. The $d=0$ benefit
+survives; under corrected beliefs the effect at $d=2$ is
+positive, not negative (Section~\ref{sec:headline}).
+
+\paragraph{The bug.} When an observation of the opponent's action
+arrived after a delay of $d$ rounds, the agent updated its
+posterior over the opponent's policy by conditioning the
+likelihood on its own action history as of the round the
+observation was \emph{received}
+(\texttt{hist\_self[send\_round-1]} in the code), rather than on
+the history the opponent had actually seen when choosing that
+action (\texttt{hist\_self[send\_round-1-d]}). At $d=0$ the two
+coincide, so zero-delay results were unaffected. At $d\ge1$ every
+agent was, in effect, explaining the opponent's past behaviour
+as a response to its own present behaviour --- a systematic
+misattribution. The planner additionally rolled out a zero-delay
+future; that modelling choice is now labelled wherever it is
+used and ablated in Section~\ref{sec:mechanism}, where the
+canonical headline instead uses a delay-aware planner.
+
+\paragraph{Evidence.} In the settling checks (fresh seeds,
+$n=500$ paired episodes per cell, canonical conditions except a
+zero-delay planner; full report archived with the repository
+audit), changing \emph{only} the likelihood context moved the
+$d=2$ effect from $-0.052$ (legacy beliefs, cooperative
+initialisation) to $+0.036$ (corrected beliefs), and the
+delay-interaction $\Delta(d{=}2)-\Delta(d{=}0)$ from $-0.077$ to
+$+0.011$; the $d=0$ effect was $+0.025$ under both. The legacy
+arm replicated the archived v2/v3 magnitudes on fresh seeds, so
+the reversal is attributable to the fix, not to seed selection.
+Mechanistically, legacy beliefs collapsed synchronous mutual
+cooperation from $\approx0.90$ to $\approx0.57$ at $d\ge1$:
+wrong-context updating was destroying cooperation for everyone,
+slightly more for the faster agent. Phase 1 re-established the
+contrast at production scale in several independent designs; for
+example, in the delay$\times$speed heatmap (balanced-pie
+$R=1.6$, $\rho=16$, $d=1$, $n=500$ pairs, seeds 500000--500499,
+zero-delay planner, pair-level data
+\texttt{runs/v4\_queue1\_3/pair\_deltas.csv}) the legacy headline
+cell $\Delta=-0.119$ (sync MC $0.576$, archived $n=120$) becomes
+$\Delta=+0.033$ $[+0.027,+0.039]$ with sync MC $0.904$ under
+fixed beliefs, and in a same-seed holdout-style rerun
+($n=500$/delay) $\Delta(d{=}2)$ moves from $-0.072$ legacy to
+$+0.034$ $[+0.029,+0.040]$ fixed
+(\texttt{runs/v4\_solidification/pair\_deltas.csv}).
+
+\paragraph{What else falls with the bug.} Every v3 queue result
+(heatmap/$d^{*}$, boundary conditions, partial transparency,
+channel noise, asymmetry, mitigation ranking, network cascades)
+was computed with cloned simulators carrying the same
+wrong-context update, and is therefore
+\textbf{legacy-contaminated}: none of those numbers may be
+quoted as findings. Each was rerun under corrected beliefs in
+this version --- queue 1 (heatmap, matched coverage,
+balanced-pie phase sweep), queue 2 (step size, memory-1, hazard)
+and the planning-noise sweep, queue 3 (transparency, channel
+noise, asymmetry), queue 4 mitigations with equal-compute
+controls, queue 5 networks with robustness, solidification, and
+the resource game, and the classical baseline with leakage
+fixed --- and the rerun verdicts are reported in
+Section~\ref{sec:results}, including where claims die or invert.
+Two further v2/v3 claims are corrected independently of the bug:
+(i) ``burst compute'' was not compute-matched as coded (the burst
+agent received far fewer total evaluations); re-analysis showed
+the active ingredient was the commit freeze --- periodic
+strategy revision (commit pacing/cooldown) --- under legacy
+beliefs where there was a large deficit to repair. Under
+corrected beliefs pacing helps at $d=0$ and hurts slightly at
+$d=2$ (Section~\ref{sec:ingredient}), so it is not a delay
+remedy. (ii) The v3 abstract's aggregate simulation count mixed
+incompatible units (encounters, episodes, pairs) and is replaced
+by the per-experiment accounting table in
+Appendix~\ref{app:accounting}; units are never summed across
+kinds.
+
+\paragraph{What survives.} The $d=0$ search-intensity benefit; the
+qualitative lesson that belief conditioning under delay is
+load-bearing; a small number of honestly surviving harms
+(Section~\ref{sec:boundary}); and the codebase, tests, and
+archived data, now with pair-level deltas. The classical
+baseline survives only as an explicitly illustrative
+constructed-payoff model, and its headline switch does not
+survive the leakage fix (Section~\ref{sec:classical}). We thank
+the audit process that caught this; the audit and settling-check
+reports are archived with the code. Errors of this kind are
+exactly what the claim-to-source table
+(\texttt{docs/v4\_claim\_source\_table.md}) is meant to make
+checkable in future.
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Repeated games and cooperation.} Reciprocity can
+sustain cooperation in iterated dilemmas when the shadow of the
+future is long enough \cite{axelrod1981}, but folk-theorem
+multiplicity means theory alone does not select the outcome;
+learning dynamics do \cite{fudenberg1986}. Reciprocal strategies
+are fragile to noise, and calibrated generosity or
+error-correcting rules repair them
+\cite{molander1985,nowak1993}. Our agents are not reciprocity
+rules: cooperation here is a property of belief-driven policy
+search, and the relevant fragility turned out to be in the
+belief update's time context, not in the strategy's generosity.
+
+\paragraph{Coordination and equilibrium selection.} The Stag Hunt
+opposes a payoff-dominant mutual-cooperation equilibrium to a
+risk-dominant safe equilibrium \cite{harsanyi1988}; in global
+games, small private noise in observations selects the
+risk-dominant equilibrium \cite{carlsson1993}. That is the
+closest classical result to ``imperfect information selects the
+safe outcome,'' and it frames --- and bounds --- any claim that
+delayed or misattributed information degrades coordination: the
+selection is done by what agents believe, which is why
+conditioning those beliefs on the right history matters.
+Commitment \cite{schelling1960} is the game-theoretic ancestor of
+commit pacing, with a difference we state plainly: Schelling
+commitment works through the opponent's \emph{knowledge} of the
+binding, whereas our pacing arms were not disclosed to the
+opponent, who saw only actions; we therefore do not claim the
+Schelling mechanism. Cheap-talk theory \cite{crawford1982}
+bounds what unverifiable messages can convey; our disclosure arm
+is a verifiable oracle reveal of the opponent's current policy,
+not cheap talk, and is cited as contrast, not support.
+
+\paragraph{Learning dynamics and opponent modelling.} Fictitious
+play \cite{brown1951} is the canonical ``act on a model of the
+opponent built from history'' rule; our agents are Bayesian
+policy-selectors rather than fictitious players, but the timing
+and context of that history enter the update in the same place.
+Opponent-modelling surveys \cite{albrecht2018} place our model
+honestly: type-based reasoning over a small known policy class,
+a deliberately restricted corner of that literature. Averaging
+over one's own historical strategies stabilises self-play in
+imperfect-information games \cite{heinrich2016}, a modern
+analogue of pacing as stabiliser, though in a zero-sum setting
+rather than a coordination game. Sequential social dilemmas
+\cite{leibo2017} study cooperation in learned multi-agent
+policies sensitive to resource abundance; our agents instead
+search a fixed policy grid by model-based evaluation, and the
+abundance sensitivity reappears here as a surviving harm
+(Section~\ref{sec:boundary}). Learned communication
+\cite{foerster2016} is likewise a contrast: there messages are
+learned and costly to interpret; here disclosure is exogenous
+and perfectly interpreted.
+
+\paragraph{Belief updating and delay.} Recursive estimation
+\cite{kalman1960} states the template our legacy bug violated:
+propagate the belief to the observation's own time context,
+update there, then predict forward (cited for the predict/update
+structure, not as our estimator, which is a discrete posterior).
+POMDP belief states \cite{kaelbling1998} are sufficient
+statistics only when the likelihood conditions on the history
+actually generating the observation. Planning and learning with
+delayed feedback \cite{walsh2009} motivate reasoning explicitly
+about the unobserved interval, as our delay-aware planner does.
+Asynchronous iteration on outdated information
+\cite{bertsekas1991} is the distributed-computation analogue:
+iterations that converge synchronously can fail asynchronously,
+depending on how much asynchronism is tolerated. Delay-aware
+multi-agent reinforcement learning \cite{chen2020,yuan2023}
+treats delay as a first-class variable and learns how long to
+wait; our delays are communication lag in a repeated
+coordination game rather than control-task observation delay,
+and our pacing schedules strategy revision rather than message
+intake. Finally, \cite{liu2008} is fiction and analogy only.
+
+We deliberately do not cite the LLM-agent cooperation literature
+as related work for these results: no LLM agents were run, and
+borrowing that authority for 25-policy Bayesian agents would
+repeat the v3 framing overclaim. An LLM-agent pilot is future
+work (Section~\ref{sec:discussion}).
+
+\section{The Classical (Spatial) Models: No Chain in the Shipped
+  Model, and a Book-Faithful Variant}
+\label{sec:classical}
+
+This section does three things, in order. First, it records the
+retraction of the legacy spatial baseline's headline switch.
+Second, it verifies rigorously that the shipped (leakage-fixed)
+classical model contains no chain of suspicion, and why.
+Third, it reports a new, separately labelled book-faithful
+variant built so that recursive doubt can compound, and maps
+what actually ignites it. Throughout, payoff constants are
+assumed, not measured; every number below is a property of a
+specified model, not evidence about real civilisations or
+validation of the fiction \cite{liu2008}, and no temporal claim
+in this paper cites this section as support.
+
+\subsection{The legacy switch is retracted; the shipped model
+  is a prior threshold}
+
+Earlier versions opened with a spatial ``classical Dark Forest''
+model in which, at the archived reference parameters, raising
+the communication delay from $d=0$ to $d=8$ switched the strike
+rate from $0\%$ to about $97\%$. That model encoded its
+conclusion in its inputs: coordinate revelation and ground-truth
+exposure flags were oracle inputs, suspicion was inflated by
+hand-set delay/scarcity coefficients, and signalling was charged
+full detection risk even when already exposed. It was an
+illustrative constructed-payoff model, and ``emergence''
+language for it was unsupported as coded.
+
+Phase 1 reran it with the leakage fixed: signals reveal
+coordinates only on arrival after the delay, exposure is the
+agent's own belief derived from its signal history and the known
+passive-detection hazard, and suspicion is derived from beliefs
+(a best-response prediction of the other's choice) with no
+delay, scarcity, or zero-delay-discount coefficients. At the
+archived reference parameters ($d=8$ vs.\ $d=0$, $p_{\mathrm{boom}}
+=0.02$, $p_{\mathrm{hostile}}=0.25$, $k=(2,2)$, fixed-pie, both
+truly benevolent), paired on fresh seeds ($n=500$/condition,
+seeds in 560000--569299, pair-level data
+\texttt{runs/v4\_classical/pair\_diffs.csv}), the strike rate at
+$d=8$ falls from $0.994$ $[0.983,0.998]$ (legacy oracle) to
+$0.000$ $[0.000,0.008]$ (fixed; Wilson intervals), identical to
+$d=0$; the paired fixed-minus-legacy difference is $-0.994$
+$[-1.001,-0.987]$. Across the core grid ($d\in\{0,2,8,20\}\times
+p_{\mathrm{boom}}\in\{0,0.02,0.10\}\times k\in\{(0,0),(1,1),
+(2,2),(2,0)\}$, $n=100$/cell) the fixed strike rate is $0.000$
+in all 48 cells. The mechanism is a threshold: striking beats
+signalling only if derived suspicion $q\gtrsim0.53$ at these
+parameters (binding threshold across actions $\approx0.478$;
+see verification subsection below), while
+correctly derived suspicion at the reference prior is $q=0.25$;
+legacy's hand-inflated $q\approx0.65$ manufactured the switch.
+The fixed model is not trivially pacifist --- at
+$p_{\mathrm{hostile}}=0.50$ it strikes at $0.800$
+$[0.763,0.833]$ --- but the driver is the hostile prior crossing
+the threshold, not delay. \textbf{The $97\%\to0\%$ switch is
+therefore retracted as a finding.}
+
+\subsection{Verification: the shipped model has no chain of
+  suspicion}
+
+That left a sharper question: does the fixed model at least
+contain the book's mechanism --- recursive ``I think you think
+I think you are hostile'' amplification --- in dormant form?
+A dedicated verification (five parallel tracks, variant copies
+only, fresh disjoint seed blocks; report archived as
+\texttt{classical/CHAIN\_OF\_SUSPICION.md} in the repository
+audit) answers \textbf{no, structurally, not parametrically}.
+The recursion exists in code but is a binary switch, not a
+compounding amplifier: because the preemption term is a
+deterministic 0/1 best-response prediction, suspicion takes
+exactly two values, $q\in\{b_{\mathrm{hostile}},1.0\}$. Below an
+analytic threshold the switch never fires at any depth, delay,
+or round; above it, it fires once, at depth 1. Concretely, at
+equal tech and fixed pie the minimum strike threshold is
+$q^{*}_{\min}=0.484$ (at exposure belief $p_{\mathrm{exp}}\approx
+0.47$), and the binding threshold is the modelled other's,
+$\approx0.478$ (an unboomed agent imputes boom-averaged
+lethality to the other --- a phantom tech edge; its own
+depth-0 threshold is $0.634$). Simulation matches: at delay 8,
+$k=(2,2)$, the strike rate is $0.000$ at prior $\le0.46$,
+$0.596$ at $0.48$, and $0.810$ at $0.50$ ($n=500$/cell) --- a
+discontinuity, not a ramp. Depth $k=(1,1)=(2,2)=(3,3)$ gives
+identical thresholds at every delay and near-identical rates
+(max difference $0.054$, consistent with noise), with $q$
+identical at all 14.49M reachable-belief grid points checked;
+$k=(0,0)$ has threshold $0.50$ and a $\approx0.33$--$0.38$
+plateau versus $\approx0.81$--$0.88$ for $k\ge1$. There is
+exactly one real ``chain'' step in the model: $k=0\to k=1$
+(``they might preempt me'') lowers the threshold slightly and
+more than doubles the plateau. The book's infinite regress is
+truncated by construction after one level. Delay barely moves
+the threshold (analytic $0.480/0.478/0.482$ at $d=0/8/20$); it
+enters only through information and exposure timing.
+
+Two further modelling choices keep the switch from ever firing
+at moderate priors, and they matter more than the book's stated
+core premise. First, \textbf{silence is uninformative by fiat}:
+the fixed mode never applies a silence update, although one
+shipped-likelihood silence update would take a belief of $0.25$
+to $0.654$ and fire the chain. Second, signalling is free once
+exposed and pays a peace bonus without verified mutual peace,
+so peace at moderate priors is bought by the expected-utility
+structure, not by benevolence verification: making signals
+literally uninformative (cheap talk, likelihoods $0.85/0.85$)
+changes nothing --- $0.000$ strikes at every prior $\le0.45$ and
+every $k$, threshold bracket $(0.47,0.48]$ unchanged. The book's
+premise that benevolence is unverifiable is, in this model,
+inert. Labelled variants show which changed assumptions do
+move the threshold (none creates compounding recursion):
+removing communication entirely lowers it to $\approx0.20$--
+$0.25$; adding ominous silence (odds $\times1.05$--$1.10$ per
+silent round) on top produces strikes at prior $0.05$
+($0.808$ at likelihood ratio $1.05$), though the effect mostly
+collapses if silence counts only after a signal could have
+arrived; existential stakes (elimination loss $-200$ to
+$-1000$) move onset to prior $0.15$ but are floored
+analytically at $q^{*}=0.222$ by the retaliation term, with
+exactly $0.000$ strikes at prior $\le0.10$ in all nine variants
+tested. The honest summary is the one the v4 correction already
+required, now made rigorous: the shipped classical model is a
+one-step preemption switch over a hostile-prior threshold
+($\approx0.48$), not a chain of suspicion.
+
+\subsection{A book-faithful variant}
+
+To study the book's mechanism rather than its absence, we built
+a new, labelled model (\texttt{classical/book\_dark\_forest.py};
+design in \texttt{classical/MODEL.md}, findings in
+\texttt{classical/FINDINGS.md}) that does not replace the
+shipped model anywhere; the shipped fixed model is retained as
+the null comparator, called directly
+(\texttt{run\_shipped\_null()}). Each of Liu's axioms is mapped
+to an explicit, sweepable mechanism: (1) \emph{survival is the
+primary need} --- an elimination loss $L$ plus loss of the
+whole future payoff stream, sweepable to existential stakes;
+(2) \emph{finite resources} --- fixed-pie/abundant/growth
+regimes, a kill gain, and expansion growth forfeited while
+hiding; (3) \emph{the chain of suspicion} --- a probabilistic
+level-$k$ belief hierarchy (beliefs$[0]=P($other malicious$)$,
+beliefs$[1]=$ my estimate of the other's $P($I am malicious$)$,
+and so on) with smooth quantal-response preemption prediction,
+so recursion can compound gradually, saturate, or fizzle as the
+data decides, and signals that are cheap talk by default
+(equal likelihoods under hostile and benevolent senders) with
+parameterised credibility; (4) \emph{technological explosion}
+--- a per-round boom hazard with tech-dependent lethality, and,
+after a revision described below, an anticipated-boom term in
+expected utility; (5) \emph{light-speed limits} --- signals and
+strikes both travel \texttt{delay} rounds, with silence during
+transit parameterised as evidence or not; (6) \emph{exposure is
+danger} --- signalling reveals coordinates on arrival with
+probability \texttt{p\_detect\_signal}, plus a passive
+detection hazard, while hiding pays less but adds no exposure;
+(7) \emph{no verified peace without mutual, sustained contact}
+--- the peace payoff is paid only after mutual signals are
+received plus \texttt{verify\_rounds} without a strike, and
+the unverified peace bonus is zero by default (the shipped
+model paid it unverified). Each round a benevolent agent
+chooses Hide / Signal / Strike (Strike only with known
+coordinates) by quantal response,
+$P(\text{action})\propto\exp(\mathrm{EU}(\text{action})/\tau)$;
+$\tau\to0$ recovers deterministic best response. Silence
+multiplies the odds of hostility by \texttt{silence\_lr} per
+round (book psychology; $=1$ is the shipped null), with a
+strict-Bayesian variant in which silence counts only once a
+signal could have arrived. The book preset is cheap-talk
+signals, \texttt{silence\_lr}$=1.05$, $L=200$, unverified bonus
+$0$, $\tau=0.1$, $k=2$, equal-tech lethality $0.95$, retaliation
+certainty $0.1$, delay $8$, and (post-revision) boom
+anticipation $\alpha=1$. The study ran eight parallel tracks
+plus six revision rerun tracks, $\approx$500k episodes in total,
+disjoint seed blocks per track, Wilson intervals throughout;
+every run archives its full configuration under
+\texttt{classical/runs/}. A first version omitted anticipated
+explosion from expected utility, used a degenerate analytic
+threshold, and implemented costly signalling unobserved by the
+receiver; all three were fixed and the affected tracks rerun
+with fresh seeds (pre- and post-revision paired,
+$\alpha=0$ reproducing the original exactly), and only revised
+numbers are quoted below except where a superseded number is
+explicitly flagged as such.
+
+\subsection{Results: the chain ignites, but payoff geometry and
+  noise do the work}
+
+\textbf{Ignition.} At the book preset, with both agents truly
+benevolent, the strike rate is $0.001$ at hostile prior $0.05$,
+$0.254$ $[0.228,0.282]$ at $0.10$, and $0.815$ $[0.790,0.838]$
+at $0.25$ ($n=1000$/cell;
+\texttt{classical/runs/10\_headline\_phase\_sensitivity/headline\_cells.csv}).
+The interpolated ignition threshold (strike rate $=0.5$) is
+$p^{*}\approx0.127$ $[0.120,0.133]$, against $p^{*}\approx0.472$
+for the shipped null run directly (zero strikes at prior
+$\le0.44$, $0.632$ at $0.48$, $0.848$ at $0.50$, $n=1000$/cell;
+\texttt{shipped\_null\_cells.csv} in the same folder). So a
+model with the book's mechanisms does produce benevolent-on-
+benevolent striking at moderate priors, at roughly a quarter
+of the shipped model's threshold prior. The recursion itself
+behaves as a threshold switch with a plateau rather than
+gradual compounding: suspicion ignites between prior $0.08$ and
+$0.12$, jumps to $q\approx0.52$--$0.65$, and saturates by
+$k=2$--$3$ (all 216 fixed-point cells converge). Depth's own
+contribution is real but marginal: at delay 8 it lowers $p^{*}$
+by $0.044$ ($k=0\to k=2$) and multiplies the strike rate
+$\approx$4$\times$ at the boundary prior $0.10$ ($0.072\to
+0.258$), yet $k=0$ pairs already strike $0.756$ at prior $0.25$.
+Most striking is payoff-driven; the chain is the margin.
+Ignition is an early, low-exposure window (median first strike
+$\approx$round 3--5; full mutual exposure is protective, strike
+$0.003$--$0.017$), because striking is attractive from
+concealment and unattractive once exposed to flight and
+retaliation.
+
+\textbf{Drivers.} A global sensitivity analysis (400
+Latin-hypercube parameter sets, revised model) ranks what
+actually moves the strike rate by Spearman correlation:
+peace payoff $-0.445$, choice noise $\tau$ $+0.352$,
+elimination loss $+0.323$, hostile prior $+0.323$, resource
+gain $+0.211$, boom probability $+0.185$, strike cost $-0.155$,
+and delay $+0.136$ (weak but significant, via coupling to the
+boom-anticipation horizon)
+(\texttt{classical/runs/10\_headline\_phase\_sensitivity/sensitivity\_rank.csv}).
+The book's signature mechanisms are marginal-null over the
+sampled ranges: silence-as-evidence $+0.054$, reasoning depth
+$k$ $-0.037$, signal credibility $+0.023$. (In the
+pre-revision model the ranking was headed by $\tau$ $+0.475$
+and peace payoff $-0.438$, with elimination loss only sixth;
+anticipation reprices waiting as stakes grow, which is why
+elimination loss rises to third.) Recursive doubt, cheap talk,
+and ominous silence mostly set the stage; payoff geometry and
+noise ignite the chain. Two structural findings qualify any
+``chain'' reading. First, the book preset sits just above a
+verification-value cliff: the strike-rate-$0.5$ contour in
+verification probability is $\mathrm{verify}_{c}=0.489$ at prior
+$0.05$ and $0.711$ at $0.10$ (no crossing $\le1$ at $0.25$), the
+contour is approximately $\mathrm{verify}\times(\text{peace}
+-\text{hide})\approx1.0$ at prior $0.10$, and the book preset's
+premium ($0.8\times1.5=1.20$) is only $\approx15\%$ above it
+--- the headline is fragile at prior $0.10$ (verification margin
+$-0.089$, peace margin $-0.22$; boom anticipation consumes
+about half the margin) and robust at $0.25$
+(\texttt{classical/runs/13\_verification\_cliff/}). Below the
+cliff the mechanism is hide $\to$ passive detection $\to$
+immediate strike, not silence compounding. Second, communication
+details matter less than whether signalling is worth it:
+credibility helps at intermediate priors but cannot rescue
+prior $0.25$; silence needs both a large likelihood ratio and
+impatience (strict-Bayesian silence mostly neutralises it);
+receiver-observed, type-dependent costly signalling helps only
+in a low-cost window (best strike $0.092$ vs.\ $0.268$ cheap
+talk at prior $0.10$) and backfires at cost $\ge10$, while
+unobserved cost backfires throughout, as in the original
+implementation (\texttt{classical/runs/15\_communication\_v2/}).
+
+\textbf{Technological explosion.} The pre-revision model found
+that booms defuse and never ignite, but it priced only realised
+relative tech; the obvious objection was that the book's
+mechanism is \emph{anticipated} explosion (``strike before they
+overtake you''). The revision adds exactly that term
+($\alpha=1$ at the book preset; $\alpha=0$ bit-exact
+pre-revision). Verdict: anticipation does \textbf{not} flip
+boom-defusing at book constants. At prior $0.25$, delay 8,
+raising $p_{\mathrm{boom}}$ from $0$ to $0.3$ still cuts the
+strike rate; anticipation shrinks the defusing slope from
+$-0.274$ to $-0.184$ (about a third; at prior $0.10$ the slope
+roughly halves, $-0.106\to-0.054$), and defusing survives even
+at $\alpha=2$. It flips only in corners: a large lethality jump
+(lethality $0.5/0.99/0.1$ across tech states) turns the slope
+from $-0.054$ to $+0.196$ $[+0.156,+0.236]$, and existential
+stakes ($L=10000$) ignite under both $\alpha$ values via
+realised asymmetry. The timing assumption is load-bearing:
+removing the defence lag (\texttt{boom\_defence\_lag=False})
+reverses anticipation's sign. And the book's specific fear is
+executed by the wrong party: the trailer essentially never
+strikes before catch-up ($\le0.02$ share in every revised
+cell); anticipation instead raises \emph{leader} preemption
+before catch-up, and the trailer-first share falls
+$0.53\to0.39$ (\texttt{classical/runs/14\_boom\_mad\_deception/}).
+
+\textbf{Delay.} Delay is non-monotone and mostly not
+protective. In the revised model the safest plateau is delay
+$1$--$2$ ($p^{*}\approx0.17$); $p^{*}$ falls to $\approx0.133$
+at delay $8$ and $0.085$ at delay $20$, and the catastrophic
+end is long delay: $p^{*}\approx0.020$ at delay $40$ and
+$\le0.001$ once delay reaches the horizon, when signals can
+never arrive in time and strikes drain at the horizon
+(\texttt{classical/runs/11\_delay0\_prefix\_diff/delay\_pstar.csv}).
+An earlier claim that delay $0$ was catastrophic
+($p^{*}\approx0.02$) was a pre-fix artefact (delay-0 arrivals
+delivered a round late); revised delay-0 $p^{*}=0.058$, with
+strike $0.006$ at prior $0.03$ where the buggy core gave
+$0.877$. Instant weapons are dangerous, but the most dangerous
+regime in this model is communication so slow it is useless.
+
+\textbf{Populations.} With $N$ civilisations, broadcast
+signalling dies as $N$ grows (signal rate $0.999$ at $N=2$ to
+$0.13$ at $N=25$ near, $0.000$ far), while directed pairwise
+signalling survives ($0.94$--$1.00$). Cascades need no malicious
+agent: under broadcast at prior $0.10$ with zero malicious
+agents, any-strike is $1.00$ at $N\ge5$ and $\approx62\%$ of the
+population is eliminated. This is equilibrium preemption, not
+quantal tail ignition: it survives $\tau\to0$ ($N=25$ eliminated
+fraction $0.615\to0.608$; $\tau$'s share of eliminations is
+$1$--$22\%$, falling with $N$). Pairwise signalling delays and
+shrinks the cascade (survivor fraction $0.74$ vs.\ $0.39$ at
+$N=50$) but does not prevent it, and the pairwise cascade is
+mostly noise: it largely dies as $\tau\to0$ ($\approx100\%$
+$\tau$ share near; a quantal-ignition cliff between $\tau=0.03$
+and $0.1$), though boom anticipation deepens it
+($+0.022$ eliminated fraction) while broadcast is saturated
+(\texttt{classical/runs/12\_population\_tau/};
+\texttt{classical/runs/05\_population/}). One hostile agent is
+redundant under broadcast (already saturated) but clearly
+triggers benevolent-on-benevolent cascades under pairwise
+(eliminations $0.74\to2.08$ at $N=10$).
+
+\textbf{Stakes, MAD, deception, trembling.} Existential stakes
+produce hiding plus late opportunistic strikes, not peace:
+$p^{*}$ falls from $0.137$ to $0.021$ as $L$ grows, through
+collapse of the signalling regime. Mutual assured destruction
+has a narrow stable region: strike below $10\%$ at prior $0.25$
+only if lethality $\le0.5$ \emph{and} retaliation certainty
+$\ge0.5$ --- deterrence needs weapons that often fail plus
+certain retaliation --- while lethality $\ge0.99$ is
+retaliation-proof ($0.77$--$0.83$ strike under both $\alpha$
+values). The boundary set is unchanged by boom anticipation but
+margins erode: at book lethality, retaliation's deterrent
+effect shrinks from $-0.206$ to $-0.082$, because an anticipated
+explosion can make retaliation irrelevant. The book point
+(lethality $0.95$, retaliation certainty $0.1$) is far outside
+the stable region. Deception backfires under cheap talk
+(deceiver survival $0.49\to0.25$; signalling reveals coordinates
+while beliefs do not move), works when signals are credible
+(deceiver $0.55\to0.64$, partner $\approx78\%$ dies), and ---
+new in the revision --- cheap talk plus receiver-observed
+costly signalling makes deception work like credible signals.
+Trembling is catastrophic: a $1\%$ tremble rate roughly doubles
+the strike rate at prior $0.10$ ($0.23\to0.47$ pre-revision;
+$+0.233$/$+0.236$ at $\alpha=0/1$ in the rerun) and $5\%$ takes
+it to $\approx0.85$--$0.95$. Over-suspicion costs far more than
+under-suspicion in aggregate (prior $0.5$ against truth $0.05$:
+strike $0.936$), but under-suspicion is fatal in mixed pairs;
+behaviour tracks the prior, not the truth
+(\texttt{classical/runs/03\_stakes/},
+\texttt{classical/runs/06\_heterogeneity/},
+\texttt{classical/runs/14\_boom\_mad\_deception/}).
+
+\subsection{Classical limitations, stated plainly}
+
+The book-faithful variant is a map of one model's corners, not
+a measurement of anything. (i) All constants --- payoffs,
+lethality table, detection hazard, signal likelihoods, silence
+likelihood ratio, $\tau$, discounting --- are assumed, none
+empirical; different constants move every threshold quoted.
+(ii) $\tau$ is load-bearing everywhere: quantal tail draws over
+many rounds or agents can masquerade as chain ignition, and
+deterministic-limit results differ sharply in pairs
+($\tau=0.01$, prior $0.10$: strike $0.000$) even though the
+broadcast cascade survives $\tau\to0$. (iii) The headline sits
+$\approx15\%$ above a verification cliff at prior $0.10$, so
+modest constant changes flip the qualitative story there; it is
+robust only at prior $0.25$. (iv) Structural approximations
+remain: stationary expected utility, symmetric-exposure
+approximation inside the recursion, meta-belief timing
+approximated, opponent tech observed exactly, lethality purely
+relative, verified peace mechanical (mutual signals plus age),
+disarmament unobserved, and broadcast costly signalling
+unmodelled (pair results are directed, zero-third-party-
+exposure). (v) Two core bugs were found by the tracks and fixed
+post-runs (an inbox-tie crash, with affected episodes excluded
+and counted, later shown immaterial; and the delay-0 delivery
+bug behind the superseded delay-0 claim); archived pre-revision
+track data used the pre-fix core, and delay-0 cells were rerun.
+(vi) Nothing here validates or refutes the fiction, and nothing
+here is evidence about real civilisations or deployed AI
+systems: the strongest licensed statement is conditional ---
+\emph{if} agents had these payoffs, beliefs, and noise, \emph{then}
+recursive doubt would be the margin and payoff geometry the
+engine. The shipped model's remaining role is unchanged:
+motivation, a space-versus-time contrast, and now a verified
+null --- a model with the book's vocabulary but not its
+mechanism, whose peace was bought by an unverified bonus and
+uninformative silence.
+
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Agents, in plain language}
+Each agent is a Bayesian policy-selector over a fixed grid of
+$25$ reactive policies: a policy is a pair $(p_C,p_D)\in
+\{0,0.25,0.5,0.75,1\}^2$, the probabilities of cooperating after
+observing the opponent cooperate ($p_C$) or defect ($p_D$) in the
+most recent feedback available to it, with $p_{\mathrm{init}}=0.5$
+when no feedback has arrived. An agent maintains a posterior
+distribution over which of the $25$ policies its opponent is
+currently using (uniform prior), updating it by Bayes' rule as
+(possibly delayed) observations of the opponent's actions
+arrive. At the start of each round, before updates, the posterior
+is diffused toward uniform by a per-round policy-change hazard
+$h$: $\mathrm{post}\leftarrow(1-h)\,\mathrm{post}+h/25$. This $h$
+is an \emph{assumed} forgetting rate in the agent's model; there
+is no exogenous true policy-change process --- policies change
+only when an agent's own search commits to a new one --- and the
+two meanings must not be conflated. Every round, each agent
+searches: it evaluates its incumbent policy plus a random sample
+of candidate policies (the sample size is the experimental
+manipulation), where a candidate's value is the
+posterior-weighted, discounted expected payoff of the candidate
+against each possible opponent policy over a 12-round lookahead
+(discount $0.95$), minus a switching cost $c_{\mathrm{switch}}$
+if the candidate differs from the incumbent; it commits to the
+best candidate if it beats the incumbent. It then executes its
+committed policy against its most recent observation of the
+opponent, with a small tremble $\varepsilon$ that mixes the
+cooperation probability toward $1/2$:
+$(1-\varepsilon)p+\varepsilon/2$. The same tremble enters the
+Bayesian likelihood and the planner. These are stylised agents.
+They do not learn representations, do not use language, and are
+not models of deployed AI systems; ``thinking faster'' in this
+paper means exactly ``evaluating more candidate policies per
+round from the $25$-policy grid,'' and nothing more.
+
+\subsection{The belief update and the delay convention}
+The delay convention is fixed once, here. An action taken in
+round $t$ is delivered to the opponent at the start of round
+$t+1+d$, before that round's decisions. Thus $d=0$ means the
+previous round's action is available at the very next decision
+boundary with zero extra lag; $d=2$ adds two full rounds of lag.
+When acting in round $s$, the opponent's latest received
+information about my actions is my action from round $s-1-d$
+(none, hence $p_{\mathrm{init}}$, if that round does not exist).
+The corrected likelihood therefore conditions the opponent's
+round-$s$ action on \texttt{hist\_self[send\_round-1-d]}; the
+legacy (retracted) update conditioned on
+\texttt{hist\_self[send\_round-1]}, peeking at a self-action the
+opponent could not have seen when $d\ge1$. Both are retained
+behind a \texttt{belief\_context} flag (\texttt{'fixed'} default,
+\texttt{'legacy'} for reproduction of the correction), with
+regression tests pinning legacy reproduction and the $d=0$
+identity of the two.
+
+The planner has two labelled variants. The \emph{delay-aware}
+planner rolls out lagged reactions exactly, given fixed policies
+and the agent's own recent action tail: the opponent is modelled
+as reacting to my actions $d$ rounds late, as it actually does.
+The \emph{zero-delay} planner is the original rollout, which
+models the opponent as reacting to my current action immediately.
+Both hold the opponent's policy fixed over the rollout. The
+canonical headline uses the delay-aware planner (correctly
+specified on both beliefs and planner); most boundary arms use
+the zero-delay planner for continuity with the archived designs,
+and say so. The two are never spliced into one number.
+
+\subsection{Game and canonical conditions}
+The canonical game is the balanced-pie Stag Hunt: base payoffs
+CC $=(4,4)$, CD $=(0,3)$, DC $=(3,0)$, DD $=(2,2)$, with action
+costs $C=0.5$, $D=1.0$ charged against a per-round pie $R$ that
+regenerates with no carryover; an agent whose cost does not fit
+in the remaining pie (randomised priority) is squeezed out and
+receives $0$ for the round. At $R=1.6$, CC and CD fit and DD
+contends. The planner uses exact expected pie payoffs. Every
+headline number refers to the canonical conditions below unless
+its deviation is stated inline.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Game & balanced-pie Stag Hunt, pie $R=1.6$ (costs $C=0.5$, $D=1.0$)\\
+Speed ratio & $\rho=20$ (fast agent 20 candidate evals/round; sync/slow 1)\\
+Policy grid & $5\times5$, $(p_C,p_D)\in\{0,.25,.5,.75,1\}^2$ (25 policies)\\
+$p_{\mathrm{init}}$ & $0.5$ for every policy; uniform prior over 25\\
+Initialisations & cooperative: TFT/TFT, ALL\_C/TFT, GENEROUS/TFT,\\
+ & CAUTIOUS/CAUTIOUS (cycling; fast role alternates in blocks)\\
+Hazard & $h=0.08$ per round (assumed forgetting; see text)\\
+Tremble & $\varepsilon=0.02$ (action, likelihood, planner)\\
+Switching cost & $c_{\mathrm{switch}}=0.35$\\
+Planner & delay-aware rollout, lookahead 12, discount 0.95\\
+Beliefs & corrected context (\texttt{belief\_context='fixed'})\\
+Horizon & $T=240$ rounds\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The outcome is mutual cooperation (MC): the fraction of the
+$T=240$ rounds, with no burn-in discarded, in which both agents
+cooperate. $\Delta(d)=\mathrm{MC}(\mathrm{async},d)-
+\mathrm{MC}(\mathrm{sync},d)$ on paired seeds (common random
+numbers: the same pair $i$, initialisation, and role assignment
+in every cell), unless an arm defines its contrast otherwise, in
+which case the definition travels with the number. Naming
+discipline: $\sigma_{\mathrm{plan}}$ is noise in \emph{perceived
+planning} costs and $\sigma_{\mathrm{exec}}$ is noise in
+\emph{actual executed} costs; they are different manipulations
+and never share a symbol or a claim. ``Burst'' is retired in
+favour of commit pacing/cooldown with period and evaluation
+budget stated. Disclosure arms state the reveal rate and what is
+revealed (a shared instantaneous oracle setting both posteriors
+to a delta on the opponent's current policy). ``Collapse'' and
+``hostility'' are not used for Stag Hunt defection.
+
+\subsection{Experimental arms and statistics}
+Phase 1 arms: the canonical headline and planner ablation (T6);
+heatmap, matched coverage, and balanced-pie phase sweep (T1);
+step size $\eta$, memory-1 strategies, hazard/forgetting, and
+$\sigma_{\mathrm{plan}}$ (T2); transparency, channel noise, and
+asymmetry of delay and perceived stakes (T3); queue-4
+mitigations with equal-compute and commit-pacing controls (T4);
+networks, robustness (including $\sigma_{\mathrm{exec}}$),
+solidification, and the resource game (T5); and the classical
+baseline with leakage fixed (T7). Every arm states its game,
+baseline, $n$ (pairs), seed range, belief context, planner, and
+evaluation budget; no arm inherits conditions silently.
+
+The unit of analysis is the paired episode. Because seeds,
+initialisations, and roles are reused across cells, rows are not
+i.i.d.; headline inference uses seed-clustered percentile
+bootstrap CIs ($B=10000$) and seed-clustered sign-flip $p$-values
+($B=20000$), with the Monte Carlo floor noted where reached.
+The declared headline family is $m=3$ --- $\Delta(0)$,
+$\Delta(2)$, and the interaction $\Delta(2)-\Delta(0)$ at
+canonical conditions --- declared in the runner before results
+were read, with Holm adjustment within the family; $\Delta(1)$
+is descriptive, outside the family. Each supporting experiment
+declares its own Holm family in its runner; cells outside a
+declared family are labelled exploratory, and raw and adjusted
+values are reported together, never raw stars alone. Any claim
+that an effect differs by delay is supported by an interaction
+estimate, not by ``significant at $d_1$, not at $d_2$.''
+Proportions get Wilson intervals. Thesis-level falsification
+criteria were not pre-registered for Phase 1 as a whole, so
+beyond the declared headline family and per-experiment Holm
+families the boundary analysis is exploratory in that sense; the
+corrected thesis would have been killed, at canonical
+conditions, by $\Delta(d)\le0$ at some tested $d$ under fixed
+beliefs, which did not occur.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Corrected headline: search speed and delay}
+\label{sec:headline}
+Table~\ref{tab:headline} is the canonical v4 headline: balanced-pie
+Stag Hunt, $R=1.6$, $\rho=20$, cooperative initialisations, fixed
+beliefs, delay-aware planner, $T=240$, $n=500$ paired episodes
+per cell, fresh seeds 550000--550499, the same pair in every cell
+(pair-level data: \texttt{runs/v4\_headline/pair\_deltas.csv};
+full ablation: \texttt{runs/v4\_planner\_ablation/pair\_deltas.csv}).
+
+\begin{table}[h]
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+$d$ & $\Delta(d)$ async$-$sync MC [clustered 95\% CI] & sync MC & async MC & $p_{\mathrm{Holm}}$ ($m=3$)\\
+\midrule
+0 & $+0.0247$ $[+0.0179,+0.0315]$ & 0.911 & 0.936 & 0.00015\\
+1 & $+0.0213$ $[+0.0164,+0.0265]$ & 0.915 & 0.937 & descriptive\\
+2 & $+0.0214$ $[+0.0169,+0.0261]$ & 0.908 & 0.929 & 0.00015\\
+\bottomrule
+\end{tabular}
+\end{center}
+\caption{Canonical headline (Track T6). Balanced-pie Stag Hunt,
+$R=1.6$, $\rho=20$, cooperative inits, fixed beliefs, delay-aware
+planner, $n=500$ pairs/cell, seeds 550000--550499. CIs
+seed-clustered bootstrap ($B=10000$); $p$ seed-clustered sign-flip
+($B=20000$, floor $5\times10^{-5}$), Holm within the declared
+$m=3$ family $\{\Delta(0),\Delta(2),$ interaction$\}$.
+Data: \texttt{runs/v4\_headline/pair\_deltas.csv}.}
+\label{tab:headline}
+\end{table}
+
+Faster search helps at every delay tested, by about two
+percentage points of mutual cooperation, from a high base
+(sync MC $\approx0.91$). The interaction
+$\Delta(2)-\Delta(0)=-0.0033$ $[-0.0112,+0.0047]$, $p=0.414$
+(Holm $p=0.414$, not rejected): with both beliefs and planner
+correctly specified, the benefit is flat across delay, neither
+growing nor flipping. A symmetric initialisation population
+(ALL\_C, ALL\_D, TFT, GENEROUS, CAUTIOUS each vs.\ itself; same
+game, $\rho$, $n$, and seeds) shows the same pattern:
+$\Delta=+0.0295/+0.0223/+0.0291$ at $d=0/1/2$ with interaction
+$-0.0004$ $[-0.0090,+0.0081]$. For continuity only, the
+zero-delay-planner comparator on the same cooperative design
+gave $\Delta=+0.0247/+0.0228/+0.0321$ at $d=0/1/2$ (interaction
+$+0.0074$); it is mentioned here once and not spliced with the
+canonical numbers anywhere else in this paper. Independent
+fixed-belief designs with the zero-delay planner agree in sign
+and rough magnitude --- e.g.\ the heatmap cell at $R=1.6$,
+$\rho=20$ ($n=500$, seeds 500000--500499,
+\texttt{runs/v4\_queue1\_3/pair\_deltas.csv}) gives
+$\Delta(0)=+0.027$, $\Delta(2)=+0.030$ with interaction $+0.0037$
+$[-0.0052,+0.0126]$, $p_{\mathrm{Holm}}=0.431$ --- and seed-set
+variation at $d\ge1$ is exactly why the canonical table is one
+experiment with one baseline per condition.
+
+\subsection{Mechanism: misattribution under delay}
+\label{sec:mechanism}
+Three facts identify the mechanism. First, wrong-context
+updating harms everyone, not just the fast agent: under legacy
+beliefs synchronous MC collapses from $\approx0.90$ at $d=0$ to
+$\approx0.57$ at $d\ge1$ (settling checks, $n=500$/cell), while
+under fixed beliefs sync MC stays $\approx0.90$ at all delays;
+the paired-difference SD likewise falls from $0.32$--$0.38$ to
+$0.06$--$0.07$. In the solidification mechanism diagnostic
+($n=100$, $d=2$, zero-delay planner,
+\texttt{runs/v4\_solidification/pair\_deltas.csv}) fixed beliefs
+give sync/async MC $0.899/0.935$ ($\Delta=+0.0358$
+$[+0.023,+0.049]$), a fast-agent switch rate of $0.042$ (legacy
+$0.141$), and belief accuracy $\approx0.19$--$0.20$ (legacy
+$\approx0.149$): correct conditioning produces calmer, more
+accurate beliefs and less policy churn. Second, the planner is
+not the culprit and cannot rescue wrong beliefs. At $d=2$
+(canonical game, $\rho=20$, cooperative inits, $n=500$, seeds
+550000--550499, \texttt{runs/v4\_planner\_ablation/pair\_deltas.csv}),
+moving from the zero-delay to the delay-aware planner under
+\emph{fixed} beliefs shrinks $\Delta$ modestly (paired contrast
+$-0.0107$ $[-0.0167,-0.0046]$, $p=0.0006$, mostly because the
+sync baseline improves: $0.900/0.932\to0.908/0.929$ sync/async),
+whereas under \emph{legacy} beliefs it makes the harm much worse:
+$\Delta$ goes from $-0.0788$ to $-0.1436$ $[-0.1776,-0.1103]$
+(paired contrast $-0.0648$, $p=0.0033$; symmetric population
+$-0.0692\to-0.1318$). The belief$\times$planner interaction is
+$+0.054$ in both populations: the belief fix matters \emph{more},
+not less, once the planner is lag-aware, because exact planning
+on a wrong-context posterior amplifies the misattribution. At
+$d=0$ the two planners are identical by construction (all 500
+pairs), as they must be. Third, asymmetric-delay arms carry the
+bug's signature and lose it under the fix: with fixed beliefs
+(balanced-pie $R=1.6$, $\rho=20$, $n=500$/cell, seeds
+522000--522499, zero-delay planner,
+\texttt{runs/v4\_queue3\_3/pair\_deltas.csv}), $\Delta$ is
+$+0.022$ to $+0.034$ for all eight $(d_{\mathrm{fast}},
+d_{\mathrm{slow}})$ pairs with no asymmetry effect (contrasts vs.\
+$(2,2)$ all $|\mathrm{diff}|\le0.007$, ns), while the legacy arm
+on the same seeds replicates the archived directional pattern
+($(0,4)$: $-0.076$ vs.\ $(4,0)$: $+0.092$). Who sees stale
+information does not determine the sign; misattributing it did.
+
+\subsection{What is the active ingredient: intensity, asymmetry, pacing?}
+\label{sec:ingredient}
+$\Delta$ confounds speed with roughly $10$--$20\times$ candidate
+evaluations, so equal-compute controls (balanced-pie $R=1.6$,
+symmetric queue-4 inits, fixed beliefs, zero-delay planner,
+$n=500$ pairs/cell, seeds 530000--530499, $d\in\{0,1,2\}$;
+pair-level data \texttt{runs/v4\_equal\_compute\_fixed/pair\_deltas.csv}
+and \texttt{runs/v4\_queue4\_mitigations/pair\_deltas.csv};
+evaluation budgets asserted exact on all 39,000 episodes) decide
+what the benefit is. In this population async$-$sync is
+$+0.0251/+0.0325/+0.0356$ at $d=0/1/2$. Asymmetry is not harmful;
+search intensity plus symmetry help. Speeding up the slow agent
+beats async at every delay: both-10 (2,400+2,400 evals, total
+$\approx$ async's 5,040) exceeds async by $+0.0187/+0.0149/
++0.0114$ and both-20 (4,800+4,800, $\approx1.9\times$ async's
+total, labelled as such) by $+0.0182/+0.0170/+0.0138$ at
+$d=0/1/2$ (Holm $p<10^{-8}$ at $d\in\{0,2\}$; $d=1$ exploratory).
+Staggered commit --- a 1-round commit lag for one agent, at
+both-20 evaluation counts --- is the best arm tested at every
+delay (MC $0.954/0.957/0.953$), exceeding both-20 by $+0.0040$
+$[+0.0035,+0.0045]$ at $d=2$. It is the only pacing that helps
+under delay, and it paces the slow agent's commit, not the fast
+agent's.
+
+Consequently there is nothing left to mitigate at $d=2$: of the
+15 original queue-4 mitigation arms, 14 are Holm-significantly
+\emph{worse} than doing nothing (async MC $0.935$ at $d=2$) and
+the 15th (hysteresis $c=0.70$, $+0.0018$) is indistinguishable
+from zero. Fast-agent commit pacing flips sign with delay:
+honest compute-matched burst (period $q=20$, 4,800 fast evals
+$=$ async) minus async is $+0.0177$ at $d=0$, $+0.0026$ at $d=1$
+(exploratory), and $-0.0052$ $[-0.0091,-0.0014]$ at $d=2$; pure
+cooldown ($q=20$, same budget) is $+0.0168/+0.0023/-0.0061$.
+Search concentration still adds nothing: honest burst minus pure
+cooldown is $+0.0009$ at $d=0$ and $+0.0008$ at $d=2$ (both ns),
+and legacy burst at 240 evals ties both --- the settling-check
+mechanism verdict survives intact; only the sign and magnitude
+of the freeze effect change. Period-20 pacing at $d=0$ reaches
+both-20-level MC ($0.949$) at async-level total evaluations, a
+genuine efficiency result, but it is a \emph{no-delay} result and
+must not be sold as a delay mitigation. Oracle disclosure
+($p_{\mathrm{reveal}}=0.25$, shared instantaneous reveal of the
+opponent's current policy) hurts at all delays vs.\ async
+($-0.021/-0.027/-0.025$); in the dedicated transparency sweep
+($R=1.6$, $\rho=20$, $n=500$/cell, seeds 520000--520499,
+\texttt{runs/v4\_queue3\_1/pair\_deltas.csv}) $\Delta$ is positive
+at every reveal rate and delay, absolute async MC is highest at
+$p=0$ ($0.935$ at $d=2$) and falls with disclosure (at $p=0.25$,
+async MC $-0.022$ $[-0.034,-0.010]$ vs.\ $p=0$ at $d=2$, while
+the gap widens only because sync is hurt more). The legacy
+``25\% disclosure eliminates the lag penalty'' was an artefact:
+there is no penalty at $0\%$, and $25\%$ oracle reveal reduces
+absolute cooperation. Pacing and disclosure were not observable
+to the opponent beyond their effect on actions, so no
+commitment-through-knowledge mechanism is claimed.
+
+\subsection{Boundary map}
+\label{sec:boundary}
+All arms below are fixed-belief reruns; legacy numbers appear
+only as labelled contrasts. Unless stated, the planner is the
+zero-delay rollout and $\Delta$ is async$-$sync MC.
+
+\paragraph{Delay, speed, grid, pie.} In the heatmap (balanced-pie
+$R=1.6$, 5$\times$5 grid, $n=500$ pairs/cell, seeds
+500000--500499, \texttt{runs/v4\_queue1\_3/pair\_deltas.csv}),
+$\Delta$ is positive in all 48 cells with $\rho>1$
+($d\in\{0,1,2,3,4,6,8,12\}\times\rho\in\{2,4,8,16,20,25\}$;
+range $+0.005$ to $+0.034$, 47/48 Holm-significant, the exception
+$d=0,\rho=2$), saturating near $+0.03$ for $\rho\ge8$ at every
+$d$; legacy had 27/40 negative cells and sync MC collapsing
+$0.905\to0.321$ by $d=12$, vs.\ $0.902\to0.844$ fixed. There is
+no harm region and no critical delay. Matched coverage
+($R=1.6$, uniform grids, $p_{\mathrm{init}}=1.0$ in this design;
+screen $n=200$, holdout $n=500$, seeds 501000--501199 /
+502000--502499, \texttt{runs/v4\_queue1\_2/pair\_deltas.csv})
+gives $\Delta>0$ in all 16 cells (grids 5$\times$5/7$\times$7/
+9$\times$9, coverage 0.25--0.80, $d\in\{0,2\}$, all
+Holm-significant; holdout $d=2$: $+0.027/+0.022/+0.021$). This
+reconciles the v2/v3 grid reversal: earlier comparisons
+confounded grid resolution with coverage, but under fixed
+beliefs there is no harm at any grid or coverage for coverage to
+explain. The balanced-pie phase sweep ($5\times5$, $\rho=20$,
+$n=512$ pairs $=$ 4 inits $\times$ 2 roles $\times$ 64 seed
+clusters, seeds 503000--503063,
+\texttt{runs/v4\_balanced\_pie/pair\_deltas.csv}) must be read
+with its degeneracy stated: $R\in[1.5,2.0)$ is a single payoff
+condition (episode-identical), so the archived ``$R=1.5$--$1.8$
+harm region'' was always one condition with duplicated rows.
+That condition gives $\Delta=+0.018/+0.029/+0.037$ at $d=0/2/8$
+($d=2$: $[+0.020,+0.038]$, sync MC $0.903$); the distinct tight
+condition $R=1.4$ gives a tiny precisely-estimated benefit
+($\approx+0.003$--$0.004$ at all delays, sync MC $0.94$--$0.97$).
+Robustness arms agree: 0/11 distinct sensitivity configurations
+show a sign flip under fixed beliefs (legacy same-seed 10/11;
+the archived ``15/15'' duplicated the base configuration), and
+$\Delta(d{=}2)$ is positive in all 11 ($+0.006$ to $+0.039$;
+\texttt{runs/v4\_robustness/pair\_deltas.csv}).
+
+\paragraph{Step size, hazard, planning noise: thresholds die.}
+None of the three legacy ``boundary'' claims survives as stated,
+because there is no lag penalty to remove. Continuous policies
+with step size $\eta$ ($n=60$/cell, seeds 510000--511199,
+\texttt{runs/v4\_queue2\_1/pair\_deltas.csv}): $\Delta\ge0$ in
+19/20 cells (sole negative $\eta=0.3,d=0$, ns), and the legacy
+large-$\eta$ delay harm inverts to the largest benefits in the
+table ($\eta=0.5$: $+0.065/+0.111/+0.084$ at $d=1/2/4$). There is
+no step-size threshold and no monotone $\eta$ law; $\Delta$ is
+U-shaped in $\eta$ and confounded by flat switching-cost freezing
+at small $\eta$ (sync MC $0.61$--$0.64$ at $\eta=0.05$) and by
+off-support beliefs, both stated as design caveats in
+Section~\ref{sec:limitations}. Hazard/forgetting ($n=120$/cell,
+seeds 514000--516879, \texttt{runs/v4\_queue2\_3/pair\_deltas.csv}):
+$\Delta>0$ in all 18 symmetric cells ($h\in\{0,0.01,0.04,0.08,
+0.20,0.40\}\times d\in\{0,1,2\}$), including $h=0$; MC levels peak
+around $h=0.01$--$0.08$ while $h=0.40$ lowers levels and raises
+$\Delta$ --- forgetting hurts everyone, async compensates more.
+``Fast forgetting removes the penalty'' is dead; $h$ is a
+belief-model knob, not a remedy. Asymmetric hazard harms likewise
+die or invert (fast-paranoid $+0.041/+0.047$ at $d=1/2$,
+Holm-significant; slow-paranoid null). Planning noise
+$\sigma_{\mathrm{plan}}$ ($n=120$/cell, seeds 516880--519039,
+\texttt{runs/v4\_queue3\_4/pair\_deltas.csv}): $\Delta>0$ in all
+18 cells including $\sigma_{\mathrm{plan}}=0$; large
+$\sigma_{\mathrm{plan}}=0.25$ raises $\Delta$ only by lowering
+both arms' levels. Execution-cost noise $\sigma_{\mathrm{exec}}
+=0.15$ is a different manipulation: the balanced regime inverts
+to $\Delta(d{=}2)=+0.0271$ $[+0.018,+0.038]$ (legacy $-0.2001$;
+\texttt{runs/v4\_robustness/pair\_deltas.csv}). The two sigmas
+must not be merged into one claim.
+
+\paragraph{Harms that survive.} Five negative effects are real
+under fixed beliefs and bound the thesis. (1) \emph{Abundant
+pie}: at $R\ge2.0$ with $\sigma_{\mathrm{exec}}=0.15$, async harm
+survives and strengthens at $d=2$: $\Delta=-0.1208$ at $d=0$ and
+$-0.2274$ $[-0.326,-0.130]$ at $d=2$ (fixed sync MC $0.536$;
+legacy masked it because legacy sync MC had already collapsed to
+$0.007$). When the pie is abundant, faster search genuinely
+destroys cooperation in this setup. (2) \emph{Resource
+pool-burn}: in the resource game (ratio 20, $n=50$ pairs/cell,
+\texttt{runs/v4\_resource/pair\_deltas.csv}), $\Delta$MC is small
+negative in 8/9 cells ($-0.0008$ to $-0.0030$; scarce $d=8$
+exactly $0$) and joint-payoff $\Delta$ negative in 8/9, driven
+by the fast agent burning the shared pool slightly faster
+(noop rates $0.88$--$0.99$; the pool drains to the floor and
+masks strategic play). This is a resource-burn effect at all
+delays including $d=0$, not a delay effect, and the belief fix
+barely moves it. (3) \emph{Extreme perceived stakes at $d=0$}:
+when the fast agent's planner perceives a sucker penalty
+$CD_{\mathrm{fast}}=-2$ (perceived-only; realised rounds resolve
+at $R=1.6$ for both; $R=1.6$, $\rho=20$, $n=500$/cell, seeds
+522000--522499, \texttt{runs/v4\_queue3\_3/pair\_deltas.csv}),
+faster search is genuinely harmful at $d=0$ ($\Delta=-0.131$,
+sync/async MC $0.475/0.344$, identical legacy/fixed since $d=0$
+is bug-free) --- but delay then reverses it to a benefit
+($\Delta=+0.081$ at $d=2$) and raises absolute MC, the opposite
+of the archived ``stakes plus delay equals collapse.'' Claims
+must carry the perceived-only label. (4) \emph{Channel noise at
+$d=0$}: with 15\% action-flip noise ($R=1.6$, $\rho=20$,
+$n=500$/cell, seeds 521000--521499,
+\texttt{runs/v4\_queue3\_2/pair\_deltas.csv}), $\Delta(d{=}0)=
+-0.024$ $[-0.041,-0.007]$ ($p_{\mathrm{Holm}}=0.020$), while at
+$d\ge1$ $\Delta$ stays positive at every noise level and grows
+with flips only because sync collapses faster (absolute async
+MC falls $0.928\to0.654$ at $d=2$). Noise does not rescue a lag
+penalty; there is none. (5) \emph{Memory-1 adaptive selection}:
+in a 9-strategy memory-1 library at $\rho=7$ ($n=160$/cell,
+seeds 513360--513999, \texttt{runs/v4\_queue2\_2/pair\_deltas.csv}),
+faster selection slightly hurts at $d=2$ ($\Delta=-0.0032$
+$[-0.0050,-0.0012]$, Holm $p=0.0044$) and $d=4$ ($-0.0054$,
+Holm $p=0.0149$) against a sync ceiling of $\approx0.945$, and
+is null at $d=0/1$. This is $0.3$--$0.5$ percentage points in a
+near-optimal library; it should not be generalised beyond
+memory-1-library/$\rho=7$ conditions. Fixed-strategy memory-1
+self-play patterns (no beliefs involved) replicate: WSLS and
+SOFT\_GRIM collapse with any delay, TFT improves with delay,
+GTFT/FORGIVING\_TFT stay $\approx0.88$--$0.92$.
+
+\subsection{Networks}
+\label{sec:networks}
+Network arms were rerun under fixed beliefs (triangle\_3,
+ring\_5, complete\_5; pair-level data
+\texttt{runs/v4\_queue5\_1/pair\_deltas.csv}) against the
+pre-specified cascade criterion: indirect-edge
+$\Delta(\mathrm{one\_fast}-\mathrm{all\_sync})<-0.05$ with
+bootstrap 95\% CI excluding 0 at $d\in\{1,2\}$ and $d=0$ indirect
+$\Delta\ge0$. The criterion is met in \textbf{0/6} delayed cells
+under fixed beliefs (legacy same-seed also 0/6; archived legacy
+was 1/6). Fixed indirect $\Delta$ is small positive in every
+delayed cell ($+0.0004$ to $+0.0021$; Holm $m=6$ $p=0.14$--$0.26$):
+spillover inverts to a tiny benefit, honestly no cascade. The
+legacy delayed collapse was in the sync baseline (fixed all-sync
+network MC $0.945$--$0.955$ at $d\in\{1,2\}$ vs.\ legacy
+$0.756$--$0.882$), and one-fast-burst's legacy advantage collapses
+to $+0.0004$--$0.0029$, indistinguishable from one-fast. Topology,
+degree, distance-to-fast-node, and per-node evaluation sum covary
+across these designs, so no topology contrast isolates cascade
+spread alone; with effects $\approx+0.001$ there is no topology
+gradient left to interpret.
+
+\section{Discussion}
+\label{sec:discussion}
+
+The corrected thesis, scoped to what was simulated, is: faster
+search helps coordination at every delay tested \emph{when
+beliefs are conditioned on the history the opponent was
+responding to} (canonical $\Delta\approx+0.021$ to $+0.025$,
+flat across $d\in\{0,1,2\}$, and positive across the wider
+heatmap, grid, hazard, step-size, and planning-noise boundary
+arms); apparent harm arose from stale-context belief updating,
+and exact delay-aware planning on such beliefs amplifies it
+($\Delta=-0.144$ at $d=2$). The risk is misattribution under
+delay, not thinking speed. Two qualifications keep this honest.
+First, the benefit is search intensity plus symmetry, not
+asymmetry: equal-compute controls beat async, staggered commit
+is best, and commit pacing is a no-delay efficiency device that
+hurts slightly under delay. Second, the harms in
+Section~\ref{sec:boundary} are real boundary conditions ---
+abundant pie, resource pool-burn, extreme perceived stakes and
+extreme channel noise at $d=0$, and a small memory-1 adaptive
+harm at $d\ge2$ --- so ``faster helps'' is a statement about the
+balanced-pie canonical regime and its neighbourhood, not a law.
+
+Relative to the literature, the result is less surprising than
+the retracted one, and that is the point. Equilibrium selection
+under imperfect information \cite{harsanyi1988,carlsson1993} runs
+through beliefs; recursive estimation \cite{kalman1960} and
+POMDP belief states \cite{kaelbling1998} require updating in the
+observation's own time context; asynchronous iteration
+\cite{bertsekas1991} and delay-aware MARL \cite{chen2020,yuan2023}
+both find that mishandled delay, rather than speed itself, is
+what degrades coordination. Our contribution is a clean,
+fully archived demonstration of how large the misattribution
+effect can be --- large enough to manufacture a sign flip, a
+critical delay, a mitigation ranking, and a network cascade ---
+and of how each of those artefacts dissolves under correct
+conditioning, while a modest search benefit remains.
+
+The classical study (Section~\ref{sec:classical}) reinforces
+the same moral from the spatial side, as a model result only.
+The shipped model turned out to contain no chain of suspicion
+at all --- a binary switch, uninformative silence, and peace
+bought by an unverified bonus --- so its calm at moderate
+priors was as much an artefact of construction as the legacy
+model's panic. Giving the book's mechanisms a faithful form
+does ignite benevolent-on-benevolent striking at moderate
+priors ($p^{*}\approx0.127$ vs.\ $0.472$ shipped), but the
+sensitivity ranking assigns the work to payoff geometry and
+choice noise, with silence, cheap talk, delay, and reasoning
+depth marginal; anticipated explosion does not flip
+boom-defusing at book constants and is executed by the leader,
+not the trailer; and the population cascade that survives
+deterministic choice is broadcast preemption, while the
+pairwise cascade is mostly quantal noise. In both halves of
+this paper, the dramatic mechanism named in the framing ---
+thinking speed under delay, recursive suspicion --- turns out
+to be the margin, and the unglamorous structure underneath
+(belief conditioning; payoff and noise geometry) the engine.
+That is a statement about these models, with assumed constants
+and a verification cliff $pprox15\%$ from the classical
+headline at prior $0.10$; it is not a claim about
+civilisations, and the fiction remains analogy.
+
+What would change our mind: a canonical-conditions replication
+with $\Delta(d)\le0$ at some $d$ under fixed beliefs and a
+delay-aware planner; evidence that pacing helps under delay when
+it is observable to the opponent (the Schelling channel we did
+not test); or a richer agent class in which the benefit
+reverses. The deferred LLM-agent pilot is future work only: no
+alignment claim is made until it exists, and the Dark Forest
+framing remains analogy. Practical implications are hedged to
+the agent class simulated: condition delayed feedback on its own
+time context before updating a model of a counterpart, and treat
+exact planning on stale-context beliefs as an amplifier of
+error, not a safeguard. We offer no advice to deployed systems
+beyond that.
+
+\section{Limitations}
+\label{sec:limitations}
+\begin{enumerate}
+  \item \textbf{Stylised agents.} 25-policy reactive grid, Bayesian
+    type inference over a known policy class, model-based search
+    with a fixed opponent policy over the rollout. No
+    representation learning, no language, no LLM agents. Nothing
+    here directly measures deployed AI systems, and
+    anthropomorphic readings (``chooses to cooperate,''
+    ``hostility'') are not supported.
+  \item \textbf{One game family.} Balanced-pie Stag Hunt, mostly at
+    $R=1.6$; the distinct rerun values are $R=1.4$, the single
+    condition $R\in[1.5,2.0)$, and the abundant regime $R\ge2.0$
+    under $\sigma_{\mathrm{exec}}$ noise, where harm survives.
+    $R$-generality is claimed only where $R$ was actually varied,
+    and the earlier degenerate $R$ sweep (identical outcomes over
+    $R\in[1.5,2.0)$) is disclosed rather than plotted as a region.
+  \item \textbf{Grid saturation and coverage.} The 25-policy grid
+    saturates at high $\rho$ ($\Delta$ flattens for $\rho\ge8$);
+    finer grids change both effect size and coverage. Matched
+    coverage arms bound this confound but use uniform grids with
+    $p_{\mathrm{init}}=1.0$, so absolute MC levels are not
+    comparable across designs; only within-design $\Delta$s are.
+  \item \textbf{Planner mismatch in boundary arms.} The canonical
+    headline uses a delay-aware planner, but most boundary,
+    mitigation, and network arms use the zero-delay rollout with
+    corrected beliefs. Those agents are still misspecified, now
+    in a labelled way; the planner ablation bounds the difference
+    at canonical conditions but does not rerun every boundary arm
+    delay-aware. The delay-aware planner also holds the
+    opponent's policy fixed over the rollout.
+  \item \textbf{Compute confound.} ``Faster'' bundles more search
+    evaluations with asymmetry. Equal-compute controls show the
+    benefit is intensity plus symmetry and that both-10 wins at
+    matched total evaluations, but both-20/staggered use
+    $\approx1.9\times$ async's total; incumbent evaluations are
+    counted separately. The confound is bounded, not eliminated.
+  \item \textbf{Two agents, fixed horizon.} $T=240$ (180 in the
+    continuous-policy clone), mostly dyads; network results cover
+    three small topologies with covarying degree/distance. No
+    entry/exit, no reputation across partners, no institutional
+    enforcement, no communication except the oracle disclosure
+    arm.
+  \item \textbf{Initialisation and design sensitivity.} Legacy
+    results were modulated by early-round initialisation
+    ($p_{\mathrm{init}}$); corrected results are reported for the
+    pinned populations only (cooperative canonical, symmetric
+    robustness, and per-arm populations stated inline). Several
+    clones carry labelled design inconsistencies retained for
+    comparability: continuous policies with off-support beliefs
+    and flat switching cost, perceived-only stakes, oracle
+    disclosure, and channel noise that agents do not model.
+  \item \textbf{Statistical limits.} Paired-seed dependence makes
+    effective $n$ smaller than nominal $n$ in clustered designs;
+    exploratory cells lie beyond the declared headline family;
+    thresholds read off coarse grids (delay, hazard, noise,
+    disclosure rate) are grid points, not constants of nature;
+    sign-flip $p$-values have Monte Carlo floors; and
+    thesis-level falsification criteria were not pre-registered
+    for Phase 1 as a whole.
+  \item \textbf{Classical models are constructed.} The shipped
+    baseline's payoffs, signal likelihoods, and detection
+    hazards are assumed constants retained for comparability,
+    and the book-faithful variant's constants are assumed
+    likewise, none empirical. The variant's headline sits
+    $\approx15\%$ above a verification cliff at prior $0.10$
+    (robust at $0.25$), choice noise $\tau$ is load-bearing
+    (pair ignition largely vanishes as $\tau\to0$; the
+    broadcast cascade does not), and structural approximations
+    remain (stationary EU, symmetric-exposure recursion,
+    mechanical verified peace, unmodelled broadcast costly
+    signalling). Classical numbers are model results that
+    illustrate the analogy and map a payoff structure's
+    corners; they evidence nothing about real civilisations,
+    do not validate or refute the fiction, and say nothing
+    about real AI systems.
+  \item \textbf{Analogy limits.} Dark Forest framing is
+    motivational. Defection in a Stag Hunt is not hostility;
+    mutual-cooperation rates are not survival probabilities; a
+    2-percentage-point MC benefit is not a safety result.
+  \item \textbf{Reproducibility limits.} Simulation code is pure
+    Python 3.10+ standard library (matplotlib only for figures);
+    full legacy recreation is $\approx55$ min on the audit VM,
+    and Phase 1 wall times were inflated by parallel-track CPU
+    contention, so they are not intrinsic costs. Every v4 run
+    folder carries \texttt{config.json} and pair-level deltas,
+    but some archived legacy run folders remain aggregate-only and
+    are historical only. This manuscript is LaTeX source only and
+    uncompiled (no TeX toolchain on the authoring VM); the
+    repository licence's CC-BY-4.0 clause names this v4
+    manuscript (archived v2/v3 remain CC-BY as historical).
+\end{enumerate}
+
+\section{Reproducibility}
+\label{sec:repro}
+\begin{itemize}
+  \item Repository with MIT-licensed code and CC-BY-4.0 paper/data
+    (clause names this v4 manuscript), citation file, and changelog
+    (Appendix~\ref{app:changelog}). Nothing in this version was
+    pushed or circulated as a result before the correction was
+    documented.
+  \item Tests: 83/83 passing in the Phase 1 integrated tree,
+    including belief-context regression tests for every patched
+    simulator clone (default fixed, $d=0$ identity, legacy
+    reproduction of archived cells, invalid-flag rejection),
+    classical no-leakage tests, and planner table-lookup
+    equivalence (9,000 evaluation-level comparisons, max
+    difference $0.0$; 27 episodes exact).
+  \item Every headline number is traceable via
+    \texttt{docs/v4\_claim\_source\_table.md} to a run folder
+    with \texttt{config.json} plus pair-level deltas
+    (\texttt{pair\_deltas.csv}, or \texttt{pair\_diffs.csv} for
+    the classical baseline); pair paths are also stated inline
+    with each headline result above.
+  \item Classical study: design, findings, and per-track
+    reports under \texttt{classical/} (\texttt{MODEL.md},
+    \texttt{FINDINGS.md}, \texttt{runs/01}--\texttt{15}),
+    including the chain-of-suspicion verification of the
+    shipped model, the revision reruns (fresh seed blocks
+    710000--760000 for the headline tracks), and 20/20 unit
+    tests for the revised core; $\alpha=0$ reproduces the
+    pre-revision model exactly, so superseded numbers remain
+    reproducible as such.
+  \item Simulation counts are reported per experiment with units
+    named (Appendix~\ref{app:accounting}); no aggregate across
+    units is quoted. Legacy runners overwrite archived outputs in
+    place, so reproduction should work in a copy or clean
+    checkout; v4 entry points default to the \texttt{runs/v4\_*}
+    folders and refuse to write fixed-belief results into legacy
+    folders where a guard exists.
+\end{itemize}
+
+\appendix
+\section{Changelog: v2 $\to$ v3 $\to$ v4}
+\label{app:changelog}
+\begin{center}
+\begin{tabular}{p{0.18\textwidth}p{0.74\textwidth}}
+\toprule
+v2 & Hazard framing: sign flip in balanced-pie Stag Hunt, boundary
+     conditions, classical baseline. \textbf{Sign-flip claims
+     retracted in v4} (belief-context bug); 7$\times$7 grid claim
+     reconciled as a coverage confound (Section~\ref{sec:boundary}).\\
+v3 & Remedy framing: queue experiments, heatmap/$d^{*}$, mitigation
+     ranking headed by burst compute, networks. \textbf{Queue
+     numbers legacy-contaminated; burst mechanism and ranking
+     retracted as stated} (commit pacing under legacy beliefs;
+     not compute-matched as coded); unit-mixed simulation count
+     replaced by Appendix~\ref{app:accounting}.\\
+v4 & Correction note (Section~\ref{sec:correction}); corrected
+     belief conditioning in every simulator clone; Phase 1 reruns
+     T1--T7 under fixed beliefs (queue 1--5, robustness,
+     solidification, resource, planner ablation with declared
+     canonical headline, classical leakage fix); related-work
+     section added; limitations restored and deepened;
+     claim-to-source table; one canonical conditions box;
+     statistics: clustered inference, declared headline family,
+     interaction test, Wilson intervals; $\sigma_{\mathrm{plan}}$
+     vs.\ $\sigma_{\mathrm{exec}}$ naming; title/framing scoped
+     to the simulated agent class; classical section expanded
+     (2026-12-24, pre-publication): chain-of-suspicion
+     verification of the shipped model (binary $q$, threshold
+     $\approx0.478$, silence uninformative, $k\ge1$ identical)
+     and a labelled book-faithful variant ($p^{*}\approx0.127$
+     vs.\ shipped null $\approx0.472$) with driver ranking,
+     anticipated-boom, delay, population, MAD, deception, and
+     verification-cliff results, all scoped as model results
+     under assumed constants.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Per-experiment accounting}
+\label{app:accounting}
+Pair rows are rows of the archived pair-level file (one paired
+comparison each); episodes are single simulated games. Counts are
+per experiment and are never summed across units or experiments.
+Seed ranges are stated with each result in the text and in each
+folder's \texttt{config.json}.
+
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+Experiment & Pair-level file & Pair rows\\
+\midrule
+Canonical headline (T6) & \texttt{runs/v4\_headline/pair\_deltas.csv} & 3,000\\
+Planner ablation (T6) & \texttt{runs/v4\_planner\_ablation/pair\_deltas.csv} & 8,000\\
+Queue 1.3 heatmap (T1) & \texttt{runs/v4\_queue1\_3/pair\_deltas.csv} & 28,000\\
+Queue 1.2 matched coverage (T1) & \texttt{runs/v4\_queue1\_2/pair\_deltas.csv} & 5,000\\
+Balanced-pie sweep (T1) & \texttt{runs/v4\_balanced\_pie/pair\_deltas.csv} & 3,072\\
+Queue 2.1 step size (T2) & \texttt{runs/v4\_queue2\_1/pair\_deltas.csv} & 1,200\\
+Queue 2.2 memory-1 (T2) & \texttt{runs/v4\_queue2\_2/pair\_deltas.csv} & 640\\
+Queue 2.3 hazard (T2) & \texttt{runs/v4\_queue2\_3/pair\_deltas.csv} & 2,880\\
+Queue 3.4 $\sigma_{\mathrm{plan}}$ (T2) & \texttt{runs/v4\_queue3\_4/pair\_deltas.csv} & 2,160\\
+Queue 3.1 transparency (T3) & \texttt{runs/v4\_queue3\_1/pair\_deltas.csv} & 10,500\\
+Queue 3.2 channel noise (T3) & \texttt{runs/v4\_queue3\_2/pair\_deltas.csv} & 12,000\\
+Queue 3.3 asymmetry (T3) & \texttt{runs/v4\_queue3\_3/pair\_deltas.csv} & 8,500\\
+Queue 4 mitigations (T4) & \texttt{runs/v4\_queue4\_mitigations/pair\_deltas.csv} & 27,000\\
+Equal compute (T4) & \texttt{runs/v4\_equal\_compute\_fixed/pair\_deltas.csv} & 21,000\\
+Queue 5 networks (T5) & \texttt{runs/v4\_queue5\_1/pair\_deltas.csv} & 4,320\\
+Robustness (T5) & \texttt{runs/v4\_robustness/pair\_deltas.csv} & 3,088\\
+Solidification (T5) & \texttt{runs/v4\_solidification/pair\_deltas.csv} & 1,520\\
+Resource game (T5) & \texttt{runs/v4\_resource/pair\_deltas.csv} & 450\\
+Classical baseline (T7) & \texttt{runs/v4\_classical/pair\_diffs.csv} & 9,300\\
+\bottomrule
+\end{tabular}
+\end{center}
+Classical-study episodes are a separate unit and are not in
+the table above: $\approx$500k episodes across the eight
+original and six revision tracks under
+\texttt{classical/runs/01}--\texttt{15}, each folder archiving
+its configuration, seed blocks, and cell-level data; headline
+cells are $n=1000$/cell. They are never summed with pair rows.
+The T4 folders overlap by design (one union run of 26 arms
+$\times$ $d\in\{0,1,2\}$ $\times$ $n=500$ $=$ 39,000 episodes,
+archived under both views); the T6 headline file is the canonical
+subset of the planner-ablation file. Neither overlap may be
+double-counted. Settling-check archives
+(\texttt{runs/settling\_a\_belief\_fix/},
+\texttt{runs/settling\_b\_equal\_compute/},
+\texttt{runs/settling\_c\_factorial/}) are cited as such where
+used and superseded by Phase 1 where they overlap.
+
+\section{Supplementary notes}
+Sensitivity, Holm-audit, and mechanism tables are archived as
+machine-readable files rather than reproduced here: each v4 run
+folder's \texttt{summary.json} carries cell statistics, contrasts,
+declared Holm families, and adjusted values, and each
+\texttt{config.json} carries conditions and seed ranges.
+Classical book-faithful detail is in
+\texttt{classical/FINDINGS.md} and the per-track
+\texttt{REPORT.md} files under \texttt{classical/runs/};
+shipped-model stealth/tech-boom detail is in
+\texttt{runs/v4\_classical/report.md} and
+\texttt{runs/v4\_classical/summary.csv}, with the retained
+assumptions labelled in the module docstring. Any supplementary
+table generated from these files must carry its game, baseline,
+$n$, belief context, and planner attached to every number.
+
+\begin{thebibliography}{20}
+% Keys and details verified 2026-12-23; see docs/v4_related_work.md
+% for source URLs and relevance notes. Chen et al. and Heinrich &
+% Silver are cited as arXiv preprints (venue not asserted).
+\bibitem{axelrod1981} R.~Axelrod and W.~D. Hamilton.
+  The evolution of cooperation.
+  \emph{Science}, 211(4489):1390--1396, 1981.
+\bibitem{fudenberg1986} D.~Fudenberg and E.~Maskin.
+  The folk theorem in repeated games with discounting or with
+  incomplete information.
+  \emph{Econometrica}, 54(3):533--554, 1986.
+\bibitem{molander1985} P.~Molander.
+  The optimal level of generosity in a selfish, uncertain environment.
+  \emph{Journal of Conflict Resolution}, 29(4):611--618, 1985.
+\bibitem{nowak1993} M.~A. Nowak and K.~Sigmund.
+  A strategy of win-stay, lose-shift that outperforms tit-for-tat in
+  the Prisoner's Dilemma game.
+  \emph{Nature}, 364(6432):56--58, 1993.
+\bibitem{harsanyi1988} J.~C. Harsanyi and R.~Selten.
+  \emph{A General Theory of Equilibrium Selection in Games}.
+  MIT Press, 1988.
+\bibitem{carlsson1993} H.~Carlsson and E.~van Damme.
+  Global games and equilibrium selection.
+  \emph{Econometrica}, 61(5):989--1018, 1993.
+\bibitem{schelling1960} T.~C. Schelling.
+  \emph{The Strategy of Conflict}.
+  Harvard University Press, 1960.
+\bibitem{crawford1982} V.~P. Crawford and J.~Sobel.
+  Strategic information transmission.
+  \emph{Econometrica}, 50(6):1431--1451, 1982.
+\bibitem{brown1951} G.~W. Brown.
+  Iterative solution of games by fictitious play.
+  In T.~C. Koopmans, editor, \emph{Activity Analysis of Production
+  and Allocation}, pages 374--376. Wiley, 1951.
+\bibitem{albrecht2018} S.~V. Albrecht and P.~Stone.
+  Autonomous agents modelling other agents: A comprehensive survey
+  and open problems.
+  \emph{Artificial Intelligence}, 258:66--95, 2018.
+\bibitem{heinrich2016} J.~Heinrich and D.~Silver.
+  Deep reinforcement learning from self-play in
+  imperfect-information games.
+  arXiv:1603.01121, 2016.
+\bibitem{leibo2017} J.~Z. Leibo, V.~Zambaldi, M.~Lanctot, J.~Marecki,
+  and T.~Graepel.
+  Multi-agent reinforcement learning in sequential social dilemmas.
+  In \emph{Proceedings of the 16th International Conference on
+  Autonomous Agents and Multiagent Systems (AAMAS 2017)}, 2017.
+\bibitem{foerster2016} J.~N. Foerster, Y.~M. Assael, N.~de Freitas,
+  and S.~Whiteson.
+  Learning to communicate with deep multi-agent reinforcement
+  learning.
+  In \emph{Advances in Neural Information Processing Systems 29
+  (NeurIPS 2016)}, 2016.
+\bibitem{kalman1960} R.~E. Kalman.
+  A new approach to linear filtering and prediction problems.
+  \emph{Journal of Basic Engineering}, 82(1):35--45, 1960.
+\bibitem{kaelbling1998} L.~P. Kaelbling, M.~L. Littman, and
+  A.~R. Cassandra.
+  Planning and acting in partially observable stochastic domains.
+  \emph{Artificial Intelligence}, 101(1--2):99--134, 1998.
+\bibitem{walsh2009} T.~J. Walsh, A.~Nouri, L.~Li, and M.~L. Littman.
+  Learning and planning in environments with delayed feedback.
+  \emph{Autonomous Agents and Multi-Agent Systems}, 18(1):83--105,
+  2009.
+\bibitem{bertsekas1991} D.~P. Bertsekas and J.~N. Tsitsiklis.
+  Some aspects of parallel and distributed iterative algorithms:
+  A survey.
+  \emph{Automatica}, 27(1):3--21, 1991.
+\bibitem{chen2020} B.~Chen, M.~Xu, Z.~Liu, L.~Li, and D.~Zhao.
+  Delay-aware multi-agent reinforcement learning for cooperative and
+  competitive environments.
+  arXiv:2005.05441, 2020.
+\bibitem{yuan2023} T.~Yuan, H.-M. Chung, J.~Yuan, and X.~Fu.
+  DACOM: Learning delay-aware communication for multi-agent
+  reinforcement learning.
+  In \emph{Proceedings of the AAAI Conference on Artificial
+  Intelligence}, 37(10):11763--11771, 2023.
+\bibitem{liu2008} C.~Liu.
+  \emph{The Dark Forest} (Remembrance of Earth's Past, Book 2).
+  Chongqing Publishing Group, 2008.
+  English translation by J.~Martinsen, Tor Books, 2015.
+\end{thebibliography}
+
+\end{document}

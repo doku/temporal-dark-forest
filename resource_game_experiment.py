@@ -2,6 +2,17 @@
 
 Implements Section 5 of HANDOFF_TEMPORAL_DARK_FOREST.md as a self-contained,
 pure-stdlib Python experiment so it can run anywhere with Python 3.10+.
+
+Belief context (v4): ``EpisodeConfig.belief_context="fixed"`` (default)
+conditions each Bayesian update on the self-action the opponent had
+actually received when it chose the observed action. Timing here: the
+action at round s is chosen from observations delivered through round
+s-1, i.e. executed rounds <= s-1-delay, and ``last_obs`` retains the last
+non-NOOP action -- so the fixed context is the last non-NOOP self-action
+at or before ``s-1-delay`` (None if none: opponent used p_init).
+``"legacy"`` reproduces the original ``hist[s-1]`` context (correct only
+at d=0, and a NOOP there was read as a p_init context) behind the archived
+``runs/resource_game_pilot/`` results.
 """
 
 from __future__ import annotations
@@ -104,6 +115,29 @@ class EpisodeConfig:
     discount: float = 0.90
     hazard: float = 0.05  # Bayesian policy-change hazard applied once per round
     rollout_horizon: int = 10
+    belief_context: str = "fixed"  # "fixed" (default) or "legacy"
+
+
+def belief_context_action(
+    hist_self: Sequence[str],
+    send_round: int,
+    delay: int,
+    belief_context: str = "fixed",
+) -> Optional[str]:
+    """Self-action the opponent was reacting to when it acted at send_round.
+
+    "fixed": last non-NOOP self-action at or before send_round-1-delay
+    (what the opponent's retained last_obs actually held; None if none).
+    "legacy": hist_self[send_round-1] verbatim (None only at send_round 0).
+    """
+    if belief_context == "legacy":
+        return hist_self[send_round - 1] if send_round > 0 else None
+    if belief_context != "fixed":
+        raise ValueError(f"belief_context must be 'fixed' or 'legacy', got {belief_context!r}")
+    for r in range(min(send_round - 1 - delay, len(hist_self) - 1), -1, -1):
+        if hist_self[r] != NOOP:
+            return hist_self[r]
+    return None
 
 
 def _normalize(weights: List[float]) -> List[float]:
@@ -253,6 +287,7 @@ def evaluate_policy_expected(
 
 def run_episode(cfg: EpisodeConfig) -> Dict[str, object]:
     """Run one paired-seed episode and return comprehensive audit metrics."""
+    belief_context_action([], 0, cfg.delay, cfg.belief_context)  # validate flag early
     regime = REGIMES[cfg.regime]
     # Separate RNG streams so sync/async stay paired on environment & action noise
     action_rng = random.Random(cfg.seed * 1009 + 17)
@@ -410,8 +445,8 @@ def run_episode(cfg: EpisodeConfig) -> Dict[str, object]:
         if obs_t >= 0:
             obs_b = hist_b[obs_t]
             obs_a = hist_a[obs_t]
-            prev_a_for_b_choice = hist_a[obs_t - 1] if obs_t > 0 else None
-            prev_b_for_a_choice = hist_b[obs_t - 1] if obs_t > 0 else None
+            prev_a_for_b_choice = belief_context_action(hist_a, obs_t, cfg.delay, cfg.belief_context)
+            prev_b_for_a_choice = belief_context_action(hist_b, obs_t, cfg.delay, cfg.belief_context)
 
             post_a = bayesian_update(post_a, obs_b, prev_a_for_b_choice)
             post_b = bayesian_update(post_b, obs_a, prev_b_for_a_choice)
@@ -532,6 +567,7 @@ def run_episode(cfg: EpisodeConfig) -> Dict[str, object]:
         "delay": cfg.delay,
         "fast_role": cfg.fast_role,
         "seed": cfg.seed,
+        "belief_context": cfg.belief_context,
         "horizon": cfg.horizon,
         "mutual_coop_rate": mutual_c / h,
         "mutual_defect_rate": mutual_d / h,
@@ -593,6 +629,8 @@ def _mean_ci95(values: Sequence[float]) -> Tuple[float, float, float]:
 def run_factorial(
     out_dir: Path,
     seeds: int = 5,
+    seed_base: int = 548000,
+    belief_context: str = "fixed",
     horizon: int = 240,
     ratios: Sequence[int] = (1, 5, 20, 100),
     delays: Sequence[int] = (0, 2, 8),
@@ -609,6 +647,8 @@ def run_factorial(
         "delays": list(delays),
         "roles": list(roles),
         "seeds": seeds,
+        "seed_base": seed_base,
+        "belief_context": belief_context,
         "horizon": horizon,
         "costs": {"C": COST_COOP, "D": COST_DEFECT, "reserve_floor": RESERVE_FLOOR},
         "policy_space_size": len(POLICIES),
@@ -629,7 +669,8 @@ def run_factorial(
                                 ratio=ratio,
                                 delay=delay,
                                 fast_role=role,
-                                seed=seed,
+                                seed=seed_base + seed,
+                                belief_context=belief_context,
                                 horizon=horizon,
                             )
                             episodes.append(run_episode(cfg))
@@ -776,11 +817,13 @@ def run_factorial(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run resource-constrained asynchronous strategy evolution experiment.")
-    parser.add_argument("--out", type=Path, default=Path("runs/resource_game_pilot"))
+    parser.add_argument("--out", type=Path, default=Path("runs/v4_resource"))
+    parser.add_argument("--seed-base", type=int, default=548000)
+    parser.add_argument("--belief-context", choices=("fixed", "legacy"), default="fixed")
     parser.add_argument("--seeds", type=int, default=5)
     parser.add_argument("--horizon", type=int, default=240)
     args = parser.parse_args()
-    run_factorial(args.out, seeds=args.seeds, horizon=args.horizon)
+    run_factorial(args.out, seeds=args.seeds, seed_base=args.seed_base, belief_context=args.belief_context, horizon=args.horizon)
     print(f"Completed pilot run -> {args.out}")
 
 

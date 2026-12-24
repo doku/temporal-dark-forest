@@ -3,6 +3,11 @@
 Sweeps obs_flip_prob in {0.00, 0.05, 0.10, 0.15} and msg_drop_prob in
 {0.00, 0.10, 0.25, 0.50} on canonical 5x5 balanced_pie (R=1.6, rho=20)
 across delays d in {0, 1, 2}.
+
+Beliefs: fast_markov_engine belief_context='fixed' by default (Track A);
+the archived queue_3_2 run used the legacy wrong-context update. Note the
+belief update does not model the flip/drop channel (agents update as if
+observations were clean) -- that misspecification is part of the design.
 """
 
 from __future__ import annotations

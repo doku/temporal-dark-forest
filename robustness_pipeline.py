@@ -5,6 +5,18 @@ Runs sequentially with clear progress logs:
   Job 2: Parameter sensitivity sweep (H, discount, c_switch, hazard, tremble)
   Job 3: Smooth continuous-cost robustness check (jittered costs across R = 1.2..2.2)
   Job 4: Publication-grade matplotlib figures (vector PDF + 300 DPI PNG)
+
+Belief context (v4): ``belief_context="fixed"`` (default) conditions each
+Bayesian update on ``hist_self[send_round-1-delay]`` (see
+``exp1_simulator.belief_context_action``); ``"legacy"`` reproduces the
+original ``hist_self[send_round-1]`` context behind the archived
+``runs/robustness_suite/`` results (correct only at d=0).
+
+Naming: Job 3's cost jitter is *execution*-cost noise, ``sigma_exec``
+(agents plan with nominal costs; realized costs are jittered). It is a
+different manipulation from the solidification suite's *planning*-cost
+noise, ``sigma_plan`` (agents plan with jittered perceived costs;
+execution is nominal). The two sigmas must not be conflated.
 """
 
 from __future__ import annotations
@@ -21,7 +33,10 @@ from typing import Dict, List, Optional, Sequence, Tuple
 import exp1_simulator as sim
 import fixed_pie_stag_hunt as fp
 
-OUT_DIR = Path("runs/robustness_suite")
+# v4 default output (fixed beliefs, fresh seeds). Legacy archive:
+# runs/robustness_suite/. Job 1 still audits the archived legacy phase
+# sweep; the fresh fixed-belief Job 1 is in run_v4_t5.py.
+OUT_DIR = Path("runs/v4_robustness")
 FIG_DIR = OUT_DIR / "figures"
 
 
@@ -95,8 +110,15 @@ def run_pie_param_episode(
     hazard: float = 0.08,
     tremble: float = 0.02,
     horizon: int = 240,
-    cost_jitter: float = 0.0,
+    sigma_exec: float = 0.0,
+    belief_context: str = "fixed",  # "fixed" (default) or "legacy"
+    cost_jitter: Optional[float] = None,  # deprecated alias for sigma_exec
 ) -> Dict[str, object]:
+    sim.belief_context_action([], 0, delay, belief_context)  # validate flag early
+    if cost_jitter is not None:
+        if sigma_exec != 0.0 and sigma_exec != cost_jitter:
+            raise ValueError("pass only one of sigma_exec / cost_jitter")
+        sigma_exec = cost_jitter
     n_pol = len(sim.POLICIES)
     act_rng_a = random.Random(seed * 1009 + 11)
     act_rng_b = random.Random(seed * 1009 + 23)
@@ -127,12 +149,12 @@ def run_pie_param_episode(
 
         for msg in del_a:
             obs_b = hist_b[msg.send_round]
-            ctx_a = hist_a[msg.send_round - 1] if msg.send_round > 0 else None
+            ctx_a = sim.belief_context_action(hist_a, msg.send_round, delay, belief_context)
             post_a = sim.bayesian_update(post_a, obs_b, ctx_a, tremble)
             last_obs_b_for_a = obs_b
         for msg in del_b:
             obs_a = hist_a[msg.send_round]
-            ctx_b = hist_b[msg.send_round - 1] if msg.send_round > 0 else None
+            ctx_b = sim.belief_context_action(hist_b, msg.send_round, delay, belief_context)
             post_b = sim.bayesian_update(post_b, obs_a, ctx_b, tremble)
             last_obs_a_for_b = obs_a
 
@@ -163,11 +185,11 @@ def run_pie_param_episode(
         hist_a.append(act_a)
         hist_b.append(act_b)
 
-        if cost_jitter > 0.0:
+        if sigma_exec > 0.0:
             base_ca = fp.COST_C if act_a == sim.COOP else fp.COST_D
             base_cb = fp.COST_C if act_b == sim.COOP else fp.COST_D
-            ca = max(0.05, base_ca + jitter_rng.gauss(0.0, cost_jitter))
-            cb = max(0.05, base_cb + jitter_rng.gauss(0.0, cost_jitter))
+            ca = max(0.05, base_ca + jitter_rng.gauss(0.0, sigma_exec))
+            cb = max(0.05, base_cb + jitter_rng.gauss(0.0, sigma_exec))
             a_first = order_rng.random() < 0.5
             rem = pie
             ok_a = ok_b = False
@@ -312,8 +334,8 @@ def job2_sensitivity_sweep(seeds: int = 8) -> List[Dict[str, object]]:
                 for ia, ib in fp.INIT_PAIRS:
                     for role in ("A", "B"):
                         for s in range(seeds):
-                            ea = run_pie_param_episode(1.6, "async", 20, d, role, ia, ib, s, **kw)
-                            es = run_pie_param_episode(1.6, "sync", 20, d, role, ia, ib, s, **kw)
+                            ea = run_pie_param_episode(1.6, "async", 20, d, role, ia, ib, 542000 + s, belief_context="fixed", **kw)
+                            es = run_pie_param_episode(1.6, "sync", 20, d, role, ia, ib, 542000 + s, belief_context="fixed", **kw)
                             diffs.append(float(ea["mutual_coop_rate"]) - float(es["mutual_coop_rate"]))
                 m, lo, hi, p = paired_p_val(diffs)
                 rec[f"d{d}_delta"] = round(m, 4)
@@ -336,7 +358,7 @@ def job2_sensitivity_sweep(seeds: int = 8) -> List[Dict[str, object]]:
 # Job 3: Smooth Continuous-Cost Robustness Check (jitter sigma = 0.15)
 # ---------------------------------------------------------------------------
 def job3_smooth_cost_check(seeds: int = 10) -> List[Dict[str, object]]:
-    print(f"[Job 3/4] Running smooth continuous-cost check (sigma=0.15, seeds={seeds}, 80 pairs/cell)...")
+    print(f"[Job 3/4] Running smooth continuous-cost check (sigma_exec=0.15, seeds={seeds}, 80 pairs/cell)...")
     t0 = time.time()
     r_grid = [1.2, 1.4, 1.5, 1.6, 1.8, 2.0, 2.2]
     rows = []
@@ -346,8 +368,8 @@ def job3_smooth_cost_check(seeds: int = 10) -> List[Dict[str, object]]:
             for ia, ib in fp.INIT_PAIRS:
                 for role in ("A", "B"):
                     for s in range(seeds):
-                        ea = run_pie_param_episode(r_val, "async", 20, d, role, ia, ib, s, cost_jitter=0.15)
-                        es = run_pie_param_episode(r_val, "sync", 20, d, role, ia, ib, s, cost_jitter=0.15)
+                        ea = run_pie_param_episode(r_val, "async", 20, d, role, ia, ib, 543000 + s, sigma_exec=0.15, belief_context="fixed")
+                        es = run_pie_param_episode(r_val, "sync", 20, d, role, ia, ib, 543000 + s, sigma_exec=0.15, belief_context="fixed")
                         sync_c.append(float(es["mutual_coop_rate"]))
                         async_c.append(float(ea["mutual_coop_rate"]))
                         diffs.append(float(ea["mutual_coop_rate"]) - float(es["mutual_coop_rate"]))

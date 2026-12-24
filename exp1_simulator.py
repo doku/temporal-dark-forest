@@ -135,6 +135,14 @@ class EpisodeConfig:
     fixed_opponent_policy: Optional[str] = None  # Fixes the slow agent's policy
     compute_schedule: str = "even"  # "even" or "burst"
     record_trace: bool = False
+    # Belief-context fix (audit 03 §1.1): "fixed" conditions the Bayesian
+    # update on the self-action the opponent had actually received when it
+    # chose the observed action, hist_self[send_round-1-delay]; "legacy"
+    # reproduces the original hist_self[send_round-1] (correct only at d=0).
+    belief_context: str = "fixed"  # "fixed" or "legacy"
+    # Planner ablation: False = original zero-delay Markov rollout;
+    # True = lagged-reaction rollout (see delayed_markov_expected_payoff).
+    planner_delay_aware: bool = False
 
 
 def _normalize(weights: List[float]) -> List[float]:
@@ -166,6 +174,130 @@ def bayesian_update(
         lik = pc if opp_action == COOP else (1.0 - pc)
         updated.append(posterior[i] * lik)
     return _normalize(updated)
+
+
+def belief_context_action(
+    hist_self: Sequence[int],
+    send_round: int,
+    delay: int,
+    belief_context: str = "fixed",
+) -> Optional[int]:
+    """Self-action the opponent was reacting to when it acted at send_round.
+
+    An action taken at round s is delivered at s+1+delay, so at decision
+    round sr the opponent's latest received self-action is from round
+    sr-1-delay (None if that round does not exist yet: opponent used
+    p_init). "legacy" reproduces the pre-fix sr-1 context, which peeks at
+    a self-action the opponent could not have seen when delay >= 1.
+    """
+    if belief_context == "fixed":
+        ctx_round = send_round - 1 - delay
+    elif belief_context == "legacy":
+        ctx_round = send_round - 1
+    else:
+        raise ValueError(f"belief_context must be 'fixed' or 'legacy', got {belief_context!r}")
+    if ctx_round < 0:
+        return None
+    return hist_self[ctx_round]
+
+
+def my_history_tail(hist_self: Sequence[int], delay: int) -> Tuple[int, ...]:
+    """My actions for rounds t-2d-1 .. t-1 (t = len(hist_self)), -1 = no round.
+
+    This is exactly the own-history a delay-aware planner needs at round t:
+    tail[:d] are the contexts that generated the opponent's still-unobserved
+    actions, tail[d:] are the contexts the opponent will react to over the
+    next d+1 rounds.
+    """
+    t = len(hist_self)
+    return tuple(hist_self[r] if 0 <= r < t else -1 for r in range(t - 2 * delay - 1, t))
+
+
+@lru_cache(maxsize=None)
+def delayed_markov_expected_payoff(
+    my_idx: int,
+    opp_idx: int,
+    payoff_my: Tuple[float, float, float, float],
+    delay: int,
+    my_tail: Tuple[int, ...],
+    opp_last_obs: int,  # opponent action at round t-1-delay; -1 = none
+    lookahead: int,
+    discount: float,
+    tremble: float,
+) -> float:
+    """Delay-aware planner rollout: lagged reactions, exact given fixed policies.
+
+    At rollout step k (round t+k) I react to the opponent's action from
+    round t+k-1-delay and the opponent reacts to mine from the same round,
+    matching the delivery rule (action at s arrives s+1+delay). Both
+    contexts therefore come from the joint action at step k-1-delay, so
+    the rollout decomposes into delay+1 independent 4-state Markov chains
+    (residue classes mod delay+1) sharing the zero-delay transition matrix;
+    only their initial context distributions differ. The opponent's
+    unobserved actions from rounds t-delay..t-1 are integrated out under
+    the hypothesised opponent policy (they reacted to my known actions
+    my_tail[:delay]); my own past actions are known. Policies are held
+    fixed over the rollout, as in the zero-delay planner. At delay=0 this
+    reduces exactly to markov_expected_payoff.
+    """
+    if delay < 0 or delay > 3:
+        raise ValueError(f"planner_delay_aware supports delay 0..3, got {delay}")
+    if len(my_tail) != 2 * delay + 1:
+        raise ValueError(f"my_tail must have length {2 * delay + 1}, got {len(my_tail)}")
+    my_p = POLICIES[my_idx]
+    op_p = POLICIES[opp_idx]
+
+    # Transition rows over joint states s = my*2+opp, as in the legacy rollout.
+    t_rows = []
+    for s_ in range(4):
+        pm = my_p.coop_prob(s_ & 1, tremble)
+        po = op_p.coop_prob(s_ >> 1, tremble)
+        t_rows.append((pm * po, pm * (1.0 - po), (1.0 - pm) * po, (1.0 - pm) * (1.0 - po)))
+
+    # Initial context joint actions (my_ctx_for_opp, opp_ctx_for_me) per
+    # residue class r = 0..delay, as distributions over (my_act, opp_act)
+    # with -1 = no such round. Class r's first step (round t+r) reacts to
+    # the joint action of round t-1-delay+r.
+    ctx_dists: List[List[Tuple[int, int, float]]] = []
+    ctx_dists.append([(my_tail[delay], opp_last_obs, 1.0)])
+    for j in range(delay):
+        my_act = my_tail[delay + 1 + j]  # my action at round t-delay+j
+        if my_act < 0:
+            ctx_dists.append([(-1, -1, 1.0)])
+            continue
+        # Opponent's unobserved action that round reacted to my_tail[j].
+        gen_ctx = my_tail[j] if my_tail[j] >= 0 else None
+        p_opp_c = op_p.coop_prob(gen_ctx, tremble)
+        ctx_dists.append([(my_act, COOP, p_opp_c), (my_act, DEFECT, 1.0 - p_opp_c)])
+
+    total = 0.0
+    for r in range(delay + 1):
+        if r >= lookahead:
+            break
+        # First-step joint distribution for this class.
+        dist = [0.0, 0.0, 0.0, 0.0]
+        for my_ctx_act, opp_ctx_act, w in ctx_dists[r]:
+            if w <= 0.0:
+                continue
+            pm = my_p.coop_prob(opp_ctx_act if opp_ctx_act >= 0 else None, tremble)
+            po = op_p.coop_prob(my_ctx_act if my_ctx_act >= 0 else None, tremble)
+            dist[0] += w * pm * po
+            dist[1] += w * pm * (1.0 - po)
+            dist[2] += w * (1.0 - pm) * po
+            dist[3] += w * (1.0 - pm) * (1.0 - po)
+        step = r
+        while step < lookahead:
+            total += (discount ** step) * sum(dist[s_] * payoff_my[s_] for s_ in range(4))
+            nxt = [0.0, 0.0, 0.0, 0.0]
+            for s_ in range(4):
+                if dist[s_] == 0.0:
+                    continue
+                row = t_rows[s_]
+                for s2 in range(4):
+                    nxt[s2] += dist[s_] * row[s2]
+            dist = nxt
+            step += delay + 1
+    return total
 
 
 def belief_entropy(posterior: Sequence[float]) -> float:
@@ -242,15 +374,27 @@ def evaluate_policy(
     discount: float,
     tremble: float,
     switching_cost: float,
+    planner_delay_aware: bool = False,
+    delay: int = 0,
+    my_tail: Optional[Tuple[int, ...]] = None,
 ) -> float:
     cand = POLICIES[cand_idx]
     val = 0.0
     for opp_idx, prob in enumerate(posterior):
         if prob < 1e-6:
             continue
-        val += prob * markov_expected_payoff(
-            cand, POLICIES[opp_idx], my_last, opp_last, lookahead, discount, tremble
-        )
+        if planner_delay_aware:
+            if my_tail is None:
+                raise ValueError("planner_delay_aware requires my_tail")
+            val += prob * delayed_markov_expected_payoff(
+                cand_idx, opp_idx, PAYOFF_MY, delay, my_tail,
+                -1 if opp_last is None else opp_last,
+                lookahead, discount, tremble,
+            )
+        else:
+            val += prob * markov_expected_payoff(
+                cand, POLICIES[opp_idx], my_last, opp_last, lookahead, discount, tremble
+            )
     if cand_idx != current_external_idx:
         val -= switching_cost
     return val
@@ -283,6 +427,9 @@ def scheduled_budget(
 
 def run_episode(cfg: EpisodeConfig) -> Tuple[Dict[str, object], List[Dict[str, object]]]:
     """Run one episode with independent environment, cognition, and communication clocks."""
+    belief_context_action([], 0, cfg.delay, cfg.belief_context)  # validate flag early
+    if cfg.planner_delay_aware and not 0 <= cfg.delay <= 3:
+        raise ValueError(f"planner_delay_aware supports delay 0..3, got {cfg.delay}")
     n_pol = len(POLICIES)
     act_rng_a = random.Random(cfg.seed * 1009 + 11)
     act_rng_b = random.Random(cfg.seed * 1009 + 23)
@@ -361,7 +508,7 @@ def run_episode(cfg: EpisodeConfig) -> Tuple[Dict[str, object], List[Dict[str, o
             if msg.declared_policy_idx != pol_b:
                 msg_stale_a += 1
             obs_b = hist_b[msg.send_round]
-            ctx_a = hist_a[msg.send_round - 1] if msg.send_round > 0 else None
+            ctx_a = belief_context_action(hist_a, msg.send_round, cfg.delay, cfg.belief_context)
             if not cfg.freeze_belief and not cfg.reveal_policy:
                 post_a = bayesian_update(post_a, obs_b, ctx_a, cfg.tremble)
             last_obs_b_for_a = obs_b
@@ -374,7 +521,7 @@ def run_episode(cfg: EpisodeConfig) -> Tuple[Dict[str, object], List[Dict[str, o
             if msg.declared_policy_idx != pol_a:
                 msg_stale_b += 1
             obs_a = hist_a[msg.send_round]
-            ctx_b = hist_b[msg.send_round - 1] if msg.send_round > 0 else None
+            ctx_b = belief_context_action(hist_b, msg.send_round, cfg.delay, cfg.belief_context)
             if not cfg.freeze_belief and not cfg.reveal_policy:
                 post_b = bayesian_update(post_b, obs_a, ctx_b, cfg.tremble)
             last_obs_a_for_b = obs_a
@@ -399,7 +546,9 @@ def run_episode(cfg: EpisodeConfig) -> Tuple[Dict[str, object], List[Dict[str, o
             opp_last: Optional[int],
             srng: random.Random,
             frozen: bool,
+            my_hist: List[int],
         ) -> Tuple[int, bool, int]:
+            my_tail = my_history_tail(my_hist, cfg.delay) if cfg.planner_delay_aware else None
             if budget <= 0:
                 return cur_idx, False, 0
             candidates = srng.sample(range(n_pol), budget)
@@ -409,11 +558,13 @@ def run_episode(cfg: EpisodeConfig) -> Tuple[Dict[str, object], List[Dict[str, o
             best_val = evaluate_policy(
                 cur_idx, cur_idx, post, my_last, opp_last,
                 cfg.lookahead, cfg.discount, cfg.tremble, cfg.switching_cost,
+                planner_delay_aware=cfg.planner_delay_aware, delay=cfg.delay, my_tail=my_tail,
             )
             for cand_idx in candidates:
                 val = evaluate_policy(
                     cand_idx, cur_idx, post, my_last, opp_last,
                     cfg.lookahead, cfg.discount, cfg.tremble, cfg.switching_cost,
+                    planner_delay_aware=cfg.planner_delay_aware, delay=cfg.delay, my_tail=my_tail,
                 )
                 if val > best_val + 1e-6:
                     best_val = val
@@ -426,6 +577,7 @@ def run_episode(cfg: EpisodeConfig) -> Tuple[Dict[str, object], List[Dict[str, o
             last_obs_b_for_a,
             search_rng_a,
             frozen=cfg.freeze_policy or lock_a,
+            my_hist=hist_a,
         )
         new_pol_b, chg_b, upd_b = run_search(
             pol_b, post_b, bud_b,
@@ -433,6 +585,7 @@ def run_episode(cfg: EpisodeConfig) -> Tuple[Dict[str, object], List[Dict[str, o
             last_obs_a_for_b,
             search_rng_b,
             frozen=cfg.freeze_policy or lock_b,
+            my_hist=hist_b,
         )
         actual_upd_a += upd_a
         actual_upd_b += upd_b
@@ -493,6 +646,8 @@ def run_episode(cfg: EpisodeConfig) -> Tuple[Dict[str, object], List[Dict[str, o
                 "divergence": round(div_t, 4),
                 "acc_a": round(post_a[pol_b], 4),
                 "acc_b": round(post_b[pol_a], 4),
+                "last_obs_b_for_a": None if last_obs_b_for_a is None else ACTION_CHAR[last_obs_b_for_a],
+                "last_obs_a_for_b": None if last_obs_a_for_b is None else ACTION_CHAR[last_obs_a_for_b],
                 "upd_a": upd_a,
                 "upd_b": upd_b,
                 "payoff_a": pa,
@@ -529,6 +684,8 @@ def run_episode(cfg: EpisodeConfig) -> Tuple[Dict[str, object], List[Dict[str, o
         "zero_hazard": cfg.zero_hazard,
         "fixed_opponent_policy": cfg.fixed_opponent_policy or "",
         "compute_schedule": cfg.compute_schedule,
+        "belief_context": cfg.belief_context,
+        "planner_delay_aware": cfg.planner_delay_aware,
         "mutual_coop_rate": mutual_c / h,
         "mutual_defect_rate": mutual_d / h,
         "mismatch_rate": mismatch / h,

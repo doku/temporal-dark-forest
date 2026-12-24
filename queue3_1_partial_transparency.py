@@ -3,6 +3,15 @@
 Sweeps p_reveal in {0.0, 0.05, 0.10, 0.25, 0.50, 0.75, 1.00} on the canonical
 5x5 balanced_pie (R=1.6, rho=20) setting across delays d in {0, 1, 2} to find
 the minimum disclosure probability that eliminates the d=1..2 crash.
+
+LABEL (v4 audit, 2026-12-23): p_reveal as coded in fast_markov_engine is a
+SHARED INSTANTANEOUS ORACLE, not a realistic disclosure channel: one common
+coin per round (both agents or neither), and on reveal both posteriors are
+set to a delta on the opponent's current policy immediately, bypassing the
+perception delay entirely and with no noise. "25% disclosure" therefore
+means "oracle policy reveal on 25% of rounds", shared by both sides.
+Beliefs: fast_markov_engine belief_context='fixed' by default (Track A);
+the archived queue_3_1 run used the legacy wrong-context update.
 """
 
 from __future__ import annotations

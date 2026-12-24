@@ -1,7 +1,35 @@
-# Temporal Dark Forest — Verified Results Backup Archive
+# Temporal Dark Forest — Results Archive (historical snapshot)
+
+> **HISTORICAL / SUPERSEDED — v4 correction (2026-12-23).** This
+> 2026-12-22 snapshot is retained for provenance only; do not cite
+> its findings as current. In particular the fresh-seed holdout
+> d = 2 harm (−0.0731) cited in the earlier banner below, the
+> sign-flip framing, and every delayed-feedback harm number here
+> were produced under a belief-update bug (delayed observations
+> conditioned on the wrong own-action history) and are
+> **retracted**. Under corrected beliefs faster search helps at
+> every delay tested in the canonical design
+> (Δ = +0.0247/+0.0213/+0.0214 at d = 0/1/2, interaction −0.0033 ns;
+> n = 500 pairs/cell, seeds 550000–550499;
+> `runs/v4_headline/headline_table.md`). Current statement:
+> `temporal_dark_forest_paper_v4.tex`,
+> [`TEMPORAL_DARK_FOREST_BLOG_POST_V4.md`](TEMPORAL_DARK_FOREST_BLOG_POST_V4.md),
+> repository `README.md`. The raw-p / Holm notes in the original
+> banner below remain accurate as history.
+
+> **Superseded / historical (2026-12-22, pre-queue, raw-p era).** This archive
+> records the experiments as they stood before the classical baseline
+> comparison and before the v3 queue experiments. It is kept for provenance,
+> not as the current statement of results — see paper v3 and `CHANGELOG.md`.
+> In particular, p-values below are **raw (unadjusted)** unless labelled
+> `p_holm`; the balanced-pie `d = 2` cell called "significant" in the
+> original text is raw `p = 0.0245`, Holm-corrected `p_holm = 0.0982`
+> (borderline, not significant after correction). The stronger `d = 2`
+> evidence is the later fresh-seed holdout (`-0.0731`, `p_holm < 0.0001`,
+> `n = 500` pairs).
 
 **Archive date:** 2026-12-22  
-**Status:** Complete record of all reconstructed experiments, ablations, and high-powered phase-boundary runs executed prior to the Classical (*Three-Body Problem*) Dark Forest baseline comparison.
+**Status (as archived):** Complete record of all reconstructed experiments, ablations, and high-powered phase-boundary runs executed prior to the Classical (*Three-Body Problem*) Dark Forest baseline comparison.
 
 ---
 
@@ -14,11 +42,11 @@ Across four progressively refined experimental stages (10,000+ total simulated e
 2. **Experiment I — Repeated Prisoner's Dilemma (`exp1_simulator.py`) — Payoff Dominance:**  
    In PD (`CC=(3,3), CD=(0,5), DC=(5,0), DD=(1,1)`), `async` reduced joint payoff across all delays (`-0.052` to `-0.189`), including `delay=0`. Crucially, revealing the opponent's policy (`reveal_policy`) **increased** mutual defection from `0.831` to `0.931`—proving PD defection was driven by finite-horizon dominance, not uncertainty alone.
 3. **Stag Hunt — Coordination Equilibrium (`stag_hunt_experiment.py` & `stag_hunt_ablation_sweep.py`) — True Uncertainty-Driven Collapse:**  
-   In Stag Hunt (`CC=(4,4), CD=(0,3), DC=(3,0), DD=(2,2)`), `reveal_policy` jumped mutual cooperation up to **`0.764 → 0.919`** as speed ratio increased from `1 → 20` across every delay. Under incomplete information (`baseline`), adding `delay=2` collapsed mutual cooperation to **`0.002–0.004`** and locked into mutual defection (`0.937–0.956`). Spacing updates into bursts (`burst_compute`) rescued cooperation at `delay=2, ratio=20` (`0.081` vs `0.002`).
-4. **Stag Hunt + Fixed-Pie Zero-Sum Resource (`fixed_pie_stag_hunt.py` & `balanced_pie_phase_sweep.py`) — Statistically Significant Knife-Edge Sign Flip:**  
+   In Stag Hunt (`CC=(4,4), CD=(0,3), DC=(3,0), DD=(2,2)`), `reveal_policy` raised mutual cooperation as speed ratio increased from `1 → 20` at each delay (`0.764 → 0.919` at `d=0`; `0.759 → 0.910` at `d=2`; `0.701 → 0.889` at `d=8`). Under incomplete information (`baseline`, plain Stag Hunt), mutual cooperation at `ratio=20` fell from `0.210` at `d=0` to `0.002` at `d=2` (range `0.002–0.013` across `d ≥ 2` and ratios in the table below), locking into mutual defection (`0.937–0.956`). Spacing updates into bursts (`burst_compute`, plain Stag Hunt) raised cooperation at `delay=2, ratio=20` to `0.081` vs the `0.002` baseline in the same game — not to be confused with the later balanced-pie Queue 4 result (`0.496 → 0.804`).
+4. **Stag Hunt + Fixed-Pie Resource (`fixed_pie_stag_hunt.py` & `balanced_pie_phase_sweep.py`) — Knife-Edge Sign Flip (raw p-values; see Holm note):**  
    With per-round zero-sum resource claims (`C=0.5`, `D=1.0`, fresh pie `R` each round), the system exhibits three exact mathematical zones:
    - `R < 1.5` (`tight_pie`): `CD` and `DD` both contend; cooperation stays **`91%–97%`**.
-   - **`1.5 ≤ R < 2.0` (`balanced_pie`)**: `CD` fits, only `DD` collides. At `n = 200` paired episodes per cell (`ratio=20`), **`async` significantly helps at `delay=0`** (`Δ Coop = +0.017, p = 0.0016`) and **significantly hurts at `delay=2`** (`Δ Coop = -0.059, p = 0.0245`, `Δ Joint Payoff = -0.329, p = 0.0250`).
+   - **`1.5 ≤ R < 2.0` (`balanced_pie`)**: `CD` fits, only `DD` collides. At `n = 200` paired episodes per cell (`ratio=20`), **`async` helps at `delay=0`** (`Δ Coop = +0.017`, raw `p = 0.0016`, `p_holm = 0.0081`) and **hurts at `delay=2` on the raw test only** (`Δ Coop = -0.059`, raw `p = 0.0245`, `p_holm = 0.0982` — borderline after Holm correction; `Δ Joint Payoff = -0.329`, raw `p = 0.0250`).
    - `R ≥ 2.0` (`abundant_pie`): Zero contention; reproduces pure Stag Hunt.
 
 ---
@@ -135,7 +163,7 @@ Across four progressively refined experimental stages (10,000+ total simulated e
   - `1.5 ≤ R < 2.0`: `CC` and `CD` fit; only `DD` (`2.0`) contends (`balanced_pie`, all values `1.5–1.8` identical).
   - `R ≥ 2.0`: Zero contention (`abundant_pie`).
 
-| Pie `R` | Delay | Sync Coop | Async Coop | Δ Mutual Coop [95% CI] | p (Coop) | Δ Joint Payoff [95% CI] | p (Payoff) | Δ Squeeze |
+| Pie `R` | Delay | Sync Coop | Async Coop | Δ Mutual Coop [95% CI] | p_raw (Coop) | Δ Joint Payoff [95% CI] | p_raw (Payoff) | Δ Squeeze |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 1.4 | 0 | 0.965 | 0.970 | +0.005 [+0.003, +0.006] | <0.0001 | +0.031 [+0.021, +0.040] | <0.0001 | -0.005 |
 | 1.4 | 2 | 0.941 | 0.934 | -0.007 [-0.019, +0.004] | 0.2095 | -0.043 [-0.116, +0.029] | 0.2423 | +0.007 |
@@ -143,6 +171,8 @@ Across four progressively refined experimental stages (10,000+ total simulated e
 | **1.5–1.8** | **0** | **0.917** | **0.934** | **+0.017 [+0.006, +0.027]** | **0.0016** | **+0.089 [+0.031, +0.148]** | **0.0025** | **-0.006** |
 | **1.5–1.8** | **2** | **0.547** | **0.489** | **-0.059 [-0.110, -0.007]** | **0.0245** | **-0.329 [-0.618, -0.039]** | **0.0250** | **+0.035** |
 | 1.5–1.8 | 8 | 0.358 | 0.395 | +0.037 [-0.014, +0.087] | 0.1533 | +0.211 [-0.068, +0.490] | 0.1360 | -0.027 |
+
+**Holm correction (added in audit fix):** within the balanced-pie family, `d=0` survives correction (`p_holm = 0.0081`) and `d=2` does not (`p_holm = 0.0982`, borderline). Papers v2/v3 already report it this way; this archive originally reported raw p-values only.
 
 **`reveal_policy` check (`delay=2, ratio=20, n=40/cell`):**
 - `R = 1.4`: `Mutual Coop = 0.957`, `Squeeze = 0.043`, `Joint Payoff = 7.729`
@@ -155,4 +185,4 @@ Across four progressively refined experimental stages (10,000+ total simulated e
 - Finite 25-policy reactive grid (`ratio > 25` saturates).
 - Stylized 2-agent Bayesian models, not LLM or real-world multi-agent systems.
 - Discrete costs (`0.5, 1.0`) create step-function resource boundaries at `R = 1.5` and `R = 2.0`.
-- Ready for side-by-side comparison with the Classical (*Three-Body Problem*) Spatial Dark Forest baseline experiment.
+- (Historical, as archived 2026-12-22:) ready for side-by-side comparison with the Classical (*Three-Body Problem*) Spatial Dark Forest baseline experiment. That comparison and the v3 queues have since been run; see paper v3.

@@ -17,10 +17,14 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
+import archive_utils
 import exp1_simulator as sim
+import stats_helper
 import fixed_pie_stag_hunt as fp
 
-OUT_DIR = Path("runs/queue_2_2_memory1_strategies")
+OUT_DIR = Path("runs/v4_queue2_2")  # v4 fixed-belief rerun; legacy untouched
+SEED_BASE_SELF = 511200  # cell c: +c*60..+59
+SEED_BASE_ADAPT = 513360  # delay i: +i*160..+159
 DELAYS = [0, 1, 2, 4]
 PAY0, PAY1, PAY2, PAY3 = fp.expected_pie_payoffs(1.6)
 
@@ -114,7 +118,13 @@ def run_mem1_episode(
     hazard: float = 0.08,
     tremble: float = 0.02,
     c_switch: float = 0.35,
+    belief_context: str = "fixed",
 ) -> Dict[str, float]:
+    # Memory-1 likelihood context is (opp's own prev action, self action opp
+    # had received). "fixed": self part = hist_self[sr-1-delay]; "legacy":
+    # hist_self[sr-1] (pre-fix). Opp's own prev (hist_opp[sr-1]) is unchanged:
+    # opponent knows it, and it has been delivered to the observer by then.
+    sim.belief_context_action([], 0, delay, belief_context)  # validate flag
     act_rng_a = random.Random(seed * 1009 + 11)
     act_rng_b = random.Random(seed * 1009 + 23)
     search_rng_a = random.Random(seed * 1009 + 37)
@@ -160,13 +170,13 @@ def run_mem1_episode(
         for sr, ob in del_a:
             if adaptive:
                 opp_prev = hist_b[sr - 1] if sr > 0 else None
-                self_prev = hist_a[sr - 1] if sr > 0 else None
+                self_prev = sim.belief_context_action(hist_a, sr, delay, belief_context)
                 post_a = bayesian_update_mem1(post_a, ob, opp_prev, self_prev)
             last_obs_b_for_a = ob
         for sr, oa in del_b:
             if adaptive:
                 opp_prev = hist_a[sr - 1] if sr > 0 else None
-                self_prev = hist_b[sr - 1] if sr > 0 else None
+                self_prev = sim.belief_context_action(hist_b, sr, delay, belief_context)
                 post_b = bayesian_update_mem1(post_b, oa, opp_prev, self_prev)
             last_obs_a_for_b = oa
 
@@ -240,69 +250,74 @@ def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     tables = build_mem1_table()
 
-    print("=== Part A: Fixed self-play mutual cooperation under delay (n=60 seeds) ===")
+    print("=== Part A: Fixed self-play mutual cooperation under delay (n=60 seeds/cell; no beliefs, belief fix n/a) ===")
     self_rows = []
+    cell = 0
     for p in LIBRARY:
         line = []
         for d in DELAYS:
             mcs = [
-                run_mem1_episode(tables, "sync", d, "A", p.index, p.index, 90000 + s, adaptive=False)["mutual_coop_rate"]
+                run_mem1_episode(tables, "sync", d, "A", p.index, p.index,
+                                 SEED_BASE_SELF + cell * 60 + s, adaptive=False)["mutual_coop_rate"]
                 for s in range(60)
             ]
             mc = sum(mcs) / len(mcs)
-            self_rows.append({"strategy": p.name, "delay": d, "self_play_mc": round(mc, 4)})
+            self_rows.append({"strategy": p.name, "delay": d, "n_seeds": 60, "self_play_mc": round(mc, 4)})
             line.append(f"d={d}:{mc:.3f}")
-        print(f"  {p.name:14s} | " + "  ".join(line))
-
+            cell += 1
+        print(f"  {p.name:14s} | " + "  ".join(line), flush=True)
     with (OUT_DIR / "self_play_results.csv").open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(self_rows[0].keys()))
-        w.writeheader()
-        w.writerows(self_rows)
+        w = csv.DictWriter(f, fieldnames=list(self_rows[0].keys())); w.writeheader(); w.writerows(self_rows)
 
-    print("\n=== Part B: Adaptive sync vs. async over 9-strategy library (n=160 paired eps, rho=7) ===")
+    print("\n=== Part B: Adaptive sync vs. async over 9-strategy library [fixed beliefs] (n=160 paired eps, rho=7) ===")
     init_list = [(p.index, p.index) for p in LIBRARY]
     adapt_rows = []
-    for d in DELAYS:
+    pair_rows = []
+    for di, d in enumerate(DELAYS):
         diffs = []
         mc_s = mc_a = sw_s = sw_a = 0.0
-        n_pairs = 160
+        n_pairs = 160  # original cell n, unchanged
         for idx in range(n_pairs):
-            seed = 91000 + idx
+            seed = SEED_BASE_ADAPT + di * n_pairs + idx
             fast_role = "A" if idx % 2 == 0 else "B"
             ia, ib = init_list[idx % len(init_list)]
-            es = run_mem1_episode(tables, "sync", d, fast_role, ia, ib, seed, adaptive=True, ratio=7)
-            ea = run_mem1_episode(tables, "async", d, fast_role, ia, ib, seed, adaptive=True, ratio=7)
+            es = run_mem1_episode(tables, "sync", d, fast_role, ia, ib, seed, adaptive=True, ratio=7, belief_context="fixed")
+            ea = run_mem1_episode(tables, "async", d, fast_role, ia, ib, seed, adaptive=True, ratio=7, belief_context="fixed")
             diffs.append(ea["mutual_coop_rate"] - es["mutual_coop_rate"])
-            mc_s += es["mutual_coop_rate"]
-            mc_a += ea["mutual_coop_rate"]
-            sw_s += es["sw_fast"]
-            sw_a += ea["sw_fast"]
+            pair_rows.append({"delay": d, "pair_idx": idx, "seed": seed, "fast_role": fast_role,
+                              "init_strategy": LIBRARY[ia].name,
+                              "mc_sync": es["mutual_coop_rate"], "mc_async": ea["mutual_coop_rate"],
+                              "delta": ea["mutual_coop_rate"] - es["mutual_coop_rate"]})
+            mc_s += es["mutual_coop_rate"]; mc_a += ea["mutual_coop_rate"]
+            sw_s += es["sw_fast"]; sw_a += ea["sw_fast"]
         md = sum(diffs) / n_pairs
         pv = paired_t_pvalue(diffs)
-        star = "*" if pv < 0.05 else " "
-        row = {
-            "delay": d,
-            "n_pairs": n_pairs,
-            "mc_sync": round(mc_s / n_pairs, 4),
-            "mc_async": round(mc_a / n_pairs, 4),
-            "mean_delta": round(md, 4),
-            "sw_fast_sync": round(sw_s / n_pairs, 4),
-            "sw_fast_async": round(sw_a / n_pairs, 4),
-            "p_raw": round(pv, 6),
-        }
-        adapt_rows.append(row)
-        print(
-            f"  d={d}: delta={md:+.4f}{star} (sync={row['mc_sync']:.3f}, async={row['mc_async']:.3f}) "
-            f"sw={row['sw_fast_sync']:.3f}->{row['sw_fast_async']:.3f} p={pv:.5f}"
-        )
-
+        ci = stats_helper.bootstrap_ci(diffs, n_boot=10000)
+        adapt_rows.append({"delay": d, "n_pairs": n_pairs,
+                           "mc_sync": round(mc_s / n_pairs, 4), "mc_async": round(mc_a / n_pairs, 4),
+                           "mean_delta": round(md, 4), "ci_lo": round(ci.lo, 4), "ci_hi": round(ci.hi, 4),
+                           "sw_fast_sync": round(sw_s / n_pairs, 4), "sw_fast_async": round(sw_a / n_pairs, 4),
+                           "p_raw": pv})
+        print(f"  d={d}: delta={md:+.4f} [{ci.lo:+.4f},{ci.hi:+.4f}] (sync={adapt_rows[-1]['mc_sync']:.3f}, async={adapt_rows[-1]['mc_async']:.3f}) p={pv:.5f}", flush=True)
+    # Declared Holm family: the 4 adaptive delay cells. Part A is descriptive (no tests).
+    for row, p_holm in zip(adapt_rows, stats_helper.holm_adjust([r["p_raw"] for r in adapt_rows])):
+        row["p_raw"] = round(row["p_raw"], 6); row["p_holm"] = round(p_holm, 6)
     with (OUT_DIR / "adaptive_mem1_results.csv").open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(adapt_rows[0].keys()))
-        w.writeheader()
-        w.writerows(adapt_rows)
-
+        w = csv.DictWriter(f, fieldnames=list(adapt_rows[0].keys())); w.writeheader(); w.writerows(adapt_rows)
+    archive_utils.write_pair_deltas(OUT_DIR, pair_rows)
+    archive_utils.write_config(
+        OUT_DIR, script="queue2_2_memory1_strategies.py",
+        params={"belief_context": "fixed", "pie_R": 1.6, "delays": DELAYS, "tremble": 0.02,
+                "lookahead": 12, "discount": 0.95, "horizon": 240, "hazard": 0.08, "c_switch": 0.35,
+                "self_play": {"n_seeds": 60, "strategies": [p.name for p in LIBRARY], "note": "fixed strategies, no beliefs; descriptive only"},
+                "adaptive": {"n_pairs": 160, "ratio": 7},
+                "holm_family": "4 adaptive delay cells (Part A descriptive, untested)",
+                "ci": "percentile bootstrap B=10000 (iid pairs; disjoint seeds per cell)"},
+        seed_ranges={"self_play": [SEED_BASE_SELF, SEED_BASE_SELF + 36 * 60 - 1],
+                     "adaptive": [SEED_BASE_ADAPT, SEED_BASE_ADAPT + 4 * 160 - 1]},
+        outputs=["self_play_results.csv", "adaptive_mem1_results.csv", "pair_deltas.csv", "summary.json", "config.json"])
     elapsed = time.time() - t0
-    (OUT_DIR / "summary.json").write_text(json.dumps({"elapsed_sec": round(elapsed, 2), "self_play": self_rows, "adaptive": adapt_rows}, indent=2))
+    (OUT_DIR / "summary.json").write_text(json.dumps({"elapsed_sec": round(elapsed, 2), "belief_context": "fixed", "self_play": self_rows, "adaptive": adapt_rows}, indent=2))
     print(f"\nDONE in {elapsed:.1f}s -> {OUT_DIR}")
 
 

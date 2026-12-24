@@ -2,6 +2,16 @@
 
 Part A: (d_fast, d_slow) pairs using native delay_a/delay_b in FastMarkovTable.
 Part B: Asymmetric sucker payoff (CD_fast in {0, -1, -2} vs CD_slow = 0) at d in {0, 1, 2}.
+
+LABELS (v4 audit, 2026-12-23):
+- Part B stakes are PERCEIVED-ONLY: CD_fast changes only the fast agent's
+  planner payoff table; realized rounds still resolve via
+  resolve_fixed_pie_round(pie=1.6) for both agents and the outcome is the
+  mutual-cooperation rate. It is not a realized asymmetric-payoff game.
+- Part B's cloned simulator takes belief_context='fixed' (default;
+  hist_self[sr-1-delay]) | 'legacy' (pre-fix hist_self[sr-1], which
+  contaminated the archived queue_3_3 results). Part A uses
+  fast_markov_engine, already patched the same way (Track A).
 """
 
 from __future__ import annotations
@@ -88,7 +98,13 @@ def run_asym_stakes_ep(
     init_a: str,
     init_b: str,
     seed: int,
+    belief_context: str = "fixed",
 ) -> float:
+    """One Part-B episode. belief_context: 'fixed' (default) conditions the
+    Bayesian update on hist_self[sr-1-delay] (what the opponent had
+    received); 'legacy' reproduces the pre-fix hist_self[sr-1] clone.
+    Stakes are perceived-only (see module docstring)."""
+    sim.belief_context_action([], 0, delay, belief_context)  # validate flag
     pols = table_fast.policies
     n_pol = table_fast.n
     ta = table_fast if fast_role == "A" else table_slow
@@ -118,10 +134,10 @@ def run_asym_stakes_ep(
         post_a = sim.apply_hazard(post_a, 0.08)
         post_b = sim.apply_hazard(post_b, 0.08)
         for sr, ob in da:
-            post_a = fme._bayesian_update_fast(post_a, ob, hist_a[sr - 1] if sr > 0 else None, pols, 0.02)
+            post_a = fme._bayesian_update_fast(post_a, ob, sim.belief_context_action(hist_a, sr, delay, belief_context), pols, 0.02)
             lo_b = ob
         for sr, oa in db:
-            post_b = fme._bayesian_update_fast(post_b, oa, hist_b[sr - 1] if sr > 0 else None, pols, 0.02)
+            post_b = fme._bayesian_update_fast(post_b, oa, sim.belief_context_action(hist_b, sr, delay, belief_context), pols, 0.02)
             lo_a = oa
 
         ba = sim.scheduled_budget(mode, fast_role == "A", 20, t, "even", n_pol)

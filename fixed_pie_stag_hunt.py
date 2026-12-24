@@ -187,12 +187,26 @@ def eval_pie_policy(
     discount: float = 0.95,
     tremble: float = 0.02,
     switching_cost: float = 0.35,
+    planner_delay_aware: bool = False,
+    delay: int = 0,
+    my_tail: Optional[Tuple[int, ...]] = None,
 ) -> float:
+    # planner_delay_aware=False (default) is the original zero-delay rollout;
+    # True uses sim.delayed_markov_expected_payoff (lagged reactions).
     val = 0.0
     for oi, prob in enumerate(post):
         if prob < 1e-6:
             continue
-        val += prob * markov_pie_payoff(cand_idx, oi, my_last, opp_last, pie, lookahead, discount, tremble)
+        if planner_delay_aware:
+            if my_tail is None:
+                raise ValueError("planner_delay_aware requires my_tail")
+            val += prob * sim.delayed_markov_expected_payoff(
+                cand_idx, oi, expected_pie_payoffs(pie), delay, my_tail,
+                -1 if opp_last is None else opp_last,
+                lookahead, discount, tremble,
+            )
+        else:
+            val += prob * markov_pie_payoff(cand_idx, oi, my_last, opp_last, pie, lookahead, discount, tremble)
     if cand_idx != cur_idx:
         val -= switching_cost
     return val
@@ -209,7 +223,12 @@ def run_pie_episode(
     seed: int,
     horizon: int = 240,
     reveal_policy: bool = False,
+    belief_context: str = "fixed",  # "fixed" (default) or "legacy"; see sim.belief_context_action
+    planner_delay_aware: bool = False,  # False = original zero-delay planner rollout
 ) -> Dict[str, object]:
+    sim.belief_context_action([], 0, delay, belief_context)  # validate flag early
+    if planner_delay_aware and not 0 <= delay <= 3:
+        raise ValueError(f"planner_delay_aware supports delay 0..3, got {delay}")
     pie = PIE_REGIMES[regime]
     n_pol = len(sim.POLICIES)
     act_rng_a = random.Random(seed * 1009 + 11)
@@ -243,13 +262,13 @@ def run_pie_episode(
 
         for msg in del_a:
             obs_b = hist_b[msg.send_round]
-            ctx_a = hist_a[msg.send_round - 1] if msg.send_round > 0 else None
+            ctx_a = sim.belief_context_action(hist_a, msg.send_round, delay, belief_context)
             if not reveal_policy:
                 post_a = sim.bayesian_update(post_a, obs_b, ctx_a, 0.02)
             last_obs_b_for_a = obs_b
         for msg in del_b:
             obs_a = hist_a[msg.send_round]
-            ctx_b = hist_b[msg.send_round - 1] if msg.send_round > 0 else None
+            ctx_b = sim.belief_context_action(hist_b, msg.send_round, delay, belief_context)
             if not reveal_policy:
                 post_b = sim.bayesian_update(post_b, obs_a, ctx_b, 0.02)
             last_obs_a_for_b = obs_a
@@ -261,18 +280,20 @@ def run_pie_episode(
         bud_a = sim.scheduled_budget(mode, fast_role == "A", ratio, t, "even", n_pol)
         bud_b = sim.scheduled_budget(mode, fast_role == "B", ratio, t, "even", n_pol)
 
-        def pick(cur_idx: int, post: List[float], bud: int, ml: Optional[int], ol: Optional[int], srng: random.Random) -> int:
+        def pick(cur_idx: int, post: List[float], bud: int, ml: Optional[int], ol: Optional[int], srng: random.Random, my_hist: List[int]) -> int:
+            my_tail = sim.my_history_tail(my_hist, delay) if planner_delay_aware else None
+            kw = dict(planner_delay_aware=planner_delay_aware, delay=delay, my_tail=my_tail)
             best_idx = cur_idx
-            best_val = eval_pie_policy(cur_idx, cur_idx, post, ml, ol, pie)
+            best_val = eval_pie_policy(cur_idx, cur_idx, post, ml, ol, pie, **kw)
             for ci in srng.sample(range(n_pol), bud):
-                v = eval_pie_policy(ci, cur_idx, post, ml, ol, pie)
+                v = eval_pie_policy(ci, cur_idx, post, ml, ol, pie, **kw)
                 if v > best_val + 1e-6:
                     best_val = v
                     best_idx = ci
             return best_idx
 
-        pol_a = pick(pol_a, post_a, bud_a, hist_a[-1] if hist_a else None, last_obs_b_for_a, search_rng_a)
-        pol_b = pick(pol_b, post_b, bud_b, hist_b[-1] if hist_b else None, last_obs_a_for_b, search_rng_b)
+        pol_a = pick(pol_a, post_a, bud_a, hist_a[-1] if hist_a else None, last_obs_b_for_a, search_rng_a, hist_a)
+        pol_b = pick(pol_b, post_b, bud_b, hist_b[-1] if hist_b else None, last_obs_a_for_b, search_rng_b, hist_b)
         div_sum += sim.policy_divergence(pol_a, pol_b)
 
         act_a = sim.POLICIES[pol_a].choose_action(last_obs_b_for_a, 0.02, act_rng_a)
@@ -304,6 +325,8 @@ def run_pie_episode(
         "init_pair": f"{init_a}_{init_b}",
         "seed": seed,
         "reveal_policy": reveal_policy,
+        "belief_context": belief_context,
+        "planner_delay_aware": planner_delay_aware,
         "mutual_coop_rate": mutual_c / h,
         "mutual_defect_rate": mutual_d / h,
         "squeeze_rate": squeeze_events / h,
